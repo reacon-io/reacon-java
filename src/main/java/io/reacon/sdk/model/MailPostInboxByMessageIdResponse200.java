@@ -74,13 +74,13 @@ public class MailPostInboxByMessageIdResponse200 {
 
   public static final String SERIALIZED_NAME_MESSAGE = "message";
   @SerializedName(SERIALIZED_NAME_MESSAGE)
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   private MailInboxMessageRecord message;
 
   public MailPostInboxByMessageIdResponse200() {
   }
 
-  public MailPostInboxByMessageIdResponse200 message(@javax.annotation.Nullable MailInboxMessageRecord message) {
+  public MailPostInboxByMessageIdResponse200 message(@javax.annotation.Nonnull MailInboxMessageRecord message) {
     this.message = message;
     this.reaconPresentFields.add(SERIALIZED_NAME_MESSAGE);
     return this;
@@ -90,12 +90,12 @@ public class MailPostInboxByMessageIdResponse200 {
    * Get message
    * @return message
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public MailInboxMessageRecord getMessage() {
     return message;
   }
 
-  public void setMessage(@javax.annotation.Nullable MailInboxMessageRecord message) {
+  public void setMessage(@javax.annotation.Nonnull MailInboxMessageRecord message) {
     this.message = message;
     this.reaconPresentFields.add(SERIALIZED_NAME_MESSAGE);
   }
@@ -215,7 +215,7 @@ public class MailPostInboxByMessageIdResponse200 {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `message`
-      if (!jsonObj.get("message").isJsonNull()) MailInboxMessageRecord.validateJsonElement(jsonObj.get("message"));
+      MailInboxMessageRecord.validateJsonElement(jsonObj.get("message"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

@@ -540,7 +540,6 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.MailPostInboxByMessageIdReplyResponse200.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.MailPostInboxByMessageIdRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.MailPostInboxByMessageIdResponse200.CustomTypeAdapterFactory());
-        gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.MailPostInboxByMessageIdResponse200Message.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.MailPostMailboxesManualRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.MailPostMailboxesManualRequestImap.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.MailPostMailboxesManualRequestSmtp.CustomTypeAdapterFactory());

@@ -418,7 +418,6 @@ src/main/java/io/reacon/sdk/model/MailPostInboxByMessageIdReplyRequest.java
 src/main/java/io/reacon/sdk/model/MailPostInboxByMessageIdReplyResponse200.java
 src/main/java/io/reacon/sdk/model/MailPostInboxByMessageIdRequest.java
 src/main/java/io/reacon/sdk/model/MailPostInboxByMessageIdResponse200.java
-src/main/java/io/reacon/sdk/model/MailPostInboxByMessageIdResponse200Message.java
 src/main/java/io/reacon/sdk/model/MailPostMailboxesManualRequest.java
 src/main/java/io/reacon/sdk/model/MailPostMailboxesManualRequestImap.java
 src/main/java/io/reacon/sdk/model/MailPostMailboxesManualRequestSmtp.java

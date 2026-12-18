@@ -1,6 +1,6 @@
 # Reacon Java SDK
 
-Package `io.reacon:reacon-java`, version `6.0.2-beta.1`.
+Package `io.reacon:reacon-java`, version `7.0.0-beta.1`.
 
 Minimum runtime: **Java 8**.
 
@@ -55,7 +55,7 @@ repositories {
     mavenCentral()
 }
 dependencies {
-    implementation("io.reacon:reacon-java:6.0.2-beta.1")
+    implementation("io.reacon:reacon-java:7.0.0-beta.1")
 }
 ```
 
@@ -76,7 +76,7 @@ Add these entries to your project's POM:
     <dependency>
         <groupId>io.reacon</groupId>
         <artifactId>reacon-java</artifactId>
-        <version>6.0.2-beta.1</version>
+        <version>7.0.0-beta.1</version>
     </dependency>
 </dependencies>
 ```
@@ -678,7 +678,6 @@ Class | Method | HTTP request | Description
  - MailPostInboxByMessageIdReplyResponse200
  - MailPostInboxByMessageIdRequest
  - MailPostInboxByMessageIdResponse200
- - MailPostInboxByMessageIdResponse200Message
  - MailPostMailboxesManualRequest
  - MailPostMailboxesManualRequestImap
  - MailPostMailboxesManualRequestSmtp
