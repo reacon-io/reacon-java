@@ -2508,11 +2508,11 @@ public class IntegrationsApi {
      * Build call for executeIntegrationCapability
      * @param capability  (required)
      * @param executeIntegrationCapabilityRequest  (required)
-     * @param xLumenreachIntegration Optional origin signing profile. If any origin header is present, all five are required. (optional)
-     * @param xLumenreachInstallId Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param xLumenreachTimestamp Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param xLumenreachEventId Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param xLumenreachSignature Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconIntegration Optional origin signing profile. If any origin header is present, all five are required. (optional)
+     * @param xReaconInstallId Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconTimestamp Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconEventId Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconSignature Required together with the other Segment origin headers when origin signing is used. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -2531,7 +2531,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call executeIntegrationCapabilityCall(@javax.annotation.Nonnull String capability, @javax.annotation.Nonnull ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, @javax.annotation.Nullable String xLumenreachIntegration, @javax.annotation.Nullable String xLumenreachInstallId, @javax.annotation.Nullable String xLumenreachTimestamp, @javax.annotation.Nullable String xLumenreachEventId, @javax.annotation.Nullable String xLumenreachSignature, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call executeIntegrationCapabilityCall(@javax.annotation.Nonnull String capability, @javax.annotation.Nonnull ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, @javax.annotation.Nullable String xReaconIntegration, @javax.annotation.Nullable String xReaconInstallId, @javax.annotation.Nullable String xReaconTimestamp, @javax.annotation.Nullable String xReaconEventId, @javax.annotation.Nullable String xReaconSignature, final ApiCallback _callback) throws ApiException {
         Object localVarPostBody = executeIntegrationCapabilityRequest;
 
         // create path and map variables
@@ -2560,28 +2560,28 @@ public class IntegrationsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        if (xLumenreachIntegration != null) {
-            localVarHeaderParams.put("x-lumenreach-integration", localVarApiClient.parameterToString(xLumenreachIntegration));
+        if (xReaconIntegration != null) {
+            localVarHeaderParams.put("x-reacon-integration", localVarApiClient.parameterToString(xReaconIntegration));
         }
 
 
-        if (xLumenreachInstallId != null) {
-            localVarHeaderParams.put("x-lumenreach-install-id", localVarApiClient.parameterToString(xLumenreachInstallId));
+        if (xReaconInstallId != null) {
+            localVarHeaderParams.put("x-reacon-install-id", localVarApiClient.parameterToString(xReaconInstallId));
         }
 
 
-        if (xLumenreachTimestamp != null) {
-            localVarHeaderParams.put("x-lumenreach-timestamp", localVarApiClient.parameterToString(xLumenreachTimestamp));
+        if (xReaconTimestamp != null) {
+            localVarHeaderParams.put("x-reacon-timestamp", localVarApiClient.parameterToString(xReaconTimestamp));
         }
 
 
-        if (xLumenreachEventId != null) {
-            localVarHeaderParams.put("x-lumenreach-event-id", localVarApiClient.parameterToString(xLumenreachEventId));
+        if (xReaconEventId != null) {
+            localVarHeaderParams.put("x-reacon-event-id", localVarApiClient.parameterToString(xReaconEventId));
         }
 
 
-        if (xLumenreachSignature != null) {
-            localVarHeaderParams.put("x-lumenreach-signature", localVarApiClient.parameterToString(xLumenreachSignature));
+        if (xReaconSignature != null) {
+            localVarHeaderParams.put("x-reacon-signature", localVarApiClient.parameterToString(xReaconSignature));
         }
 
 
@@ -2590,7 +2590,7 @@ public class IntegrationsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call executeIntegrationCapabilityValidateBeforeCall(@javax.annotation.Nonnull String capability, @javax.annotation.Nonnull ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, @javax.annotation.Nullable String xLumenreachIntegration, @javax.annotation.Nullable String xLumenreachInstallId, @javax.annotation.Nullable String xLumenreachTimestamp, @javax.annotation.Nullable String xLumenreachEventId, @javax.annotation.Nullable String xLumenreachSignature, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call executeIntegrationCapabilityValidateBeforeCall(@javax.annotation.Nonnull String capability, @javax.annotation.Nonnull ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, @javax.annotation.Nullable String xReaconIntegration, @javax.annotation.Nullable String xReaconInstallId, @javax.annotation.Nullable String xReaconTimestamp, @javax.annotation.Nullable String xReaconEventId, @javax.annotation.Nullable String xReaconSignature, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'capability' is set
         if (capability == null) {
             throw new ApiException("Missing the required parameter 'capability' when calling executeIntegrationCapability(Async)");
@@ -2601,7 +2601,7 @@ public class IntegrationsApi {
             throw new ApiException("Missing the required parameter 'executeIntegrationCapabilityRequest' when calling executeIntegrationCapability(Async)");
         }
 
-        return executeIntegrationCapabilityCall(capability, executeIntegrationCapabilityRequest, xLumenreachIntegration, xLumenreachInstallId, xLumenreachTimestamp, xLumenreachEventId, xLumenreachSignature, _callback);
+        return executeIntegrationCapabilityCall(capability, executeIntegrationCapabilityRequest, xReaconIntegration, xReaconInstallId, xReaconTimestamp, xReaconEventId, xReaconSignature, _callback);
 
     }
 
@@ -2610,11 +2610,11 @@ public class IntegrationsApi {
      * Runs email.find, email.verify or domain.search against existing revealed/cached data without charging credits. mode defaults to live; preview returns output null. email.find input uses firstName, lastName and domain; email.verify uses email; domain.search uses domain and limit (1–100), with optional company. idempotencyKey is required by HTTP validation in both modes. replay describes invocation recording and must not be treated as permission to automatically replay execution. Segment-signed requests must supply all five origin headers and use segment:SHA256(capability + \&quot;:\&quot; + eventId) as idempotencyKey.
      * @param capability  (required)
      * @param executeIntegrationCapabilityRequest  (required)
-     * @param xLumenreachIntegration Optional origin signing profile. If any origin header is present, all five are required. (optional)
-     * @param xLumenreachInstallId Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param xLumenreachTimestamp Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param xLumenreachEventId Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param xLumenreachSignature Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconIntegration Optional origin signing profile. If any origin header is present, all five are required. (optional)
+     * @param xReaconInstallId Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconTimestamp Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconEventId Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconSignature Required together with the other Segment origin headers when origin signing is used. (optional)
      * @return IntegrationCapabilityResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -2632,8 +2632,8 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public IntegrationCapabilityResponse executeIntegrationCapability(@javax.annotation.Nonnull String capability, @javax.annotation.Nonnull ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, @javax.annotation.Nullable String xLumenreachIntegration, @javax.annotation.Nullable String xLumenreachInstallId, @javax.annotation.Nullable String xLumenreachTimestamp, @javax.annotation.Nullable String xLumenreachEventId, @javax.annotation.Nullable String xLumenreachSignature) throws ApiException {
-        ApiResponse<IntegrationCapabilityResponse> localVarResp = executeIntegrationCapabilityWithHttpInfo(capability, executeIntegrationCapabilityRequest, xLumenreachIntegration, xLumenreachInstallId, xLumenreachTimestamp, xLumenreachEventId, xLumenreachSignature);
+    public IntegrationCapabilityResponse executeIntegrationCapability(@javax.annotation.Nonnull String capability, @javax.annotation.Nonnull ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, @javax.annotation.Nullable String xReaconIntegration, @javax.annotation.Nullable String xReaconInstallId, @javax.annotation.Nullable String xReaconTimestamp, @javax.annotation.Nullable String xReaconEventId, @javax.annotation.Nullable String xReaconSignature) throws ApiException {
+        ApiResponse<IntegrationCapabilityResponse> localVarResp = executeIntegrationCapabilityWithHttpInfo(capability, executeIntegrationCapabilityRequest, xReaconIntegration, xReaconInstallId, xReaconTimestamp, xReaconEventId, xReaconSignature);
         return localVarResp.getData();
     }
 
@@ -2642,11 +2642,11 @@ public class IntegrationsApi {
      * Runs email.find, email.verify or domain.search against existing revealed/cached data without charging credits. mode defaults to live; preview returns output null. email.find input uses firstName, lastName and domain; email.verify uses email; domain.search uses domain and limit (1–100), with optional company. idempotencyKey is required by HTTP validation in both modes. replay describes invocation recording and must not be treated as permission to automatically replay execution. Segment-signed requests must supply all five origin headers and use segment:SHA256(capability + \&quot;:\&quot; + eventId) as idempotencyKey.
      * @param capability  (required)
      * @param executeIntegrationCapabilityRequest  (required)
-     * @param xLumenreachIntegration Optional origin signing profile. If any origin header is present, all five are required. (optional)
-     * @param xLumenreachInstallId Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param xLumenreachTimestamp Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param xLumenreachEventId Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param xLumenreachSignature Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconIntegration Optional origin signing profile. If any origin header is present, all five are required. (optional)
+     * @param xReaconInstallId Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconTimestamp Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconEventId Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconSignature Required together with the other Segment origin headers when origin signing is used. (optional)
      * @return ApiResponse&lt;IntegrationCapabilityResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -2664,8 +2664,8 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<IntegrationCapabilityResponse> executeIntegrationCapabilityWithHttpInfo(@javax.annotation.Nonnull String capability, @javax.annotation.Nonnull ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, @javax.annotation.Nullable String xLumenreachIntegration, @javax.annotation.Nullable String xLumenreachInstallId, @javax.annotation.Nullable String xLumenreachTimestamp, @javax.annotation.Nullable String xLumenreachEventId, @javax.annotation.Nullable String xLumenreachSignature) throws ApiException {
-        okhttp3.Call localVarCall = executeIntegrationCapabilityValidateBeforeCall(capability, executeIntegrationCapabilityRequest, xLumenreachIntegration, xLumenreachInstallId, xLumenreachTimestamp, xLumenreachEventId, xLumenreachSignature, null);
+    public ApiResponse<IntegrationCapabilityResponse> executeIntegrationCapabilityWithHttpInfo(@javax.annotation.Nonnull String capability, @javax.annotation.Nonnull ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, @javax.annotation.Nullable String xReaconIntegration, @javax.annotation.Nullable String xReaconInstallId, @javax.annotation.Nullable String xReaconTimestamp, @javax.annotation.Nullable String xReaconEventId, @javax.annotation.Nullable String xReaconSignature) throws ApiException {
+        okhttp3.Call localVarCall = executeIntegrationCapabilityValidateBeforeCall(capability, executeIntegrationCapabilityRequest, xReaconIntegration, xReaconInstallId, xReaconTimestamp, xReaconEventId, xReaconSignature, null);
         Type localVarReturnType = new TypeToken<IntegrationCapabilityResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -2675,11 +2675,11 @@ public class IntegrationsApi {
      * Runs email.find, email.verify or domain.search against existing revealed/cached data without charging credits. mode defaults to live; preview returns output null. email.find input uses firstName, lastName and domain; email.verify uses email; domain.search uses domain and limit (1–100), with optional company. idempotencyKey is required by HTTP validation in both modes. replay describes invocation recording and must not be treated as permission to automatically replay execution. Segment-signed requests must supply all five origin headers and use segment:SHA256(capability + \&quot;:\&quot; + eventId) as idempotencyKey.
      * @param capability  (required)
      * @param executeIntegrationCapabilityRequest  (required)
-     * @param xLumenreachIntegration Optional origin signing profile. If any origin header is present, all five are required. (optional)
-     * @param xLumenreachInstallId Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param xLumenreachTimestamp Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param xLumenreachEventId Required together with the other Segment origin headers when origin signing is used. (optional)
-     * @param xLumenreachSignature Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconIntegration Optional origin signing profile. If any origin header is present, all five are required. (optional)
+     * @param xReaconInstallId Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconTimestamp Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconEventId Required together with the other Segment origin headers when origin signing is used. (optional)
+     * @param xReaconSignature Required together with the other Segment origin headers when origin signing is used. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2698,9 +2698,9 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call executeIntegrationCapabilityAsync(@javax.annotation.Nonnull String capability, @javax.annotation.Nonnull ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, @javax.annotation.Nullable String xLumenreachIntegration, @javax.annotation.Nullable String xLumenreachInstallId, @javax.annotation.Nullable String xLumenreachTimestamp, @javax.annotation.Nullable String xLumenreachEventId, @javax.annotation.Nullable String xLumenreachSignature, final ApiCallback<IntegrationCapabilityResponse> _callback) throws ApiException {
+    public okhttp3.Call executeIntegrationCapabilityAsync(@javax.annotation.Nonnull String capability, @javax.annotation.Nonnull ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, @javax.annotation.Nullable String xReaconIntegration, @javax.annotation.Nullable String xReaconInstallId, @javax.annotation.Nullable String xReaconTimestamp, @javax.annotation.Nullable String xReaconEventId, @javax.annotation.Nullable String xReaconSignature, final ApiCallback<IntegrationCapabilityResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = executeIntegrationCapabilityValidateBeforeCall(capability, executeIntegrationCapabilityRequest, xLumenreachIntegration, xLumenreachInstallId, xLumenreachTimestamp, xLumenreachEventId, xLumenreachSignature, _callback);
+        okhttp3.Call localVarCall = executeIntegrationCapabilityValidateBeforeCall(capability, executeIntegrationCapabilityRequest, xReaconIntegration, xReaconInstallId, xReaconTimestamp, xReaconEventId, xReaconSignature, _callback);
         Type localVarReturnType = new TypeToken<IntegrationCapabilityResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
