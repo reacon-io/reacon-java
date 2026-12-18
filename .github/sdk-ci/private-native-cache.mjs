@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 export async function privateNativeCache({ family, image, output, environment = process.env,
   cacheRoot = '/cache/native-sdk', maximumBytes = (family === 'rust' ? 4 : 2) * 1024 ** 3 }) {
   const fallback = join(output, 'cache');
-  if (environment.REACON_PRIVATE_NATIVE_CACHE !== '1' || !['rust','kotlin'].includes(family)) {
+  if (environment.REACON_PRIVATE_NATIVE_CACHE !== '1' || !['rust','kotlin','go'].includes(family)) {
     await mkdir(fallback); return { directory: fallback, retained: false };
   }
   if (!/^[a-z0-9./-]+@sha256:[a-f0-9]{64}$/.test(image) || !Number.isSafeInteger(maximumBytes) || maximumBytes < 1)
