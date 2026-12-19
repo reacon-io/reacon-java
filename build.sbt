@@ -2,7 +2,7 @@ lazy val root = (project in file(".")).
   settings(
     organization := "io.reacon",
     name := "reacon-java",
-    version := "10.0.0-beta.6",
+    version := "10.0.0-beta.7",
     scalaVersion := "2.13.6",
     scalacOptions ++= Seq("-feature"),
     compile / javacOptions ++= Seq("-Xlint:deprecation"),
