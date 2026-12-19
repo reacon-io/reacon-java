@@ -3816,7 +3816,7 @@ public class IntegrationsApi {
     /**
      * Build call for linkMcpIdentity
      * @param teamId  (required)
-     * @param linkMcpIdentityRequest  (required)
+     * @param linkMcpIdentityRequest  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -3835,7 +3835,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call linkMcpIdentityCall(@javax.annotation.Nonnull UUID teamId, @javax.annotation.Nonnull LinkMcpIdentityRequest linkMcpIdentityRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call linkMcpIdentityCall(@javax.annotation.Nonnull UUID teamId, @javax.annotation.Nullable LinkMcpIdentityRequest linkMcpIdentityRequest, final ApiCallback _callback) throws ApiException {
         Object localVarPostBody = linkMcpIdentityRequest;
 
         // create path and map variables
@@ -3869,15 +3869,10 @@ public class IntegrationsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call linkMcpIdentityValidateBeforeCall(@javax.annotation.Nonnull UUID teamId, @javax.annotation.Nonnull LinkMcpIdentityRequest linkMcpIdentityRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call linkMcpIdentityValidateBeforeCall(@javax.annotation.Nonnull UUID teamId, @javax.annotation.Nullable LinkMcpIdentityRequest linkMcpIdentityRequest, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'teamId' is set
         if (teamId == null) {
             throw new ApiException("Missing the required parameter 'teamId' when calling linkMcpIdentity(Async)");
-        }
-
-        // verify the required parameter 'linkMcpIdentityRequest' is set
-        if (linkMcpIdentityRequest == null) {
-            throw new ApiException("Missing the required parameter 'linkMcpIdentityRequest' when calling linkMcpIdentity(Async)");
         }
 
         return linkMcpIdentityCall(teamId, linkMcpIdentityRequest, _callback);
@@ -3888,7 +3883,7 @@ public class IntegrationsApi {
      * Link an MCP identity
      * Requires X-API-Key and a separate verified OIDC token in Authorization: Bearer. Requested scopes must be a subset of the verified token scopes. Omission uses the token scopes. Returns 503 when MCP OIDC is not configured.
      * @param teamId  (required)
-     * @param linkMcpIdentityRequest  (required)
+     * @param linkMcpIdentityRequest  (optional)
      * @return McpIdentityResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -3906,7 +3901,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public McpIdentityResponse linkMcpIdentity(@javax.annotation.Nonnull UUID teamId, @javax.annotation.Nonnull LinkMcpIdentityRequest linkMcpIdentityRequest) throws ApiException {
+    public McpIdentityResponse linkMcpIdentity(@javax.annotation.Nonnull UUID teamId, @javax.annotation.Nullable LinkMcpIdentityRequest linkMcpIdentityRequest) throws ApiException {
         ApiResponse<McpIdentityResponse> localVarResp = linkMcpIdentityWithHttpInfo(teamId, linkMcpIdentityRequest);
         return localVarResp.getData();
     }
@@ -3915,7 +3910,7 @@ public class IntegrationsApi {
      * Link an MCP identity
      * Requires X-API-Key and a separate verified OIDC token in Authorization: Bearer. Requested scopes must be a subset of the verified token scopes. Omission uses the token scopes. Returns 503 when MCP OIDC is not configured.
      * @param teamId  (required)
-     * @param linkMcpIdentityRequest  (required)
+     * @param linkMcpIdentityRequest  (optional)
      * @return ApiResponse&lt;McpIdentityResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -3933,7 +3928,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<McpIdentityResponse> linkMcpIdentityWithHttpInfo(@javax.annotation.Nonnull UUID teamId, @javax.annotation.Nonnull LinkMcpIdentityRequest linkMcpIdentityRequest) throws ApiException {
+    public ApiResponse<McpIdentityResponse> linkMcpIdentityWithHttpInfo(@javax.annotation.Nonnull UUID teamId, @javax.annotation.Nullable LinkMcpIdentityRequest linkMcpIdentityRequest) throws ApiException {
         okhttp3.Call localVarCall = linkMcpIdentityValidateBeforeCall(teamId, linkMcpIdentityRequest, null);
         Type localVarReturnType = new TypeToken<McpIdentityResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -3943,7 +3938,7 @@ public class IntegrationsApi {
      * Link an MCP identity (asynchronously)
      * Requires X-API-Key and a separate verified OIDC token in Authorization: Bearer. Requested scopes must be a subset of the verified token scopes. Omission uses the token scopes. Returns 503 when MCP OIDC is not configured.
      * @param teamId  (required)
-     * @param linkMcpIdentityRequest  (required)
+     * @param linkMcpIdentityRequest  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -3962,7 +3957,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call linkMcpIdentityAsync(@javax.annotation.Nonnull UUID teamId, @javax.annotation.Nonnull LinkMcpIdentityRequest linkMcpIdentityRequest, final ApiCallback<McpIdentityResponse> _callback) throws ApiException {
+    public okhttp3.Call linkMcpIdentityAsync(@javax.annotation.Nonnull UUID teamId, @javax.annotation.Nullable LinkMcpIdentityRequest linkMcpIdentityRequest, final ApiCallback<McpIdentityResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = linkMcpIdentityValidateBeforeCall(teamId, linkMcpIdentityRequest, _callback);
         Type localVarReturnType = new TypeToken<McpIdentityResponse>(){}.getType();
@@ -4709,7 +4704,7 @@ public class IntegrationsApi {
      * Build call for previewSheetWorkflow
      * @param teamId  (required)
      * @param workflowId  (required)
-     * @param previewSheetWorkflowRequest  (required)
+     * @param previewSheetWorkflowRequest  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -4728,7 +4723,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call previewSheetWorkflowCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String workflowId, @javax.annotation.Nonnull PreviewSheetWorkflowRequest previewSheetWorkflowRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call previewSheetWorkflowCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String workflowId, @javax.annotation.Nullable PreviewSheetWorkflowRequest previewSheetWorkflowRequest, final ApiCallback _callback) throws ApiException {
         Object localVarPostBody = previewSheetWorkflowRequest;
 
         // create path and map variables
@@ -4763,7 +4758,7 @@ public class IntegrationsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call previewSheetWorkflowValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String workflowId, @javax.annotation.Nonnull PreviewSheetWorkflowRequest previewSheetWorkflowRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call previewSheetWorkflowValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String workflowId, @javax.annotation.Nullable PreviewSheetWorkflowRequest previewSheetWorkflowRequest, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'teamId' is set
         if (teamId == null) {
             throw new ApiException("Missing the required parameter 'teamId' when calling previewSheetWorkflow(Async)");
@@ -4772,11 +4767,6 @@ public class IntegrationsApi {
         // verify the required parameter 'workflowId' is set
         if (workflowId == null) {
             throw new ApiException("Missing the required parameter 'workflowId' when calling previewSheetWorkflow(Async)");
-        }
-
-        // verify the required parameter 'previewSheetWorkflowRequest' is set
-        if (previewSheetWorkflowRequest == null) {
-            throw new ApiException("Missing the required parameter 'previewSheetWorkflowRequest' when calling previewSheetWorkflow(Async)");
         }
 
         return previewSheetWorkflowCall(teamId, workflowId, previewSheetWorkflowRequest, _callback);
@@ -4788,7 +4778,7 @@ public class IntegrationsApi {
      * Reads rows and validates the layout without executing the capability. Also updates workflow validation state. rowLimit defaults to 20 and is bounded to 1–50.
      * @param teamId  (required)
      * @param workflowId  (required)
-     * @param previewSheetWorkflowRequest  (required)
+     * @param previewSheetWorkflowRequest  (optional)
      * @return SheetWorkflowPreview
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -4806,7 +4796,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public SheetWorkflowPreview previewSheetWorkflow(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String workflowId, @javax.annotation.Nonnull PreviewSheetWorkflowRequest previewSheetWorkflowRequest) throws ApiException {
+    public SheetWorkflowPreview previewSheetWorkflow(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String workflowId, @javax.annotation.Nullable PreviewSheetWorkflowRequest previewSheetWorkflowRequest) throws ApiException {
         ApiResponse<SheetWorkflowPreview> localVarResp = previewSheetWorkflowWithHttpInfo(teamId, workflowId, previewSheetWorkflowRequest);
         return localVarResp.getData();
     }
@@ -4816,7 +4806,7 @@ public class IntegrationsApi {
      * Reads rows and validates the layout without executing the capability. Also updates workflow validation state. rowLimit defaults to 20 and is bounded to 1–50.
      * @param teamId  (required)
      * @param workflowId  (required)
-     * @param previewSheetWorkflowRequest  (required)
+     * @param previewSheetWorkflowRequest  (optional)
      * @return ApiResponse&lt;SheetWorkflowPreview&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -4834,7 +4824,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<SheetWorkflowPreview> previewSheetWorkflowWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String workflowId, @javax.annotation.Nonnull PreviewSheetWorkflowRequest previewSheetWorkflowRequest) throws ApiException {
+    public ApiResponse<SheetWorkflowPreview> previewSheetWorkflowWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String workflowId, @javax.annotation.Nullable PreviewSheetWorkflowRequest previewSheetWorkflowRequest) throws ApiException {
         okhttp3.Call localVarCall = previewSheetWorkflowValidateBeforeCall(teamId, workflowId, previewSheetWorkflowRequest, null);
         Type localVarReturnType = new TypeToken<SheetWorkflowPreview>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -4845,7 +4835,7 @@ public class IntegrationsApi {
      * Reads rows and validates the layout without executing the capability. Also updates workflow validation state. rowLimit defaults to 20 and is bounded to 1–50.
      * @param teamId  (required)
      * @param workflowId  (required)
-     * @param previewSheetWorkflowRequest  (required)
+     * @param previewSheetWorkflowRequest  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -4864,7 +4854,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call previewSheetWorkflowAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String workflowId, @javax.annotation.Nonnull PreviewSheetWorkflowRequest previewSheetWorkflowRequest, final ApiCallback<SheetWorkflowPreview> _callback) throws ApiException {
+    public okhttp3.Call previewSheetWorkflowAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String workflowId, @javax.annotation.Nullable PreviewSheetWorkflowRequest previewSheetWorkflowRequest, final ApiCallback<SheetWorkflowPreview> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = previewSheetWorkflowValidateBeforeCall(teamId, workflowId, previewSheetWorkflowRequest, _callback);
         Type localVarReturnType = new TypeToken<SheetWorkflowPreview>(){}.getType();
@@ -4875,7 +4865,7 @@ public class IntegrationsApi {
      * Build call for queueIntegrationLeadExport
      * @param teamId  (required)
      * @param connectionId  (required)
-     * @param queueIntegrationLeadExportRequest  (required)
+     * @param queueIntegrationLeadExportRequest  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -4940,11 +4930,6 @@ public class IntegrationsApi {
             throw new ApiException("Missing the required parameter 'connectionId' when calling queueIntegrationLeadExport(Async)");
         }
 
-        // verify the required parameter 'queueIntegrationLeadExportRequest' is set
-        if (queueIntegrationLeadExportRequest == null) {
-            throw new ApiException("Missing the required parameter 'queueIntegrationLeadExportRequest' when calling queueIntegrationLeadExport(Async)");
-        }
-
         return queueIntegrationLeadExportCall(teamId, connectionId, queueIntegrationLeadExportRequest, _callback);
 
     }
@@ -4954,7 +4939,7 @@ public class IntegrationsApi {
      * Queues selected leads for provider export and returns their count. Supply a stable requestId for request identification. A 202 response acknowledges queuing; poll getIntegrationJob for completion.
      * @param teamId  (required)
      * @param connectionId  (required)
-     * @param queueIntegrationLeadExportRequest  (required)
+     * @param queueIntegrationLeadExportRequest  (optional)
      * @return IntegrationLeadExportResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -4982,7 +4967,7 @@ public class IntegrationsApi {
      * Queues selected leads for provider export and returns their count. Supply a stable requestId for request identification. A 202 response acknowledges queuing; poll getIntegrationJob for completion.
      * @param teamId  (required)
      * @param connectionId  (required)
-     * @param queueIntegrationLeadExportRequest  (required)
+     * @param queueIntegrationLeadExportRequest  (optional)
      * @return ApiResponse&lt;IntegrationLeadExportResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -5011,7 +4996,7 @@ public class IntegrationsApi {
      * Queues selected leads for provider export and returns their count. Supply a stable requestId for request identification. A 202 response acknowledges queuing; poll getIntegrationJob for completion.
      * @param teamId  (required)
      * @param connectionId  (required)
-     * @param queueIntegrationLeadExportRequest  (required)
+     * @param queueIntegrationLeadExportRequest  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -5041,7 +5026,7 @@ public class IntegrationsApi {
      * Build call for queueNotificationTest
      * @param teamId  (required)
      * @param connectionId  (required)
-     * @param queueNotificationTestRequest  (required)
+     * @param queueNotificationTestRequest  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -5060,7 +5045,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call queueNotificationTestCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String connectionId, @javax.annotation.Nonnull QueueNotificationTestRequest queueNotificationTestRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call queueNotificationTestCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String connectionId, @javax.annotation.Nullable QueueNotificationTestRequest queueNotificationTestRequest, final ApiCallback _callback) throws ApiException {
         Object localVarPostBody = queueNotificationTestRequest;
 
         // create path and map variables
@@ -5095,7 +5080,7 @@ public class IntegrationsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call queueNotificationTestValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String connectionId, @javax.annotation.Nonnull QueueNotificationTestRequest queueNotificationTestRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call queueNotificationTestValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String connectionId, @javax.annotation.Nullable QueueNotificationTestRequest queueNotificationTestRequest, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'teamId' is set
         if (teamId == null) {
             throw new ApiException("Missing the required parameter 'teamId' when calling queueNotificationTest(Async)");
@@ -5104,11 +5089,6 @@ public class IntegrationsApi {
         // verify the required parameter 'connectionId' is set
         if (connectionId == null) {
             throw new ApiException("Missing the required parameter 'connectionId' when calling queueNotificationTest(Async)");
-        }
-
-        // verify the required parameter 'queueNotificationTestRequest' is set
-        if (queueNotificationTestRequest == null) {
-            throw new ApiException("Missing the required parameter 'queueNotificationTestRequest' when calling queueNotificationTest(Async)");
         }
 
         return queueNotificationTestCall(teamId, connectionId, queueNotificationTestRequest, _callback);
@@ -5120,7 +5100,7 @@ public class IntegrationsApi {
      * Queues a provider test notification and returns 202. Poll getIntegrationJob for completion. This can send a message to the configured destination.
      * @param teamId  (required)
      * @param connectionId  (required)
-     * @param queueNotificationTestRequest  (required)
+     * @param queueNotificationTestRequest  (optional)
      * @return QueuedIntegrationJobResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -5138,7 +5118,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public QueuedIntegrationJobResponse queueNotificationTest(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String connectionId, @javax.annotation.Nonnull QueueNotificationTestRequest queueNotificationTestRequest) throws ApiException {
+    public QueuedIntegrationJobResponse queueNotificationTest(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String connectionId, @javax.annotation.Nullable QueueNotificationTestRequest queueNotificationTestRequest) throws ApiException {
         ApiResponse<QueuedIntegrationJobResponse> localVarResp = queueNotificationTestWithHttpInfo(teamId, connectionId, queueNotificationTestRequest);
         return localVarResp.getData();
     }
@@ -5148,7 +5128,7 @@ public class IntegrationsApi {
      * Queues a provider test notification and returns 202. Poll getIntegrationJob for completion. This can send a message to the configured destination.
      * @param teamId  (required)
      * @param connectionId  (required)
-     * @param queueNotificationTestRequest  (required)
+     * @param queueNotificationTestRequest  (optional)
      * @return ApiResponse&lt;QueuedIntegrationJobResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -5166,7 +5146,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<QueuedIntegrationJobResponse> queueNotificationTestWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String connectionId, @javax.annotation.Nonnull QueueNotificationTestRequest queueNotificationTestRequest) throws ApiException {
+    public ApiResponse<QueuedIntegrationJobResponse> queueNotificationTestWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String connectionId, @javax.annotation.Nullable QueueNotificationTestRequest queueNotificationTestRequest) throws ApiException {
         okhttp3.Call localVarCall = queueNotificationTestValidateBeforeCall(teamId, connectionId, queueNotificationTestRequest, null);
         Type localVarReturnType = new TypeToken<QueuedIntegrationJobResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -5177,7 +5157,7 @@ public class IntegrationsApi {
      * Queues a provider test notification and returns 202. Poll getIntegrationJob for completion. This can send a message to the configured destination.
      * @param teamId  (required)
      * @param connectionId  (required)
-     * @param queueNotificationTestRequest  (required)
+     * @param queueNotificationTestRequest  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -5196,7 +5176,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call queueNotificationTestAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String connectionId, @javax.annotation.Nonnull QueueNotificationTestRequest queueNotificationTestRequest, final ApiCallback<QueuedIntegrationJobResponse> _callback) throws ApiException {
+    public okhttp3.Call queueNotificationTestAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String connectionId, @javax.annotation.Nullable QueueNotificationTestRequest queueNotificationTestRequest, final ApiCallback<QueuedIntegrationJobResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = queueNotificationTestValidateBeforeCall(teamId, connectionId, queueNotificationTestRequest, _callback);
         Type localVarReturnType = new TypeToken<QueuedIntegrationJobResponse>(){}.getType();
@@ -5539,7 +5519,7 @@ public class IntegrationsApi {
      * Build call for runSheetWorkflow
      * @param teamId  (required)
      * @param workflowId  (required)
-     * @param runSheetWorkflowRequest  (required)
+     * @param runSheetWorkflowRequest  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -5558,7 +5538,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call runSheetWorkflowCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String workflowId, @javax.annotation.Nonnull RunSheetWorkflowRequest runSheetWorkflowRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call runSheetWorkflowCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String workflowId, @javax.annotation.Nullable RunSheetWorkflowRequest runSheetWorkflowRequest, final ApiCallback _callback) throws ApiException {
         Object localVarPostBody = runSheetWorkflowRequest;
 
         // create path and map variables
@@ -5593,7 +5573,7 @@ public class IntegrationsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call runSheetWorkflowValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String workflowId, @javax.annotation.Nonnull RunSheetWorkflowRequest runSheetWorkflowRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call runSheetWorkflowValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String workflowId, @javax.annotation.Nullable RunSheetWorkflowRequest runSheetWorkflowRequest, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'teamId' is set
         if (teamId == null) {
             throw new ApiException("Missing the required parameter 'teamId' when calling runSheetWorkflow(Async)");
@@ -5602,11 +5582,6 @@ public class IntegrationsApi {
         // verify the required parameter 'workflowId' is set
         if (workflowId == null) {
             throw new ApiException("Missing the required parameter 'workflowId' when calling runSheetWorkflow(Async)");
-        }
-
-        // verify the required parameter 'runSheetWorkflowRequest' is set
-        if (runSheetWorkflowRequest == null) {
-            throw new ApiException("Missing the required parameter 'runSheetWorkflowRequest' when calling runSheetWorkflow(Async)");
         }
 
         return runSheetWorkflowCall(teamId, workflowId, runSheetWorkflowRequest, _callback);
@@ -5618,7 +5593,7 @@ public class IntegrationsApi {
      * Queues writeback and returns 202, not completion. Supply a stable requestId to identify this workflow revision and request; omission creates a new request ID. Poll getIntegrationJob for completion.
      * @param teamId  (required)
      * @param workflowId  (required)
-     * @param runSheetWorkflowRequest  (required)
+     * @param runSheetWorkflowRequest  (optional)
      * @return QueuedIntegrationJobResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -5636,7 +5611,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public QueuedIntegrationJobResponse runSheetWorkflow(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String workflowId, @javax.annotation.Nonnull RunSheetWorkflowRequest runSheetWorkflowRequest) throws ApiException {
+    public QueuedIntegrationJobResponse runSheetWorkflow(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String workflowId, @javax.annotation.Nullable RunSheetWorkflowRequest runSheetWorkflowRequest) throws ApiException {
         ApiResponse<QueuedIntegrationJobResponse> localVarResp = runSheetWorkflowWithHttpInfo(teamId, workflowId, runSheetWorkflowRequest);
         return localVarResp.getData();
     }
@@ -5646,7 +5621,7 @@ public class IntegrationsApi {
      * Queues writeback and returns 202, not completion. Supply a stable requestId to identify this workflow revision and request; omission creates a new request ID. Poll getIntegrationJob for completion.
      * @param teamId  (required)
      * @param workflowId  (required)
-     * @param runSheetWorkflowRequest  (required)
+     * @param runSheetWorkflowRequest  (optional)
      * @return ApiResponse&lt;QueuedIntegrationJobResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -5664,7 +5639,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<QueuedIntegrationJobResponse> runSheetWorkflowWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String workflowId, @javax.annotation.Nonnull RunSheetWorkflowRequest runSheetWorkflowRequest) throws ApiException {
+    public ApiResponse<QueuedIntegrationJobResponse> runSheetWorkflowWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String workflowId, @javax.annotation.Nullable RunSheetWorkflowRequest runSheetWorkflowRequest) throws ApiException {
         okhttp3.Call localVarCall = runSheetWorkflowValidateBeforeCall(teamId, workflowId, runSheetWorkflowRequest, null);
         Type localVarReturnType = new TypeToken<QueuedIntegrationJobResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -5675,7 +5650,7 @@ public class IntegrationsApi {
      * Queues writeback and returns 202, not completion. Supply a stable requestId to identify this workflow revision and request; omission creates a new request ID. Poll getIntegrationJob for completion.
      * @param teamId  (required)
      * @param workflowId  (required)
-     * @param runSheetWorkflowRequest  (required)
+     * @param runSheetWorkflowRequest  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -5694,7 +5669,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call runSheetWorkflowAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String workflowId, @javax.annotation.Nonnull RunSheetWorkflowRequest runSheetWorkflowRequest, final ApiCallback<QueuedIntegrationJobResponse> _callback) throws ApiException {
+    public okhttp3.Call runSheetWorkflowAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String workflowId, @javax.annotation.Nullable RunSheetWorkflowRequest runSheetWorkflowRequest, final ApiCallback<QueuedIntegrationJobResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = runSheetWorkflowValidateBeforeCall(teamId, workflowId, runSheetWorkflowRequest, _callback);
         Type localVarReturnType = new TypeToken<QueuedIntegrationJobResponse>(){}.getType();
@@ -5864,7 +5839,7 @@ public class IntegrationsApi {
     /**
      * Build call for startAttioOAuth
      * @param teamId  (required)
-     * @param startAttioOAuthRequest  (required)
+     * @param startAttioOAuthRequest  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -5883,7 +5858,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call startAttioOAuthCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull StartAttioOAuthRequest startAttioOAuthRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call startAttioOAuthCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nullable StartAttioOAuthRequest startAttioOAuthRequest, final ApiCallback _callback) throws ApiException {
         Object localVarPostBody = startAttioOAuthRequest;
 
         // create path and map variables
@@ -5917,15 +5892,10 @@ public class IntegrationsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call startAttioOAuthValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull StartAttioOAuthRequest startAttioOAuthRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call startAttioOAuthValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nullable StartAttioOAuthRequest startAttioOAuthRequest, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'teamId' is set
         if (teamId == null) {
             throw new ApiException("Missing the required parameter 'teamId' when calling startAttioOAuth(Async)");
-        }
-
-        // verify the required parameter 'startAttioOAuthRequest' is set
-        if (startAttioOAuthRequest == null) {
-            throw new ApiException("Missing the required parameter 'startAttioOAuthRequest' when calling startAttioOAuth(Async)");
         }
 
         return startAttioOAuthCall(teamId, startAttioOAuthRequest, _callback);
@@ -5936,7 +5906,7 @@ public class IntegrationsApi {
      * Start Attio authorization
      * Creates an authorization transaction and returns its URL and expiry. Complete consent in a browser.
      * @param teamId  (required)
-     * @param startAttioOAuthRequest  (required)
+     * @param startAttioOAuthRequest  (optional)
      * @return IntegrationOAuthStartResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -5954,7 +5924,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public IntegrationOAuthStartResponse startAttioOAuth(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull StartAttioOAuthRequest startAttioOAuthRequest) throws ApiException {
+    public IntegrationOAuthStartResponse startAttioOAuth(@javax.annotation.Nonnull String teamId, @javax.annotation.Nullable StartAttioOAuthRequest startAttioOAuthRequest) throws ApiException {
         ApiResponse<IntegrationOAuthStartResponse> localVarResp = startAttioOAuthWithHttpInfo(teamId, startAttioOAuthRequest);
         return localVarResp.getData();
     }
@@ -5963,7 +5933,7 @@ public class IntegrationsApi {
      * Start Attio authorization
      * Creates an authorization transaction and returns its URL and expiry. Complete consent in a browser.
      * @param teamId  (required)
-     * @param startAttioOAuthRequest  (required)
+     * @param startAttioOAuthRequest  (optional)
      * @return ApiResponse&lt;IntegrationOAuthStartResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -5981,7 +5951,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<IntegrationOAuthStartResponse> startAttioOAuthWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull StartAttioOAuthRequest startAttioOAuthRequest) throws ApiException {
+    public ApiResponse<IntegrationOAuthStartResponse> startAttioOAuthWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nullable StartAttioOAuthRequest startAttioOAuthRequest) throws ApiException {
         okhttp3.Call localVarCall = startAttioOAuthValidateBeforeCall(teamId, startAttioOAuthRequest, null);
         Type localVarReturnType = new TypeToken<IntegrationOAuthStartResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -5991,7 +5961,7 @@ public class IntegrationsApi {
      * Start Attio authorization (asynchronously)
      * Creates an authorization transaction and returns its URL and expiry. Complete consent in a browser.
      * @param teamId  (required)
-     * @param startAttioOAuthRequest  (required)
+     * @param startAttioOAuthRequest  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -6010,7 +5980,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call startAttioOAuthAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull StartAttioOAuthRequest startAttioOAuthRequest, final ApiCallback<IntegrationOAuthStartResponse> _callback) throws ApiException {
+    public okhttp3.Call startAttioOAuthAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nullable StartAttioOAuthRequest startAttioOAuthRequest, final ApiCallback<IntegrationOAuthStartResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = startAttioOAuthValidateBeforeCall(teamId, startAttioOAuthRequest, _callback);
         Type localVarReturnType = new TypeToken<IntegrationOAuthStartResponse>(){}.getType();
@@ -6020,7 +5990,7 @@ public class IntegrationsApi {
     /**
      * Build call for startGoogleSheetsOAuth
      * @param teamId  (required)
-     * @param startGoogleSheetsOAuthRequest  (required)
+     * @param startGoogleSheetsOAuthRequest  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -6039,7 +6009,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call startGoogleSheetsOAuthCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull StartGoogleSheetsOAuthRequest startGoogleSheetsOAuthRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call startGoogleSheetsOAuthCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nullable StartGoogleSheetsOAuthRequest startGoogleSheetsOAuthRequest, final ApiCallback _callback) throws ApiException {
         Object localVarPostBody = startGoogleSheetsOAuthRequest;
 
         // create path and map variables
@@ -6073,15 +6043,10 @@ public class IntegrationsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call startGoogleSheetsOAuthValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull StartGoogleSheetsOAuthRequest startGoogleSheetsOAuthRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call startGoogleSheetsOAuthValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nullable StartGoogleSheetsOAuthRequest startGoogleSheetsOAuthRequest, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'teamId' is set
         if (teamId == null) {
             throw new ApiException("Missing the required parameter 'teamId' when calling startGoogleSheetsOAuth(Async)");
-        }
-
-        // verify the required parameter 'startGoogleSheetsOAuthRequest' is set
-        if (startGoogleSheetsOAuthRequest == null) {
-            throw new ApiException("Missing the required parameter 'startGoogleSheetsOAuthRequest' when calling startGoogleSheetsOAuth(Async)");
         }
 
         return startGoogleSheetsOAuthCall(teamId, startGoogleSheetsOAuthRequest, _callback);
@@ -6092,7 +6057,7 @@ public class IntegrationsApi {
      * Start Google Sheets authorization
      * Creates a short-lived authorization transaction. Open authorizationUrl in a browser to complete provider consent before using the resulting connection.
      * @param teamId  (required)
-     * @param startGoogleSheetsOAuthRequest  (required)
+     * @param startGoogleSheetsOAuthRequest  (optional)
      * @return IntegrationOAuthStartResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -6110,7 +6075,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public IntegrationOAuthStartResponse startGoogleSheetsOAuth(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull StartGoogleSheetsOAuthRequest startGoogleSheetsOAuthRequest) throws ApiException {
+    public IntegrationOAuthStartResponse startGoogleSheetsOAuth(@javax.annotation.Nonnull String teamId, @javax.annotation.Nullable StartGoogleSheetsOAuthRequest startGoogleSheetsOAuthRequest) throws ApiException {
         ApiResponse<IntegrationOAuthStartResponse> localVarResp = startGoogleSheetsOAuthWithHttpInfo(teamId, startGoogleSheetsOAuthRequest);
         return localVarResp.getData();
     }
@@ -6119,7 +6084,7 @@ public class IntegrationsApi {
      * Start Google Sheets authorization
      * Creates a short-lived authorization transaction. Open authorizationUrl in a browser to complete provider consent before using the resulting connection.
      * @param teamId  (required)
-     * @param startGoogleSheetsOAuthRequest  (required)
+     * @param startGoogleSheetsOAuthRequest  (optional)
      * @return ApiResponse&lt;IntegrationOAuthStartResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -6137,7 +6102,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<IntegrationOAuthStartResponse> startGoogleSheetsOAuthWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull StartGoogleSheetsOAuthRequest startGoogleSheetsOAuthRequest) throws ApiException {
+    public ApiResponse<IntegrationOAuthStartResponse> startGoogleSheetsOAuthWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nullable StartGoogleSheetsOAuthRequest startGoogleSheetsOAuthRequest) throws ApiException {
         okhttp3.Call localVarCall = startGoogleSheetsOAuthValidateBeforeCall(teamId, startGoogleSheetsOAuthRequest, null);
         Type localVarReturnType = new TypeToken<IntegrationOAuthStartResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -6147,7 +6112,7 @@ public class IntegrationsApi {
      * Start Google Sheets authorization (asynchronously)
      * Creates a short-lived authorization transaction. Open authorizationUrl in a browser to complete provider consent before using the resulting connection.
      * @param teamId  (required)
-     * @param startGoogleSheetsOAuthRequest  (required)
+     * @param startGoogleSheetsOAuthRequest  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -6166,7 +6131,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call startGoogleSheetsOAuthAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull StartGoogleSheetsOAuthRequest startGoogleSheetsOAuthRequest, final ApiCallback<IntegrationOAuthStartResponse> _callback) throws ApiException {
+    public okhttp3.Call startGoogleSheetsOAuthAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nullable StartGoogleSheetsOAuthRequest startGoogleSheetsOAuthRequest, final ApiCallback<IntegrationOAuthStartResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = startGoogleSheetsOAuthValidateBeforeCall(teamId, startGoogleSheetsOAuthRequest, _callback);
         Type localVarReturnType = new TypeToken<IntegrationOAuthStartResponse>(){}.getType();
@@ -6177,7 +6142,7 @@ public class IntegrationsApi {
      * Build call for startIntegrationOAuth
      * @param teamId  (required)
      * @param provider  (required)
-     * @param startIntegrationOAuthRequest  (required)
+     * @param startIntegrationOAuthRequest  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -6196,7 +6161,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call startIntegrationOAuthCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String provider, @javax.annotation.Nonnull StartIntegrationOAuthRequest startIntegrationOAuthRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call startIntegrationOAuthCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String provider, @javax.annotation.Nullable StartIntegrationOAuthRequest startIntegrationOAuthRequest, final ApiCallback _callback) throws ApiException {
         Object localVarPostBody = startIntegrationOAuthRequest;
 
         // create path and map variables
@@ -6231,7 +6196,7 @@ public class IntegrationsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call startIntegrationOAuthValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String provider, @javax.annotation.Nonnull StartIntegrationOAuthRequest startIntegrationOAuthRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call startIntegrationOAuthValidateBeforeCall(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String provider, @javax.annotation.Nullable StartIntegrationOAuthRequest startIntegrationOAuthRequest, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'teamId' is set
         if (teamId == null) {
             throw new ApiException("Missing the required parameter 'teamId' when calling startIntegrationOAuth(Async)");
@@ -6240,11 +6205,6 @@ public class IntegrationsApi {
         // verify the required parameter 'provider' is set
         if (provider == null) {
             throw new ApiException("Missing the required parameter 'provider' when calling startIntegrationOAuth(Async)");
-        }
-
-        // verify the required parameter 'startIntegrationOAuthRequest' is set
-        if (startIntegrationOAuthRequest == null) {
-            throw new ApiException("Missing the required parameter 'startIntegrationOAuthRequest' when calling startIntegrationOAuth(Async)");
         }
 
         return startIntegrationOAuthCall(teamId, provider, startIntegrationOAuthRequest, _callback);
@@ -6256,7 +6216,7 @@ public class IntegrationsApi {
      * Starts authorization for the supported provider. Complete consent at authorizationUrl before configuring the connection. Provider-specific authorizationServer and resourceUrl inputs are validated by the server.
      * @param teamId  (required)
      * @param provider  (required)
-     * @param startIntegrationOAuthRequest  (required)
+     * @param startIntegrationOAuthRequest  (optional)
      * @return IntegrationOAuthStartResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -6274,7 +6234,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public IntegrationOAuthStartResponse startIntegrationOAuth(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String provider, @javax.annotation.Nonnull StartIntegrationOAuthRequest startIntegrationOAuthRequest) throws ApiException {
+    public IntegrationOAuthStartResponse startIntegrationOAuth(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String provider, @javax.annotation.Nullable StartIntegrationOAuthRequest startIntegrationOAuthRequest) throws ApiException {
         ApiResponse<IntegrationOAuthStartResponse> localVarResp = startIntegrationOAuthWithHttpInfo(teamId, provider, startIntegrationOAuthRequest);
         return localVarResp.getData();
     }
@@ -6284,7 +6244,7 @@ public class IntegrationsApi {
      * Starts authorization for the supported provider. Complete consent at authorizationUrl before configuring the connection. Provider-specific authorizationServer and resourceUrl inputs are validated by the server.
      * @param teamId  (required)
      * @param provider  (required)
-     * @param startIntegrationOAuthRequest  (required)
+     * @param startIntegrationOAuthRequest  (optional)
      * @return ApiResponse&lt;IntegrationOAuthStartResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -6302,7 +6262,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<IntegrationOAuthStartResponse> startIntegrationOAuthWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String provider, @javax.annotation.Nonnull StartIntegrationOAuthRequest startIntegrationOAuthRequest) throws ApiException {
+    public ApiResponse<IntegrationOAuthStartResponse> startIntegrationOAuthWithHttpInfo(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String provider, @javax.annotation.Nullable StartIntegrationOAuthRequest startIntegrationOAuthRequest) throws ApiException {
         okhttp3.Call localVarCall = startIntegrationOAuthValidateBeforeCall(teamId, provider, startIntegrationOAuthRequest, null);
         Type localVarReturnType = new TypeToken<IntegrationOAuthStartResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -6313,7 +6273,7 @@ public class IntegrationsApi {
      * Starts authorization for the supported provider. Complete consent at authorizationUrl before configuring the connection. Provider-specific authorizationServer and resourceUrl inputs are validated by the server.
      * @param teamId  (required)
      * @param provider  (required)
-     * @param startIntegrationOAuthRequest  (required)
+     * @param startIntegrationOAuthRequest  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -6332,7 +6292,7 @@ public class IntegrationsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call startIntegrationOAuthAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String provider, @javax.annotation.Nonnull StartIntegrationOAuthRequest startIntegrationOAuthRequest, final ApiCallback<IntegrationOAuthStartResponse> _callback) throws ApiException {
+    public okhttp3.Call startIntegrationOAuthAsync(@javax.annotation.Nonnull String teamId, @javax.annotation.Nonnull String provider, @javax.annotation.Nullable StartIntegrationOAuthRequest startIntegrationOAuthRequest, final ApiCallback<IntegrationOAuthStartResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = startIntegrationOAuthValidateBeforeCall(teamId, provider, startIntegrationOAuthRequest, _callback);
         Type localVarReturnType = new TypeToken<IntegrationOAuthStartResponse>(){}.getType();

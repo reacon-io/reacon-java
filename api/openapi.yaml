@@ -1439,7 +1439,7 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/UpdateLeadRequest"
-        required: true
+        required: false
       responses:
         "200":
           content:
@@ -2802,7 +2802,7 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/StartIntegrationOAuthRequest"
-        required: true
+        required: false
       responses:
         "201":
           content:
@@ -2888,7 +2888,7 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/StartAttioOAuthRequest"
-        required: true
+        required: false
       responses:
         "201":
           content:
@@ -3888,7 +3888,7 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/QueueIntegrationLeadExportRequest"
-        required: true
+        required: false
       responses:
         "202":
           content:
@@ -4159,7 +4159,7 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/QueueNotificationTestRequest"
-        required: true
+        required: false
       responses:
         "202":
           content:
@@ -4691,7 +4691,7 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/StartGoogleSheetsOAuthRequest"
-        required: true
+        required: false
       responses:
         "201":
           content:
@@ -5144,7 +5144,7 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/LinkMcpIdentityRequest"
-        required: true
+        required: false
       responses:
         "201":
           content:
@@ -5663,7 +5663,7 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/PreviewSheetWorkflowRequest"
-        required: true
+        required: false
       responses:
         "200":
           content:
@@ -5759,7 +5759,7 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/RunSheetWorkflowRequest"
-        required: true
+        required: false
       responses:
         "202":
           content:

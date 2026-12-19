@@ -889,7 +889,7 @@ public class LeadsApi {
     /**
      * Build call for updateLead
      * @param leadId  (required)
-     * @param updateLeadRequest  (required)
+     * @param updateLeadRequest  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -907,7 +907,7 @@ public class LeadsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateLeadCall(@javax.annotation.Nonnull String leadId, @javax.annotation.Nonnull UpdateLeadRequest updateLeadRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call updateLeadCall(@javax.annotation.Nonnull String leadId, @javax.annotation.Nullable UpdateLeadRequest updateLeadRequest, final ApiCallback _callback) throws ApiException {
         Object localVarPostBody = updateLeadRequest;
 
         // create path and map variables
@@ -941,15 +941,10 @@ public class LeadsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateLeadValidateBeforeCall(@javax.annotation.Nonnull String leadId, @javax.annotation.Nonnull UpdateLeadRequest updateLeadRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateLeadValidateBeforeCall(@javax.annotation.Nonnull String leadId, @javax.annotation.Nullable UpdateLeadRequest updateLeadRequest, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'leadId' is set
         if (leadId == null) {
             throw new ApiException("Missing the required parameter 'leadId' when calling updateLead(Async)");
-        }
-
-        // verify the required parameter 'updateLeadRequest' is set
-        if (updateLeadRequest == null) {
-            throw new ApiException("Missing the required parameter 'updateLeadRequest' when calling updateLead(Async)");
         }
 
         return updateLeadCall(leadId, updateLeadRequest, _callback);
@@ -960,7 +955,7 @@ public class LeadsApi {
      * Update a lead
      * Updates a lead visible to the authenticated team and returns the updated lead envelope. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
      * @param leadId  (required)
-     * @param updateLeadRequest  (required)
+     * @param updateLeadRequest  (optional)
      * @return UpdateLeadResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -977,7 +972,7 @@ public class LeadsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public UpdateLeadResponse updateLead(@javax.annotation.Nonnull String leadId, @javax.annotation.Nonnull UpdateLeadRequest updateLeadRequest) throws ApiException {
+    public UpdateLeadResponse updateLead(@javax.annotation.Nonnull String leadId, @javax.annotation.Nullable UpdateLeadRequest updateLeadRequest) throws ApiException {
         ApiResponse<UpdateLeadResponse> localVarResp = updateLeadWithHttpInfo(leadId, updateLeadRequest);
         return localVarResp.getData();
     }
@@ -986,7 +981,7 @@ public class LeadsApi {
      * Update a lead
      * Updates a lead visible to the authenticated team and returns the updated lead envelope. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
      * @param leadId  (required)
-     * @param updateLeadRequest  (required)
+     * @param updateLeadRequest  (optional)
      * @return ApiResponse&lt;UpdateLeadResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1003,7 +998,7 @@ public class LeadsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<UpdateLeadResponse> updateLeadWithHttpInfo(@javax.annotation.Nonnull String leadId, @javax.annotation.Nonnull UpdateLeadRequest updateLeadRequest) throws ApiException {
+    public ApiResponse<UpdateLeadResponse> updateLeadWithHttpInfo(@javax.annotation.Nonnull String leadId, @javax.annotation.Nullable UpdateLeadRequest updateLeadRequest) throws ApiException {
         okhttp3.Call localVarCall = updateLeadValidateBeforeCall(leadId, updateLeadRequest, null);
         Type localVarReturnType = new TypeToken<UpdateLeadResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -1013,7 +1008,7 @@ public class LeadsApi {
      * Update a lead (asynchronously)
      * Updates a lead visible to the authenticated team and returns the updated lead envelope. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
      * @param leadId  (required)
-     * @param updateLeadRequest  (required)
+     * @param updateLeadRequest  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1031,7 +1026,7 @@ public class LeadsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateLeadAsync(@javax.annotation.Nonnull String leadId, @javax.annotation.Nonnull UpdateLeadRequest updateLeadRequest, final ApiCallback<UpdateLeadResponse> _callback) throws ApiException {
+    public okhttp3.Call updateLeadAsync(@javax.annotation.Nonnull String leadId, @javax.annotation.Nullable UpdateLeadRequest updateLeadRequest, final ApiCallback<UpdateLeadResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = updateLeadValidateBeforeCall(leadId, updateLeadRequest, _callback);
         Type localVarReturnType = new TypeToken<UpdateLeadResponse>(){}.getType();
