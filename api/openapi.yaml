@@ -1439,6 +1439,7 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/UpdateLeadRequest"
+        required: true
       responses:
         "200":
           content:
@@ -2801,6 +2802,7 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/StartIntegrationOAuthRequest"
+        required: true
       responses:
         "201":
           content:
@@ -2886,6 +2888,7 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/StartAttioOAuthRequest"
+        required: true
       responses:
         "201":
           content:
@@ -3885,6 +3888,7 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/QueueIntegrationLeadExportRequest"
+        required: true
       responses:
         "202":
           content:
@@ -4155,6 +4159,7 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/QueueNotificationTestRequest"
+        required: true
       responses:
         "202":
           content:
@@ -4686,6 +4691,7 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/StartGoogleSheetsOAuthRequest"
+        required: true
       responses:
         "201":
           content:
@@ -5138,6 +5144,7 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/LinkMcpIdentityRequest"
+        required: true
       responses:
         "201":
           content:
@@ -5656,6 +5663,7 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/PreviewSheetWorkflowRequest"
+        required: true
       responses:
         "200":
           content:
@@ -5751,6 +5759,7 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/RunSheetWorkflowRequest"
+        required: true
       responses:
         "202":
           content:

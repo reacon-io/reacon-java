@@ -1,14 +1,17 @@
 import { mkdir, readFile, writeFile, realpath } from 'node:fs/promises';
 import { join } from 'node:path';
+import { rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
+// A stalled npm install (10.0.0-beta.4: tarball extraction idle for 70 min) is killed after 5 min and retried once.
+const npmInstall=(args,cwd)=>{for(let attempt=1;;attempt++){try{return execFileSync('npm',['install',...args],{cwd,stdio:'inherit',timeout:300000,killSignal:'SIGKILL'});}catch(error){if(attempt>1||error.code!=='ETIMEDOUT')throw error;console.error('npm install exceeded 300 s; retrying once with a clean node_modules');rmSync(join(cwd,'node_modules'),{recursive:true,force:true});}}};
 const version = process.env.REACON_SDK_PACKAGE_VERSION;
 assert.match(version, /^\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.\d+)?$/);
 const directory = '/results/npm-consumer', archive = `/artifacts/reacon-io-sdk-${version}.tgz`;
 await mkdir(directory);
 await writeFile(join(directory, 'package.json'), JSON.stringify({ private: true }));
-execFileSync('npm', ['install','--ignore-scripts','--no-audit','--no-fund','--cache','/cache/npm',archive], { cwd: directory, stdio: 'inherit' });
+npmInstall(['--ignore-scripts','--no-audit','--no-fund','--cache','/cache/npm',archive], directory);
 const installed = join(directory, 'node_modules/@reacon-io/sdk');
 assert.equal(await realpath(installed), installed);
 assert.equal(JSON.parse(await readFile(join(installed, 'package.json'))).version, version);
