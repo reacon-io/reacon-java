@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
   "family": "java",
-  "packageVersion": "10.0.0-beta.5",
-  "canonicalVersion": "10.0.0-beta.5",
+  "packageVersion": "10.0.0-beta.6",
+  "canonicalVersion": "10.0.0-beta.6",
   "image": "maven@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320",
   "contractSha256": "285cce69acbf28565fcd4b1030eb0296f2588122d95ec18d31397750383b2270",
   "recordingIndexSha256": "063ea925b10d8c658ad6438e472ac62d1ffa0519b848cfa00f1a13e2d2906279",
