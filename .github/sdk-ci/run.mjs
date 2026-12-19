@@ -3,7 +3,7 @@ import { privateNativeCache } from './private-native-cache.mjs';
 import { readFile, writeFile, mkdir, cp, readdir } from 'node:fs/promises';
 import { createWriteStream } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { spawn } from 'node:child_process';
+import { runBoundedContainer, npmNetworkEnvironment } from './bounded-container.mjs';
 import { dirname, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
@@ -87,6 +87,7 @@ try {
     CARGO_HOME: '/cache/cargo', CARGO_TARGET_DIR: '/cache/target',
     ...(prebuilt ? {REACON_REUSE_ARTIFACTS: '/prebuilt/artifacts'} : {}),
     DOTNET_CLI_HOME: '/cache/dotnet', NUGET_PACKAGES: '/cache/nuget', DOTNET_CLI_TELEMETRY_OPTOUT: '1',
+    ...(family === 'typescript' ? npmNetworkEnvironment : {}),
   };
   const args = ['run', '--rm', ...resourceArgs, '--network', 'host', ...fixtureProxyDockerArgs(), '--user', `${process.getuid()}:${process.getgid()}`,
     ...(prebuilt ? ['-v', `${prebuiltDirectory}:/prebuilt:ro`] : []),
@@ -94,12 +95,7 @@ try {
     '-v', `${work}:/work`, '-v', `${cache}:/cache`, '-v', `${output}:/results`, '-w', '/work',
     ...Object.entries(env).flatMap(([name, value]) => ['-e', `${name}=${value}`]), manifest.image, 'sh', `/ci/${family}.sh`];
   const log = createWriteStream(resolve(output, 'run.log'));
-  const runContainer = async args => await new Promise((done, reject) => {
-    const child = spawn('docker', args, { stdio: ['ignore', 'pipe', 'pipe'] });
-    child.stdout.pipe(process.stdout); child.stderr.pipe(process.stderr);
-    child.stdout.pipe(log, { end: false }); child.stderr.pipe(log, { end: false });
-    child.once('error', reject); child.once('close', code => done(code ?? 1));
-  });
+  const runContainer = args => runBoundedContainer(args, { outputs: [process.stdout, log] });
   const buildExitCode = await runContainer(args);
   let httpPolicy = null, pagination = null, pythonHttpPolicy = null;
   let streamExitCode = null, streamRuntime = null, streamPackageFiles = null, streamFailure = null;
@@ -161,6 +157,7 @@ try {
   await new Promise(done => log.end(done));
   const exitCode = buildExitCode || streamExitCode || (streamFailure ? 1 : 0);
   const results = [], failures = [];
+  if (buildExitCode === 124 || streamExitCode === 124) failures.push('CI container exceeded its wall clock');
   if (streamFailure) failures.push(streamFailure);
   if (streamExitCode !== 0) failures.push('Installed streaming container did not pass');
   for (const mode of modes) {
