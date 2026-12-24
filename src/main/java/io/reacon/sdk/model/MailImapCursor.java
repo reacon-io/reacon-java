@@ -19,6 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import io.reacon.sdk.model.MailImapSkippedMessages;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.Arrays;
@@ -59,6 +60,7 @@ public class MailImapCursor {
     switch (wireName) {
       case SERIALIZED_NAME_LAST_UID: return reaconPresentFields.contains(SERIALIZED_NAME_LAST_UID) || this.lastUid != null;
       case SERIALIZED_NAME_MAILBOX_PATH: return reaconPresentFields.contains(SERIALIZED_NAME_MAILBOX_PATH) || this.mailboxPath != null;
+      case SERIALIZED_NAME_SKIPPED: return reaconPresentFields.contains(SERIALIZED_NAME_SKIPPED) || this.skipped != null;
       case SERIALIZED_NAME_UID_VALIDITY: return reaconPresentFields.contains(SERIALIZED_NAME_UID_VALIDITY) || this.uidValidity != null;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
     }
@@ -70,6 +72,7 @@ public class MailImapCursor {
     switch (wireName) {
       case SERIALIZED_NAME_LAST_UID: this.lastUid = null; break;
       case SERIALIZED_NAME_MAILBOX_PATH: this.mailboxPath = null; break;
+      case SERIALIZED_NAME_SKIPPED: this.skipped = null; break;
       case SERIALIZED_NAME_UID_VALIDITY: this.uidValidity = null; break;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
     }
@@ -85,6 +88,11 @@ public class MailImapCursor {
   @SerializedName(SERIALIZED_NAME_MAILBOX_PATH)
   @javax.annotation.Nonnull
   private String mailboxPath;
+
+  public static final String SERIALIZED_NAME_SKIPPED = "skipped";
+  @SerializedName(SERIALIZED_NAME_SKIPPED)
+  @javax.annotation.Nullable
+  private MailImapSkippedMessages skipped;
 
   public static final String SERIALIZED_NAME_UID_VALIDITY = "uidValidity";
   @SerializedName(SERIALIZED_NAME_UID_VALIDITY)
@@ -133,6 +141,27 @@ public class MailImapCursor {
   public void setMailboxPath(@javax.annotation.Nonnull String mailboxPath) {
     this.mailboxPath = mailboxPath;
     this.reaconPresentFields.add(SERIALIZED_NAME_MAILBOX_PATH);
+  }
+
+
+  public MailImapCursor skipped(@javax.annotation.Nullable MailImapSkippedMessages skipped) {
+    this.skipped = skipped;
+    this.reaconPresentFields.add(SERIALIZED_NAME_SKIPPED);
+    return this;
+  }
+
+  /**
+   * Get skipped
+   * @return skipped
+   */
+  @javax.annotation.Nullable
+  public MailImapSkippedMessages getSkipped() {
+    return skipped;
+  }
+
+  public void setSkipped(@javax.annotation.Nullable MailImapSkippedMessages skipped) {
+    this.skipped = skipped;
+    this.reaconPresentFields.add(SERIALIZED_NAME_SKIPPED);
   }
 
 
@@ -213,13 +242,14 @@ public class MailImapCursor {
     MailImapCursor mailImapCursor = (MailImapCursor) o;
     return Objects.equals(this.lastUid, mailImapCursor.lastUid) &&
         Objects.equals(this.mailboxPath, mailImapCursor.mailboxPath) &&
+        Objects.equals(this.skipped, mailImapCursor.skipped) &&
         Objects.equals(this.uidValidity, mailImapCursor.uidValidity)&&
         Objects.equals(this.additionalProperties, mailImapCursor.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(lastUid, mailboxPath, uidValidity, additionalProperties);
+    return Objects.hash(lastUid, mailboxPath, skipped, uidValidity, additionalProperties);
   }
 
   @Override
@@ -228,6 +258,7 @@ public class MailImapCursor {
     sb.append("class MailImapCursor {\n");
     sb.append("    lastUid: ").append(toIndentedString(lastUid)).append("\n");
     sb.append("    mailboxPath: ").append(toIndentedString(mailboxPath)).append("\n");
+    sb.append("    skipped: ").append(toIndentedString(skipped)).append("\n");
     sb.append("    uidValidity: ").append(toIndentedString(uidValidity)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -248,7 +279,7 @@ public class MailImapCursor {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("lastUid", "mailboxPath", "uidValidity"));
+    openapiFields = new HashSet<String>(Arrays.asList("lastUid", "mailboxPath", "skipped", "uidValidity"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("lastUid", "mailboxPath", "uidValidity"));
@@ -277,6 +308,10 @@ public class MailImapCursor {
       if (!jsonObj.get("mailboxPath").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mailboxPath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mailboxPath").toString()));
       }
+      // validate the optional field `skipped`
+      if (jsonObj.get("skipped") != null && !jsonObj.get("skipped").isJsonNull()) {
+        MailImapSkippedMessages.validateJsonElement(jsonObj.get("skipped"));
+      }
       if (!jsonObj.get("uidValidity").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `uidValidity` to be a primitive type in the JSON string but got `%s`", jsonObj.get("uidValidity").toString()));
       }
@@ -304,6 +339,10 @@ public class MailImapCursor {
              if (value.mailboxPath == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_MAILBOX_PATH)) obj.add(SERIALIZED_NAME_MAILBOX_PATH, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_MAILBOX_PATH);
+             }
+             if (value.skipped == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_SKIPPED)) obj.add(SERIALIZED_NAME_SKIPPED, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_SKIPPED);
              }
              if (value.uidValidity == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_UID_VALIDITY)) obj.add(SERIALIZED_NAME_UID_VALIDITY, com.google.gson.JsonNull.INSTANCE);

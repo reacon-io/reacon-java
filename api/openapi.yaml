@@ -1125,12 +1125,17 @@ paths:
       - application/json
   /v1/insights/{email}:
     get:
-      description: "Extracts page mentions and platform findings. JSON returns the\
-        \ aggregate. Accept: text/event-stream selects events discriminated by kind;\
-        \ final carries response and error is terminal. mention_error is an item failure\
-        \ and does not terminate the stream. This executes extraction work despite\
-        \ using GET; do not retry or reconnect automatically. Stream disconnection\
-        \ does not imply that backend work has been cancelled."
+      description: "Costs 1 credit, the price of a reveal: once per team, email and\
+        \ calendar month (UTC), and nothing when your team already revealed or opened\
+        \ the email this month. It works for any address, known to us or not. A search\
+        \ that fails as a whole costs nothing. Without credits the answer is 402;\
+        \ if they run out while a stream runs, it ends with an error event. Extracts\
+        \ page mentions and platform findings. JSON returns the aggregate. Accept:\
+        \ text/event-stream selects events discriminated by kind; final carries response\
+        \ and error is terminal. mention_error is an item failure and does not terminate\
+        \ the stream. This executes extraction work despite using GET; do not retry\
+        \ or reconnect automatically. Stream disconnection does not imply that backend\
+        \ work has been cancelled."
       operationId: getEmailInsights
       parameters:
       - explode: false
@@ -1160,6 +1165,12 @@ paths:
               schema:
                 $ref: "#/components/schemas/ApiError"
           description: HTTP 401 error
+        "402":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+          description: HTTP 402 error
         "403":
           content:
             application/json:
@@ -1190,7 +1201,7 @@ paths:
       summary: Extract insights associated with an email
       tags:
       - Insights
-      x-reacon-billable: false
+      x-reacon-billable: true
       x-reacon-replay-safe: false
       x-reacon-service: public-api
       x-reacon-streaming:
@@ -21182,6 +21193,7 @@ components:
           message: message
           outcome: temporary_failure
           retryAfterMs: 6.027456183070403
+          scope: sender
         mailboxId: mailboxId
         nextAttemptAt: 2000-01-23T04:56:07.000+00:00
         occurredAt: 2000-01-23T04:56:07.000+00:00
@@ -21303,6 +21315,7 @@ components:
             message: message
             outcome: temporary_failure
             retryAfterMs: 6.027456183070403
+            scope: sender
           mailboxId: mailboxId
           nextAttemptAt: 2000-01-23T04:56:07.000+00:00
           occurredAt: 2000-01-23T04:56:07.000+00:00
@@ -21339,6 +21352,7 @@ components:
             message: message
             outcome: temporary_failure
             retryAfterMs: 6.027456183070403
+            scope: sender
           mailboxId: mailboxId
           nextAttemptAt: 2000-01-23T04:56:07.000+00:00
           occurredAt: 2000-01-23T04:56:07.000+00:00
@@ -24022,6 +24036,7 @@ components:
               message: message
               outcome: temporary_failure
               retryAfterMs: 6.027456183070403
+              scope: sender
             mailboxId: mailboxId
             nextAttemptAt: 2000-01-23T04:56:07.000+00:00
             occurredAt: 2000-01-23T04:56:07.000+00:00
@@ -24058,6 +24073,7 @@ components:
               message: message
               outcome: temporary_failure
               retryAfterMs: 6.027456183070403
+              scope: sender
             mailboxId: mailboxId
             nextAttemptAt: 2000-01-23T04:56:07.000+00:00
             occurredAt: 2000-01-23T04:56:07.000+00:00
@@ -24105,6 +24121,7 @@ components:
               message: message
               outcome: temporary_failure
               retryAfterMs: 6.027456183070403
+              scope: sender
             mailboxId: mailboxId
             nextAttemptAt: 2000-01-23T04:56:07.000+00:00
             occurredAt: 2000-01-23T04:56:07.000+00:00
@@ -24141,6 +24158,7 @@ components:
               message: message
               outcome: temporary_failure
               retryAfterMs: 6.027456183070403
+              scope: sender
             mailboxId: mailboxId
             nextAttemptAt: 2000-01-23T04:56:07.000+00:00
             occurredAt: 2000-01-23T04:56:07.000+00:00
@@ -24191,13 +24209,22 @@ components:
             key:
               lastUid: 0.8008281904610115
               mailboxPath: mailboxPath
+              skipped:
+                count: 6.027456183070403
+                recent:
+                - at: at
+                  code: code
+                  uid: 1.4658129805029452
+                - at: at
+                  code: code
+                  uid: 1.4658129805029452
               uidValidity: uidValidity
           imap:
             host: host
             mailboxPaths:
             - mailboxPaths
             - mailboxPaths
-            port: 6.027456183070403
+            port: 5.962133916683182
             security: security
             serverName: serverName
             tlsCa: tlsCa
@@ -24212,7 +24239,7 @@ components:
           smtp:
             host: host
             messageIdDomain: messageIdDomain
-            port: 1.4658129805029452
+            port: 5.637376656633329
             security: security
             serverName: serverName
             tlsCa: tlsCa
@@ -24220,20 +24247,29 @@ components:
           status: status
           tenantId: tenantId
           updatedAt: 2000-01-23T04:56:07.000+00:00
-          version: 5.962133916683182
+          version: 2.3021358869347655
         - createdAt: 2000-01-23T04:56:07.000+00:00
           credentialId: credentialId
           cursors:
             key:
               lastUid: 0.8008281904610115
               mailboxPath: mailboxPath
+              skipped:
+                count: 6.027456183070403
+                recent:
+                - at: at
+                  code: code
+                  uid: 1.4658129805029452
+                - at: at
+                  code: code
+                  uid: 1.4658129805029452
               uidValidity: uidValidity
           imap:
             host: host
             mailboxPaths:
             - mailboxPaths
             - mailboxPaths
-            port: 6.027456183070403
+            port: 5.962133916683182
             security: security
             serverName: serverName
             tlsCa: tlsCa
@@ -24248,7 +24284,7 @@ components:
           smtp:
             host: host
             messageIdDomain: messageIdDomain
-            port: 1.4658129805029452
+            port: 5.637376656633329
             security: security
             serverName: serverName
             tlsCa: tlsCa
@@ -24256,7 +24292,7 @@ components:
           status: status
           tenantId: tenantId
           updatedAt: 2000-01-23T04:56:07.000+00:00
-          version: 5.962133916683182
+          version: 2.3021358869347655
         mailboxes:
         - address:
             email: email
@@ -24317,6 +24353,7 @@ components:
             message: message
             outcome: temporary_failure
             retryAfterMs: 6.027456183070403
+            scope: sender
           leaseExpiresAt: 2000-01-23T04:56:07.000+00:00
           leaseOwner: leaseOwner
           mailboxId: mailboxId
@@ -24408,6 +24445,7 @@ components:
             message: message
             outcome: temporary_failure
             retryAfterMs: 6.027456183070403
+            scope: sender
           leaseExpiresAt: 2000-01-23T04:56:07.000+00:00
           leaseOwner: leaseOwner
           mailboxId: mailboxId
@@ -24866,13 +24904,22 @@ components:
             key:
               lastUid: 0.8008281904610115
               mailboxPath: mailboxPath
+              skipped:
+                count: 6.027456183070403
+                recent:
+                - at: at
+                  code: code
+                  uid: 1.4658129805029452
+                - at: at
+                  code: code
+                  uid: 1.4658129805029452
               uidValidity: uidValidity
           imap:
             host: host
             mailboxPaths:
             - mailboxPaths
             - mailboxPaths
-            port: 6.027456183070403
+            port: 5.962133916683182
             security: security
             serverName: serverName
             tlsCa: tlsCa
@@ -24887,7 +24934,7 @@ components:
           smtp:
             host: host
             messageIdDomain: messageIdDomain
-            port: 1.4658129805029452
+            port: 5.637376656633329
             security: security
             serverName: serverName
             tlsCa: tlsCa
@@ -24895,20 +24942,29 @@ components:
           status: status
           tenantId: tenantId
           updatedAt: 2000-01-23T04:56:07.000+00:00
-          version: 5.962133916683182
+          version: 2.3021358869347655
         - createdAt: 2000-01-23T04:56:07.000+00:00
           credentialId: credentialId
           cursors:
             key:
               lastUid: 0.8008281904610115
               mailboxPath: mailboxPath
+              skipped:
+                count: 6.027456183070403
+                recent:
+                - at: at
+                  code: code
+                  uid: 1.4658129805029452
+                - at: at
+                  code: code
+                  uid: 1.4658129805029452
               uidValidity: uidValidity
           imap:
             host: host
             mailboxPaths:
             - mailboxPaths
             - mailboxPaths
-            port: 6.027456183070403
+            port: 5.962133916683182
             security: security
             serverName: serverName
             tlsCa: tlsCa
@@ -24923,7 +24979,7 @@ components:
           smtp:
             host: host
             messageIdDomain: messageIdDomain
-            port: 1.4658129805029452
+            port: 5.637376656633329
             security: security
             serverName: serverName
             tlsCa: tlsCa
@@ -24931,7 +24987,7 @@ components:
           status: status
           tenantId: tenantId
           updatedAt: 2000-01-23T04:56:07.000+00:00
-          version: 5.962133916683182
+          version: 2.3021358869347655
         health:
         - accepted7d: 0.8008281904610115
           bounced7d: 6.027456183070403
@@ -25680,18 +25736,53 @@ components:
       example:
         lastUid: 0.8008281904610115
         mailboxPath: mailboxPath
+        skipped:
+          count: 6.027456183070403
+          recent:
+          - at: at
+            code: code
+            uid: 1.4658129805029452
+          - at: at
+            code: code
+            uid: 1.4658129805029452
         uidValidity: uidValidity
       properties:
         lastUid:
           type: number
         mailboxPath:
           type: string
+        skipped:
+          $ref: "#/components/schemas/MailImapSkippedMessages"
         uidValidity:
           type: string
       required:
       - lastUid
       - mailboxPath
       - uidValidity
+      type: object
+    MailImapSkippedMessages:
+      description: |-
+        Messages of one folder that Reacon could not read and moved past: a total
+        and the most recent ones, so an operator can find them again.
+      example:
+        count: 6.027456183070403
+        recent:
+        - at: at
+          code: code
+          uid: 1.4658129805029452
+        - at: at
+          code: code
+          uid: 1.4658129805029452
+      properties:
+        count:
+          type: number
+        recent:
+          items:
+            $ref: "#/components/schemas/MailImapSkippedMessages_recent_inner"
+          type: array
+      required:
+      - count
+      - recent
       type: object
     MailInboxMessageRecord:
       example:
@@ -25820,13 +25911,22 @@ components:
           key:
             lastUid: 0.8008281904610115
             mailboxPath: mailboxPath
+            skipped:
+              count: 6.027456183070403
+              recent:
+              - at: at
+                code: code
+                uid: 1.4658129805029452
+              - at: at
+                code: code
+                uid: 1.4658129805029452
             uidValidity: uidValidity
         imap:
           host: host
           mailboxPaths:
           - mailboxPaths
           - mailboxPaths
-          port: 6.027456183070403
+          port: 5.962133916683182
           security: security
           serverName: serverName
           tlsCa: tlsCa
@@ -25841,7 +25941,7 @@ components:
         smtp:
           host: host
           messageIdDomain: messageIdDomain
-          port: 1.4658129805029452
+          port: 5.637376656633329
           security: security
           serverName: serverName
           tlsCa: tlsCa
@@ -25849,7 +25949,7 @@ components:
         status: status
         tenantId: tenantId
         updatedAt: 2000-01-23T04:56:07.000+00:00
-        version: 5.962133916683182
+        version: 2.3021358869347655
       properties:
         createdAt:
           format: date-time
@@ -26610,6 +26710,7 @@ components:
           message: message
           outcome: temporary_failure
           retryAfterMs: 6.027456183070403
+          scope: sender
         leaseExpiresAt: 2000-01-23T04:56:07.000+00:00
         leaseOwner: leaseOwner
         mailboxId: mailboxId
@@ -29763,6 +29864,7 @@ components:
             message: message
             outcome: temporary_failure
             retryAfterMs: 6.027456183070403
+            scope: sender
           leaseExpiresAt: 2000-01-23T04:56:07.000+00:00
           leaseOwner: leaseOwner
           mailboxId: mailboxId
@@ -29987,13 +30089,22 @@ components:
             key:
               lastUid: 0.8008281904610115
               mailboxPath: mailboxPath
+              skipped:
+                count: 6.027456183070403
+                recent:
+                - at: at
+                  code: code
+                  uid: 1.4658129805029452
+                - at: at
+                  code: code
+                  uid: 1.4658129805029452
               uidValidity: uidValidity
           imap:
             host: host
             mailboxPaths:
             - mailboxPaths
             - mailboxPaths
-            port: 6.027456183070403
+            port: 5.962133916683182
             security: security
             serverName: serverName
             tlsCa: tlsCa
@@ -30008,7 +30119,7 @@ components:
           smtp:
             host: host
             messageIdDomain: messageIdDomain
-            port: 1.4658129805029452
+            port: 5.637376656633329
             security: security
             serverName: serverName
             tlsCa: tlsCa
@@ -30016,7 +30127,7 @@ components:
           status: status
           tenantId: tenantId
           updatedAt: 2000-01-23T04:56:07.000+00:00
-          version: 5.962133916683182
+          version: 2.3021358869347655
         mailbox:
           address:
             email: email
@@ -30062,6 +30173,7 @@ components:
             message: message
             outcome: temporary_failure
             retryAfterMs: 6.027456183070403
+            scope: sender
           leaseExpiresAt: 2000-01-23T04:56:07.000+00:00
           leaseOwner: leaseOwner
           mailboxId: mailboxId
@@ -30162,6 +30274,7 @@ components:
             message: message
             outcome: temporary_failure
             retryAfterMs: 6.027456183070403
+            scope: sender
           leaseExpiresAt: 2000-01-23T04:56:07.000+00:00
           leaseOwner: leaseOwner
           mailboxId: mailboxId
@@ -30308,6 +30421,7 @@ components:
             message: message
             outcome: temporary_failure
             retryAfterMs: 6.027456183070403
+            scope: sender
           leaseExpiresAt: 2000-01-23T04:56:07.000+00:00
           leaseOwner: leaseOwner
           mailboxId: mailboxId
@@ -31576,7 +31690,7 @@ components:
         mailboxPaths:
         - mailboxPaths
         - mailboxPaths
-        port: 6.027456183070403
+        port: 5.962133916683182
         security: security
         serverName: serverName
         tlsCa: tlsCa
@@ -31613,7 +31727,7 @@ components:
       example:
         host: host
         messageIdDomain: messageIdDomain
-        port: 1.4658129805029452
+        port: 5.637376656633329
         security: security
         serverName: serverName
         tlsCa: tlsCa
@@ -39306,6 +39420,7 @@ components:
         message: message
         outcome: temporary_failure
         retryAfterMs: 6.027456183070403
+        scope: sender
       properties:
         code:
           type: string
@@ -39317,6 +39432,15 @@ components:
           type: string
         retryAfterMs:
           type: number
+        scope:
+          description: |-
+            `sender`: the sending account (sign-in, permission, provider rate limit)
+            or our own lookup of it failed, nothing about this message or its
+            recipient. The engine keeps the message waiting and never spends one of
+            its attempts on it. Not stored with the message.
+          enum:
+          - sender
+          type: string
       required:
       - code
       - message
@@ -40167,6 +40291,23 @@ components:
       - tenantId
       - updatedAt
       - version
+      type: object
+    MailImapSkippedMessages_recent_inner:
+      example:
+        at: at
+        code: code
+        uid: 1.4658129805029452
+      properties:
+        at:
+          type: string
+        code:
+          type: string
+        uid:
+          type: number
+      required:
+      - at
+      - code
+      - uid
       type: object
     MailMessageAnalyticsOverview_daily_inner:
       example:

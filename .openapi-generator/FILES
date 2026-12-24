@@ -304,6 +304,8 @@ src/main/java/io/reacon/sdk/model/MailGetTrackingDomainResponse200Domain.java
 src/main/java/io/reacon/sdk/model/MailGetWebhooksResponse200.java
 src/main/java/io/reacon/sdk/model/MailGetWebhooksResponse200SubscriptionsInner.java
 src/main/java/io/reacon/sdk/model/MailImapCursor.java
+src/main/java/io/reacon/sdk/model/MailImapSkippedMessages.java
+src/main/java/io/reacon/sdk/model/MailImapSkippedMessagesRecentInner.java
 src/main/java/io/reacon/sdk/model/MailInboxMessageRecord.java
 src/main/java/io/reacon/sdk/model/MailMailAddress.java
 src/main/java/io/reacon/sdk/model/MailMailAttachmentReference.java
