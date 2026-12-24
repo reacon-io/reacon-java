@@ -61,6 +61,7 @@ public class MailConversationEntryLastErrorAnyOf {
       case SERIALIZED_NAME_MESSAGE: return reaconPresentFields.contains(SERIALIZED_NAME_MESSAGE) || this.message != null;
       case SERIALIZED_NAME_OUTCOME: return reaconPresentFields.contains(SERIALIZED_NAME_OUTCOME) || this.outcome != null;
       case SERIALIZED_NAME_RETRY_AFTER_MS: return reaconPresentFields.contains(SERIALIZED_NAME_RETRY_AFTER_MS) || this.retryAfterMs != null;
+      case SERIALIZED_NAME_SCOPE: return reaconPresentFields.contains(SERIALIZED_NAME_SCOPE) || this.scope != null;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
     }
   }
@@ -73,6 +74,7 @@ public class MailConversationEntryLastErrorAnyOf {
       case SERIALIZED_NAME_MESSAGE: this.message = null; break;
       case SERIALIZED_NAME_OUTCOME: this.outcome = null; break;
       case SERIALIZED_NAME_RETRY_AFTER_MS: this.retryAfterMs = null; break;
+      case SERIALIZED_NAME_SCOPE: this.scope = null; break;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
     }
     reaconPresentFields.remove(wireName);
@@ -147,6 +149,61 @@ public class MailConversationEntryLastErrorAnyOf {
   @SerializedName(SERIALIZED_NAME_RETRY_AFTER_MS)
   @javax.annotation.Nullable
   private BigDecimal retryAfterMs;
+
+  /**
+   * &#x60;sender&#x60;: the sending account (sign-in, permission, provider rate limit) or our own lookup of it failed, nothing about this message or its recipient. The engine keeps the message waiting and never spends one of its attempts on it. Not stored with the message.
+   */
+  @JsonAdapter(ScopeEnum.Adapter.class)
+  public enum ScopeEnum {
+    SENDER("sender");
+
+    private String value;
+
+    ScopeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static ScopeEnum fromValue(String value) {
+      for (ScopeEnum b : ScopeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<ScopeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final ScopeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public ScopeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return ScopeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      ScopeEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_SCOPE = "scope";
+  @SerializedName(SERIALIZED_NAME_SCOPE)
+  @javax.annotation.Nullable
+  private ScopeEnum scope;
 
   public MailConversationEntryLastErrorAnyOf() {
   }
@@ -234,6 +291,27 @@ public class MailConversationEntryLastErrorAnyOf {
     this.reaconPresentFields.add(SERIALIZED_NAME_RETRY_AFTER_MS);
   }
 
+
+  public MailConversationEntryLastErrorAnyOf scope(@javax.annotation.Nullable ScopeEnum scope) {
+    this.scope = scope;
+    this.reaconPresentFields.add(SERIALIZED_NAME_SCOPE);
+    return this;
+  }
+
+  /**
+   * &#x60;sender&#x60;: the sending account (sign-in, permission, provider rate limit) or our own lookup of it failed, nothing about this message or its recipient. The engine keeps the message waiting and never spends one of its attempts on it. Not stored with the message.
+   * @return scope
+   */
+  @javax.annotation.Nullable
+  public ScopeEnum getScope() {
+    return scope;
+  }
+
+  public void setScope(@javax.annotation.Nullable ScopeEnum scope) {
+    this.scope = scope;
+    this.reaconPresentFields.add(SERIALIZED_NAME_SCOPE);
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -292,13 +370,14 @@ public class MailConversationEntryLastErrorAnyOf {
     return Objects.equals(this.code, mailConversationEntryLastErrorAnyOf.code) &&
         Objects.equals(this.message, mailConversationEntryLastErrorAnyOf.message) &&
         Objects.equals(this.outcome, mailConversationEntryLastErrorAnyOf.outcome) &&
-        Objects.equals(this.retryAfterMs, mailConversationEntryLastErrorAnyOf.retryAfterMs)&&
+        Objects.equals(this.retryAfterMs, mailConversationEntryLastErrorAnyOf.retryAfterMs) &&
+        Objects.equals(this.scope, mailConversationEntryLastErrorAnyOf.scope)&&
         Objects.equals(this.additionalProperties, mailConversationEntryLastErrorAnyOf.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, message, outcome, retryAfterMs, additionalProperties);
+    return Objects.hash(code, message, outcome, retryAfterMs, scope, additionalProperties);
   }
 
   @Override
@@ -309,6 +388,7 @@ public class MailConversationEntryLastErrorAnyOf {
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("    outcome: ").append(toIndentedString(outcome)).append("\n");
     sb.append("    retryAfterMs: ").append(toIndentedString(retryAfterMs)).append("\n");
+    sb.append("    scope: ").append(toIndentedString(scope)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -328,7 +408,7 @@ public class MailConversationEntryLastErrorAnyOf {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("code", "message", "outcome", "retryAfterMs"));
+    openapiFields = new HashSet<String>(Arrays.asList("code", "message", "outcome", "retryAfterMs", "scope"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("code", "message", "outcome"));
@@ -365,6 +445,13 @@ public class MailConversationEntryLastErrorAnyOf {
       }
       // validate the required field `outcome`
       OutcomeEnum.validateJsonElement(jsonObj.get("outcome"));
+      if ((jsonObj.get("scope") != null && !jsonObj.get("scope").isJsonNull()) && !jsonObj.get("scope").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `scope` to be a primitive type in the JSON string but got `%s`", jsonObj.get("scope").toString()));
+      }
+      // validate the optional field `scope`
+      if (jsonObj.get("scope") != null && !jsonObj.get("scope").isJsonNull()) {
+        ScopeEnum.validateJsonElement(jsonObj.get("scope"));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
@@ -397,6 +484,10 @@ public class MailConversationEntryLastErrorAnyOf {
              if (value.retryAfterMs == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_RETRY_AFTER_MS)) obj.add(SERIALIZED_NAME_RETRY_AFTER_MS, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_RETRY_AFTER_MS);
+             }
+             if (value.scope == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_SCOPE)) obj.add(SERIALIZED_NAME_SCOPE, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_SCOPE);
              }
              obj.remove("additionalProperties");
              // serialize additional properties

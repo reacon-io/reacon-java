@@ -79,6 +79,7 @@ public class InsightsApi {
         <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> HTTP 400 error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> HTTP 401 error </td><td>  -  </td></tr>
+        <tr><td> 402 </td><td> HTTP 402 error </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> HTTP 403 error </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> HTTP 429 error </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> HTTP 500 error </td><td>  -  </td></tr>
@@ -130,7 +131,7 @@ public class InsightsApi {
 
     /**
      * Extract insights associated with an email
-     * Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+     * Costs 1 credit, the price of a reveal: once per team, email and calendar month (UTC), and nothing when your team already revealed or opened the email this month. It works for any address, known to us or not. A search that fails as a whole costs nothing. Without credits the answer is 402; if they run out while a stream runs, it ends with an error event. Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
      * @param email  (required)
      * @return InsightsResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -141,6 +142,7 @@ public class InsightsApi {
         <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> HTTP 400 error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> HTTP 401 error </td><td>  -  </td></tr>
+        <tr><td> 402 </td><td> HTTP 402 error </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> HTTP 403 error </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> HTTP 429 error </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> HTTP 500 error </td><td>  -  </td></tr>
@@ -154,7 +156,7 @@ public class InsightsApi {
 
     /**
      * Extract insights associated with an email
-     * Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+     * Costs 1 credit, the price of a reveal: once per team, email and calendar month (UTC), and nothing when your team already revealed or opened the email this month. It works for any address, known to us or not. A search that fails as a whole costs nothing. Without credits the answer is 402; if they run out while a stream runs, it ends with an error event. Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
      * @param email  (required)
      * @return ApiResponse&lt;InsightsResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -165,6 +167,7 @@ public class InsightsApi {
         <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> HTTP 400 error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> HTTP 401 error </td><td>  -  </td></tr>
+        <tr><td> 402 </td><td> HTTP 402 error </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> HTTP 403 error </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> HTTP 429 error </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> HTTP 500 error </td><td>  -  </td></tr>
@@ -179,7 +182,7 @@ public class InsightsApi {
 
     /**
      * Extract insights associated with an email (asynchronously)
-     * Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+     * Costs 1 credit, the price of a reveal: once per team, email and calendar month (UTC), and nothing when your team already revealed or opened the email this month. It works for any address, known to us or not. A search that fails as a whole costs nothing. Without credits the answer is 402; if they run out while a stream runs, it ends with an error event. Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
      * @param email  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -191,6 +194,7 @@ public class InsightsApi {
         <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> HTTP 400 error </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> HTTP 401 error </td><td>  -  </td></tr>
+        <tr><td> 402 </td><td> HTTP 402 error </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> HTTP 403 error </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> HTTP 429 error </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> HTTP 500 error </td><td>  -  </td></tr>
