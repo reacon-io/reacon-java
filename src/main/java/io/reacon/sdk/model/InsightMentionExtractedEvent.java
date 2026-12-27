@@ -59,8 +59,11 @@ public class InsightMentionExtractedEvent {
       case SERIALIZED_NAME_DOMAIN: return reaconPresentFields.contains(SERIALIZED_NAME_DOMAIN) || this.domain != null;
       case SERIALIZED_NAME_EMAIL: return reaconPresentFields.contains(SERIALIZED_NAME_EMAIL) || this.email != null;
       case SERIALIZED_NAME_EMAIL_MOVED: return reaconPresentFields.contains(SERIALIZED_NAME_EMAIL_MOVED) || this.emailMoved != null;
+      case SERIALIZED_NAME_EXCERPT: return reaconPresentFields.contains(SERIALIZED_NAME_EXCERPT) || this.excerpt != null;
+      case SERIALIZED_NAME_FIRST_SEEN: return reaconPresentFields.contains(SERIALIZED_NAME_FIRST_SEEN) || this.firstSeen != null;
       case SERIALIZED_NAME_INDEX: return reaconPresentFields.contains(SERIALIZED_NAME_INDEX) || this.index != null;
       case SERIALIZED_NAME_KIND: return reaconPresentFields.contains(SERIALIZED_NAME_KIND) || this.kind != null;
+      case SERIALIZED_NAME_LAST_SEEN: return reaconPresentFields.contains(SERIALIZED_NAME_LAST_SEEN) || this.lastSeen != null;
       case SERIALIZED_NAME_SOURCE_TYPE: return reaconPresentFields.contains(SERIALIZED_NAME_SOURCE_TYPE) || this.sourceType != null;
       case SERIALIZED_NAME_SOURCE_URL: return reaconPresentFields.contains(SERIALIZED_NAME_SOURCE_URL) || this.sourceUrl != null;
       case SERIALIZED_NAME_TOTAL: return reaconPresentFields.contains(SERIALIZED_NAME_TOTAL) || this.total != null;
@@ -75,8 +78,11 @@ public class InsightMentionExtractedEvent {
       case SERIALIZED_NAME_DOMAIN: this.domain = null; break;
       case SERIALIZED_NAME_EMAIL: this.email = null; break;
       case SERIALIZED_NAME_EMAIL_MOVED: this.emailMoved = null; break;
+      case SERIALIZED_NAME_EXCERPT: this.excerpt = null; break;
+      case SERIALIZED_NAME_FIRST_SEEN: this.firstSeen = null; break;
       case SERIALIZED_NAME_INDEX: this.index = null; break;
       case SERIALIZED_NAME_KIND: this.kind = null; break;
+      case SERIALIZED_NAME_LAST_SEEN: this.lastSeen = null; break;
       case SERIALIZED_NAME_SOURCE_TYPE: this.sourceType = null; break;
       case SERIALIZED_NAME_SOURCE_URL: this.sourceUrl = null; break;
       case SERIALIZED_NAME_TOTAL: this.total = null; break;
@@ -100,6 +106,16 @@ public class InsightMentionExtractedEvent {
   @javax.annotation.Nonnull
   private Boolean emailMoved;
 
+  public static final String SERIALIZED_NAME_EXCERPT = "excerpt";
+  @SerializedName(SERIALIZED_NAME_EXCERPT)
+  @javax.annotation.Nullable
+  private String excerpt;
+
+  public static final String SERIALIZED_NAME_FIRST_SEEN = "firstSeen";
+  @SerializedName(SERIALIZED_NAME_FIRST_SEEN)
+  @javax.annotation.Nonnull
+  private String firstSeen;
+
   public static final String SERIALIZED_NAME_INDEX = "index";
   @SerializedName(SERIALIZED_NAME_INDEX)
   @javax.annotation.Nonnull
@@ -109,6 +125,11 @@ public class InsightMentionExtractedEvent {
   @SerializedName(SERIALIZED_NAME_KIND)
   @javax.annotation.Nonnull
   private String kind;
+
+  public static final String SERIALIZED_NAME_LAST_SEEN = "lastSeen";
+  @SerializedName(SERIALIZED_NAME_LAST_SEEN)
+  @javax.annotation.Nonnull
+  private String lastSeen;
 
   public static final String SERIALIZED_NAME_SOURCE_TYPE = "sourceType";
   @SerializedName(SERIALIZED_NAME_SOURCE_TYPE)
@@ -191,6 +212,48 @@ public class InsightMentionExtractedEvent {
   }
 
 
+  public InsightMentionExtractedEvent excerpt(@javax.annotation.Nullable String excerpt) {
+    this.excerpt = excerpt;
+    this.reaconPresentFields.add(SERIALIZED_NAME_EXCERPT);
+    return this;
+  }
+
+  /**
+   * Get excerpt
+   * @return excerpt
+   */
+  @javax.annotation.Nullable
+  public String getExcerpt() {
+    return excerpt;
+  }
+
+  public void setExcerpt(@javax.annotation.Nullable String excerpt) {
+    this.excerpt = excerpt;
+    this.reaconPresentFields.add(SERIALIZED_NAME_EXCERPT);
+  }
+
+
+  public InsightMentionExtractedEvent firstSeen(@javax.annotation.Nonnull String firstSeen) {
+    this.firstSeen = firstSeen;
+    this.reaconPresentFields.add(SERIALIZED_NAME_FIRST_SEEN);
+    return this;
+  }
+
+  /**
+   * Get firstSeen
+   * @return firstSeen
+   */
+  @javax.annotation.Nonnull
+  public String getFirstSeen() {
+    return firstSeen;
+  }
+
+  public void setFirstSeen(@javax.annotation.Nonnull String firstSeen) {
+    this.firstSeen = firstSeen;
+    this.reaconPresentFields.add(SERIALIZED_NAME_FIRST_SEEN);
+  }
+
+
   public InsightMentionExtractedEvent index(@javax.annotation.Nonnull Integer index) {
     this.index = index;
     this.reaconPresentFields.add(SERIALIZED_NAME_INDEX);
@@ -230,6 +293,27 @@ public class InsightMentionExtractedEvent {
   public void setKind(@javax.annotation.Nonnull String kind) {
     this.kind = kind;
     this.reaconPresentFields.add(SERIALIZED_NAME_KIND);
+  }
+
+
+  public InsightMentionExtractedEvent lastSeen(@javax.annotation.Nonnull String lastSeen) {
+    this.lastSeen = lastSeen;
+    this.reaconPresentFields.add(SERIALIZED_NAME_LAST_SEEN);
+    return this;
+  }
+
+  /**
+   * Get lastSeen
+   * @return lastSeen
+   */
+  @javax.annotation.Nonnull
+  public String getLastSeen() {
+    return lastSeen;
+  }
+
+  public void setLastSeen(@javax.annotation.Nonnull String lastSeen) {
+    this.lastSeen = lastSeen;
+    this.reaconPresentFields.add(SERIALIZED_NAME_LAST_SEEN);
   }
 
 
@@ -353,8 +437,11 @@ public class InsightMentionExtractedEvent {
     return Objects.equals(this.domain, insightMentionExtractedEvent.domain) &&
         Objects.equals(this.email, insightMentionExtractedEvent.email) &&
         Objects.equals(this.emailMoved, insightMentionExtractedEvent.emailMoved) &&
+        Objects.equals(this.excerpt, insightMentionExtractedEvent.excerpt) &&
+        Objects.equals(this.firstSeen, insightMentionExtractedEvent.firstSeen) &&
         Objects.equals(this.index, insightMentionExtractedEvent.index) &&
         Objects.equals(this.kind, insightMentionExtractedEvent.kind) &&
+        Objects.equals(this.lastSeen, insightMentionExtractedEvent.lastSeen) &&
         Objects.equals(this.sourceType, insightMentionExtractedEvent.sourceType) &&
         Objects.equals(this.sourceUrl, insightMentionExtractedEvent.sourceUrl) &&
         Objects.equals(this.total, insightMentionExtractedEvent.total)&&
@@ -363,7 +450,7 @@ public class InsightMentionExtractedEvent {
 
   @Override
   public int hashCode() {
-    return Objects.hash(domain, email, emailMoved, index, kind, sourceType, sourceUrl, total, additionalProperties);
+    return Objects.hash(domain, email, emailMoved, excerpt, firstSeen, index, kind, lastSeen, sourceType, sourceUrl, total, additionalProperties);
   }
 
   @Override
@@ -373,8 +460,11 @@ public class InsightMentionExtractedEvent {
     sb.append("    domain: ").append(toIndentedString(domain)).append("\n");
     sb.append("    email: ").append(toIndentedString(email)).append("\n");
     sb.append("    emailMoved: ").append(toIndentedString(emailMoved)).append("\n");
+    sb.append("    excerpt: ").append(toIndentedString(excerpt)).append("\n");
+    sb.append("    firstSeen: ").append(toIndentedString(firstSeen)).append("\n");
     sb.append("    index: ").append(toIndentedString(index)).append("\n");
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
+    sb.append("    lastSeen: ").append(toIndentedString(lastSeen)).append("\n");
     sb.append("    sourceType: ").append(toIndentedString(sourceType)).append("\n");
     sb.append("    sourceUrl: ").append(toIndentedString(sourceUrl)).append("\n");
     sb.append("    total: ").append(toIndentedString(total)).append("\n");
@@ -397,10 +487,10 @@ public class InsightMentionExtractedEvent {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("domain", "email", "emailMoved", "index", "kind", "sourceType", "sourceUrl", "total"));
+    openapiFields = new HashSet<String>(Arrays.asList("domain", "email", "emailMoved", "excerpt", "firstSeen", "index", "kind", "lastSeen", "sourceType", "sourceUrl", "total"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("domain", "email", "emailMoved", "index", "kind", "sourceType", "sourceUrl", "total"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("domain", "email", "emailMoved", "firstSeen", "index", "kind", "lastSeen", "sourceType", "sourceUrl", "total"));
   }
 
   /**
@@ -429,8 +519,17 @@ public class InsightMentionExtractedEvent {
       if (!jsonObj.get("email").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `email` to be a primitive type in the JSON string but got `%s`", jsonObj.get("email").toString()));
       }
+      if ((jsonObj.get("excerpt") != null && !jsonObj.get("excerpt").isJsonNull()) && !jsonObj.get("excerpt").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `excerpt` to be a primitive type in the JSON string but got `%s`", jsonObj.get("excerpt").toString()));
+      }
+      if (!jsonObj.get("firstSeen").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `firstSeen` to be a primitive type in the JSON string but got `%s`", jsonObj.get("firstSeen").toString()));
+      }
       if (!jsonObj.get("kind").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `kind` to be a primitive type in the JSON string but got `%s`", jsonObj.get("kind").toString()));
+      }
+      if (!jsonObj.get("lastSeen").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `lastSeen` to be a primitive type in the JSON string but got `%s`", jsonObj.get("lastSeen").toString()));
       }
       if (!jsonObj.get("sourceType").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `sourceType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sourceType").toString()));
@@ -467,6 +566,14 @@ public class InsightMentionExtractedEvent {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_EMAIL_MOVED)) obj.add(SERIALIZED_NAME_EMAIL_MOVED, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_EMAIL_MOVED);
              }
+             if (value.excerpt == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_EXCERPT)) obj.add(SERIALIZED_NAME_EXCERPT, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_EXCERPT);
+             }
+             if (value.firstSeen == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_FIRST_SEEN)) obj.add(SERIALIZED_NAME_FIRST_SEEN, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_FIRST_SEEN);
+             }
              if (value.index == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_INDEX)) obj.add(SERIALIZED_NAME_INDEX, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_INDEX);
@@ -474,6 +581,10 @@ public class InsightMentionExtractedEvent {
              if (value.kind == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_KIND)) obj.add(SERIALIZED_NAME_KIND, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_KIND);
+             }
+             if (value.lastSeen == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_LAST_SEEN)) obj.add(SERIALIZED_NAME_LAST_SEEN, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_LAST_SEEN);
              }
              if (value.sourceType == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_SOURCE_TYPE)) obj.add(SERIALIZED_NAME_SOURCE_TYPE, com.google.gson.JsonNull.INSTANCE);

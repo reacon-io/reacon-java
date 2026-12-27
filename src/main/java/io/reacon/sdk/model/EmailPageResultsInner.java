@@ -19,12 +19,9 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import io.reacon.sdk.model.EmailPageResultsInnerSourcesInner;
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -61,6 +58,7 @@ public class EmailPageResultsInner {
   /** Whether a wire property was supplied, including an explicit null. */
   public boolean isFieldSet(String wireName) {
     switch (wireName) {
+      case SERIALIZED_NAME_ACTIVE_SOURCES: return reaconPresentFields.contains(SERIALIZED_NAME_ACTIVE_SOURCES) || this.activeSources != null;
       case SERIALIZED_NAME_CATEGORY: return reaconPresentFields.contains(SERIALIZED_NAME_CATEGORY) || this.category != null;
       case SERIALIZED_NAME_CREATED_AT: return reaconPresentFields.contains(SERIALIZED_NAME_CREATED_AT) || this.createdAt != null;
       case SERIALIZED_NAME_DOMAIN: return reaconPresentFields.contains(SERIALIZED_NAME_DOMAIN) || this.domain != null;
@@ -75,8 +73,6 @@ public class EmailPageResultsInner {
       case SERIALIZED_NAME_POSITION: return reaconPresentFields.contains(SERIALIZED_NAME_POSITION) || this.position != null;
       case SERIALIZED_NAME_REVEALED: return reaconPresentFields.contains(SERIALIZED_NAME_REVEALED) || this.revealed != null;
       case SERIALIZED_NAME_SCORE: return reaconPresentFields.contains(SERIALIZED_NAME_SCORE) || this.score != null;
-      case SERIALIZED_NAME_SOURCES: return reaconPresentFields.contains(SERIALIZED_NAME_SOURCES) || this.sources != null;
-      case SERIALIZED_NAME_SOURCES_NEXT_CURSOR: return reaconPresentFields.contains(SERIALIZED_NAME_SOURCES_NEXT_CURSOR) || this.sourcesNextCursor != null;
       case SERIALIZED_NAME_STATUS: return reaconPresentFields.contains(SERIALIZED_NAME_STATUS) || this.status != null;
       case SERIALIZED_NAME_UPDATED_AT: return reaconPresentFields.contains(SERIALIZED_NAME_UPDATED_AT) || this.updatedAt != null;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
@@ -87,6 +83,7 @@ public class EmailPageResultsInner {
   public void unsetField(String wireName) {
     if (openapiRequiredFields.contains(wireName)) throw new IllegalArgumentException("Required wire property: " + wireName);
     switch (wireName) {
+      case SERIALIZED_NAME_ACTIVE_SOURCES: this.activeSources = null; break;
       case SERIALIZED_NAME_CATEGORY: this.category = null; break;
       case SERIALIZED_NAME_CREATED_AT: this.createdAt = null; break;
       case SERIALIZED_NAME_DOMAIN: this.domain = null; break;
@@ -101,14 +98,17 @@ public class EmailPageResultsInner {
       case SERIALIZED_NAME_POSITION: this.position = null; break;
       case SERIALIZED_NAME_REVEALED: this.revealed = null; break;
       case SERIALIZED_NAME_SCORE: this.score = null; break;
-      case SERIALIZED_NAME_SOURCES: this.sources = null; break;
-      case SERIALIZED_NAME_SOURCES_NEXT_CURSOR: this.sourcesNextCursor = null; break;
       case SERIALIZED_NAME_STATUS: this.status = null; break;
       case SERIALIZED_NAME_UPDATED_AT: this.updatedAt = null; break;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
     }
     reaconPresentFields.remove(wireName);
   }
+
+  public static final String SERIALIZED_NAME_ACTIVE_SOURCES = "active_sources";
+  @SerializedName(SERIALIZED_NAME_ACTIVE_SOURCES)
+  @javax.annotation.Nullable
+  private Integer activeSources;
 
   public static final String SERIALIZED_NAME_CATEGORY = "category";
   @SerializedName(SERIALIZED_NAME_CATEGORY)
@@ -180,16 +180,6 @@ public class EmailPageResultsInner {
   @javax.annotation.Nonnull
   private BigDecimal score;
 
-  public static final String SERIALIZED_NAME_SOURCES = "sources";
-  @SerializedName(SERIALIZED_NAME_SOURCES)
-  @javax.annotation.Nullable
-  private List<EmailPageResultsInnerSourcesInner> sources;
-
-  public static final String SERIALIZED_NAME_SOURCES_NEXT_CURSOR = "sourcesNextCursor";
-  @SerializedName(SERIALIZED_NAME_SOURCES_NEXT_CURSOR)
-  @javax.annotation.Nullable
-  private String sourcesNextCursor;
-
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
   @javax.annotation.Nonnull
@@ -202,6 +192,27 @@ public class EmailPageResultsInner {
 
   public EmailPageResultsInner() {
   }
+
+  public EmailPageResultsInner activeSources(@javax.annotation.Nullable Integer activeSources) {
+    this.activeSources = activeSources;
+    this.reaconPresentFields.add(SERIALIZED_NAME_ACTIVE_SOURCES);
+    return this;
+  }
+
+  /**
+   * Get activeSources
+   * @return activeSources
+   */
+  @javax.annotation.Nullable
+  public Integer getActiveSources() {
+    return activeSources;
+  }
+
+  public void setActiveSources(@javax.annotation.Nullable Integer activeSources) {
+    this.activeSources = activeSources;
+    this.reaconPresentFields.add(SERIALIZED_NAME_ACTIVE_SOURCES);
+  }
+
 
   public EmailPageResultsInner category(@javax.annotation.Nullable String category) {
     this.category = category;
@@ -497,56 +508,6 @@ public class EmailPageResultsInner {
   }
 
 
-  public EmailPageResultsInner sources(@javax.annotation.Nullable List<EmailPageResultsInnerSourcesInner> sources) {
-    this.sources = sources;
-    this.reaconPresentFields.add(SERIALIZED_NAME_SOURCES);
-    return this;
-  }
-
-  public EmailPageResultsInner addSourcesItem(EmailPageResultsInnerSourcesInner sourcesItem) {
-    if (this.sources == null) {
-      this.sources = new ArrayList<>();
-    }
-    this.sources.add(sourcesItem);
-    return this;
-  }
-
-  /**
-   * Get sources
-   * @return sources
-   */
-  @javax.annotation.Nullable
-  public List<EmailPageResultsInnerSourcesInner> getSources() {
-    return sources;
-  }
-
-  public void setSources(@javax.annotation.Nullable List<EmailPageResultsInnerSourcesInner> sources) {
-    this.sources = sources;
-    this.reaconPresentFields.add(SERIALIZED_NAME_SOURCES);
-  }
-
-
-  public EmailPageResultsInner sourcesNextCursor(@javax.annotation.Nullable String sourcesNextCursor) {
-    this.sourcesNextCursor = sourcesNextCursor;
-    this.reaconPresentFields.add(SERIALIZED_NAME_SOURCES_NEXT_CURSOR);
-    return this;
-  }
-
-  /**
-   * Get sourcesNextCursor
-   * @return sourcesNextCursor
-   */
-  @javax.annotation.Nullable
-  public String getSourcesNextCursor() {
-    return sourcesNextCursor;
-  }
-
-  public void setSourcesNextCursor(@javax.annotation.Nullable String sourcesNextCursor) {
-    this.sourcesNextCursor = sourcesNextCursor;
-    this.reaconPresentFields.add(SERIALIZED_NAME_SOURCES_NEXT_CURSOR);
-  }
-
-
   public EmailPageResultsInner status(@javax.annotation.Nonnull String status) {
     this.status = status;
     this.reaconPresentFields.add(SERIALIZED_NAME_STATUS);
@@ -643,7 +604,8 @@ public class EmailPageResultsInner {
       return false;
     }
     EmailPageResultsInner emailPageResultsInner = (EmailPageResultsInner) o;
-    return Objects.equals(this.category, emailPageResultsInner.category) &&
+    return Objects.equals(this.activeSources, emailPageResultsInner.activeSources) &&
+        Objects.equals(this.category, emailPageResultsInner.category) &&
         Objects.equals(this.createdAt, emailPageResultsInner.createdAt) &&
         Objects.equals(this.domain, emailPageResultsInner.domain) &&
         Objects.equals(this.email, emailPageResultsInner.email) &&
@@ -657,8 +619,6 @@ public class EmailPageResultsInner {
         Objects.equals(this.position, emailPageResultsInner.position) &&
         Objects.equals(this.revealed, emailPageResultsInner.revealed) &&
         Objects.equals(this.score, emailPageResultsInner.score) &&
-        Objects.equals(this.sources, emailPageResultsInner.sources) &&
-        Objects.equals(this.sourcesNextCursor, emailPageResultsInner.sourcesNextCursor) &&
         Objects.equals(this.status, emailPageResultsInner.status) &&
         Objects.equals(this.updatedAt, emailPageResultsInner.updatedAt)&&
         Objects.equals(this.additionalProperties, emailPageResultsInner.additionalProperties);
@@ -670,7 +630,7 @@ public class EmailPageResultsInner {
 
   @Override
   public int hashCode() {
-    return Objects.hash(category, createdAt, domain, email, firstName, firstSeen, fullName, id, lastName, lastSeen, linkedin, position, revealed, score, sources, sourcesNextCursor, status, updatedAt, additionalProperties);
+    return Objects.hash(activeSources, category, createdAt, domain, email, firstName, firstSeen, fullName, id, lastName, lastSeen, linkedin, position, revealed, score, status, updatedAt, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -684,6 +644,7 @@ public class EmailPageResultsInner {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class EmailPageResultsInner {\n");
+    sb.append("    activeSources: ").append(toIndentedString(activeSources)).append("\n");
     sb.append("    category: ").append(toIndentedString(category)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    domain: ").append(toIndentedString(domain)).append("\n");
@@ -698,8 +659,6 @@ public class EmailPageResultsInner {
     sb.append("    position: ").append(toIndentedString(position)).append("\n");
     sb.append("    revealed: ").append(toIndentedString(revealed)).append("\n");
     sb.append("    score: ").append(toIndentedString(score)).append("\n");
-    sb.append("    sources: ").append(toIndentedString(sources)).append("\n");
-    sb.append("    sourcesNextCursor: ").append(toIndentedString(sourcesNextCursor)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -721,7 +680,7 @@ public class EmailPageResultsInner {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("category", "created_at", "domain", "email", "first_name", "first_seen", "full_name", "id", "last_name", "last_seen", "linkedin", "position", "revealed", "score", "sources", "sourcesNextCursor", "status", "updated_at"));
+    openapiFields = new HashSet<String>(Arrays.asList("active_sources", "category", "created_at", "domain", "email", "first_name", "first_seen", "full_name", "id", "last_name", "last_seen", "linkedin", "position", "revealed", "score", "status", "updated_at"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("created_at", "domain", "first_seen", "id", "last_seen", "revealed", "score", "status", "updated_at"));
@@ -783,23 +742,6 @@ public class EmailPageResultsInner {
       if ((jsonObj.get("position") != null && !jsonObj.get("position").isJsonNull()) && !jsonObj.get("position").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `position` to be a primitive type in the JSON string but got `%s`", jsonObj.get("position").toString()));
       }
-      if (jsonObj.get("sources") != null && !jsonObj.get("sources").isJsonNull()) {
-        JsonArray jsonArraysources = jsonObj.getAsJsonArray("sources");
-        if (jsonArraysources != null) {
-          // ensure the json data is an array
-          if (!jsonObj.get("sources").isJsonArray()) {
-            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `sources` to be an array in the JSON string but got `%s`", jsonObj.get("sources").toString()));
-          }
-
-          // validate the optional field `sources` (array)
-          for (int i = 0; i < jsonArraysources.size(); i++) {
-            EmailPageResultsInnerSourcesInner.validateJsonElement(jsonArraysources.get(i));
-          };
-        }
-      }
-      if ((jsonObj.get("sourcesNextCursor") != null && !jsonObj.get("sourcesNextCursor").isJsonNull()) && !jsonObj.get("sourcesNextCursor").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `sourcesNextCursor` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sourcesNextCursor").toString()));
-      }
       if (!jsonObj.get("status").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));
       }
@@ -823,6 +765,10 @@ public class EmailPageResultsInner {
            @Override
            public void write(JsonWriter out, EmailPageResultsInner value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
+             if (value.activeSources == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_ACTIVE_SOURCES)) obj.add(SERIALIZED_NAME_ACTIVE_SOURCES, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_ACTIVE_SOURCES);
+             }
              if (value.category == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_CATEGORY)) obj.add(SERIALIZED_NAME_CATEGORY, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_CATEGORY);
@@ -878,14 +824,6 @@ public class EmailPageResultsInner {
              if (value.score == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_SCORE)) obj.add(SERIALIZED_NAME_SCORE, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_SCORE);
-             }
-             if (value.sources == null) {
-               if (value.reaconPresentFields.contains(SERIALIZED_NAME_SOURCES)) obj.add(SERIALIZED_NAME_SOURCES, com.google.gson.JsonNull.INSTANCE);
-               else obj.remove(SERIALIZED_NAME_SOURCES);
-             }
-             if (value.sourcesNextCursor == null) {
-               if (value.reaconPresentFields.contains(SERIALIZED_NAME_SOURCES_NEXT_CURSOR)) obj.add(SERIALIZED_NAME_SOURCES_NEXT_CURSOR, com.google.gson.JsonNull.INSTANCE);
-               else obj.remove(SERIALIZED_NAME_SOURCES_NEXT_CURSOR);
              }
              if (value.status == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_STATUS)) obj.add(SERIALIZED_NAME_STATUS, com.google.gson.JsonNull.INSTANCE);

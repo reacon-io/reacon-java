@@ -33,6 +33,7 @@ import io.reacon.sdk.model.EmailMentionsPage;
 import io.reacon.sdk.model.EmailNotFoundError;
 import io.reacon.sdk.model.EmailPage;
 import io.reacon.sdk.model.EmailRevealResponse;
+import io.reacon.sdk.model.InsightsRequiredError;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -294,7 +295,7 @@ public class EmailsApi {
 
     /**
      * List sources mentioning an email
-     * Returns a cursor page of source mentions. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+     * Returns a cursor page of source mentions, for an email your team has opened in Web insights this month (GET /v1/insights/{email}). For any other email, known or not, the answer is 403 with code INSIGHTS_REQUIRED. A page holds at most 50 sources. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
      * @param email  (required)
      * @param limit  (optional)
      * @param cursor  (optional)
@@ -322,7 +323,7 @@ public class EmailsApi {
 
     /**
      * List sources mentioning an email
-     * Returns a cursor page of source mentions. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+     * Returns a cursor page of source mentions, for an email your team has opened in Web insights this month (GET /v1/insights/{email}). For any other email, known or not, the answer is 403 with code INSIGHTS_REQUIRED. A page holds at most 50 sources. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
      * @param email  (required)
      * @param limit  (optional)
      * @param cursor  (optional)
@@ -351,7 +352,7 @@ public class EmailsApi {
 
     /**
      * List sources mentioning an email (asynchronously)
-     * Returns a cursor page of source mentions. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+     * Returns a cursor page of source mentions, for an email your team has opened in Web insights this month (GET /v1/insights/{email}). For any other email, known or not, the answer is 403 with code INSIGHTS_REQUIRED. A page holds at most 50 sources. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
      * @param email  (required)
      * @param limit  (optional)
      * @param cursor  (optional)
@@ -386,7 +387,6 @@ public class EmailsApi {
      * @param limit  (optional)
      * @param offset  (optional)
      * @param cursor  (optional)
-     * @param sourcesLimit  (optional)
      * @param onlyIfFree  (optional)
      * @param xReaconCursor Overrides the query cursor. (optional)
      * @param xReaconLimit Page size; capped by the query limit when both are provided. (optional)
@@ -406,7 +406,7 @@ public class EmailsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listEmailsCall(@javax.annotation.Nonnull String domain, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable Integer sourcesLimit, @javax.annotation.Nullable String onlyIfFree, @javax.annotation.Nullable String xReaconCursor, @javax.annotation.Nullable Integer xReaconLimit, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call listEmailsCall(@javax.annotation.Nonnull String domain, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable String onlyIfFree, @javax.annotation.Nullable String xReaconCursor, @javax.annotation.Nullable Integer xReaconLimit, final ApiCallback _callback) throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
@@ -432,10 +432,6 @@ public class EmailsApi {
 
         if (cursor != null) {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("cursor", cursor));
-        }
-
-        if (sourcesLimit != null) {
-            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sourcesLimit", sourcesLimit));
         }
 
         if (onlyIfFree != null) {
@@ -472,24 +468,23 @@ public class EmailsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listEmailsValidateBeforeCall(@javax.annotation.Nonnull String domain, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable Integer sourcesLimit, @javax.annotation.Nullable String onlyIfFree, @javax.annotation.Nullable String xReaconCursor, @javax.annotation.Nullable Integer xReaconLimit, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listEmailsValidateBeforeCall(@javax.annotation.Nonnull String domain, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable String onlyIfFree, @javax.annotation.Nullable String xReaconCursor, @javax.annotation.Nullable Integer xReaconLimit, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'domain' is set
         if (domain == null) {
             throw new ApiException("Missing the required parameter 'domain' when calling listEmails(Async)");
         }
 
-        return listEmailsCall(domain, limit, offset, cursor, sourcesLimit, onlyIfFree, xReaconCursor, xReaconLimit, _callback);
+        return listEmailsCall(domain, limit, offset, cursor, onlyIfFree, xReaconCursor, xReaconLimit, _callback);
 
     }
 
     /**
      * List and reveal emails for a domain
-     * Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+     * Lists emails. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
      * @param domain  (required)
      * @param limit  (optional)
      * @param offset  (optional)
      * @param cursor  (optional)
-     * @param sourcesLimit  (optional)
      * @param onlyIfFree  (optional)
      * @param xReaconCursor Overrides the query cursor. (optional)
      * @param xReaconLimit Page size; capped by the query limit when both are provided. (optional)
@@ -508,19 +503,18 @@ public class EmailsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public EmailPage listEmails(@javax.annotation.Nonnull String domain, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable Integer sourcesLimit, @javax.annotation.Nullable String onlyIfFree, @javax.annotation.Nullable String xReaconCursor, @javax.annotation.Nullable Integer xReaconLimit) throws ApiException {
-        ApiResponse<EmailPage> localVarResp = listEmailsWithHttpInfo(domain, limit, offset, cursor, sourcesLimit, onlyIfFree, xReaconCursor, xReaconLimit);
+    public EmailPage listEmails(@javax.annotation.Nonnull String domain, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable String onlyIfFree, @javax.annotation.Nullable String xReaconCursor, @javax.annotation.Nullable Integer xReaconLimit) throws ApiException {
+        ApiResponse<EmailPage> localVarResp = listEmailsWithHttpInfo(domain, limit, offset, cursor, onlyIfFree, xReaconCursor, xReaconLimit);
         return localVarResp.getData();
     }
 
     /**
      * List and reveal emails for a domain
-     * Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+     * Lists emails. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
      * @param domain  (required)
      * @param limit  (optional)
      * @param offset  (optional)
      * @param cursor  (optional)
-     * @param sourcesLimit  (optional)
      * @param onlyIfFree  (optional)
      * @param xReaconCursor Overrides the query cursor. (optional)
      * @param xReaconLimit Page size; capped by the query limit when both are provided. (optional)
@@ -539,20 +533,19 @@ public class EmailsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<EmailPage> listEmailsWithHttpInfo(@javax.annotation.Nonnull String domain, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable Integer sourcesLimit, @javax.annotation.Nullable String onlyIfFree, @javax.annotation.Nullable String xReaconCursor, @javax.annotation.Nullable Integer xReaconLimit) throws ApiException {
-        okhttp3.Call localVarCall = listEmailsValidateBeforeCall(domain, limit, offset, cursor, sourcesLimit, onlyIfFree, xReaconCursor, xReaconLimit, null);
+    public ApiResponse<EmailPage> listEmailsWithHttpInfo(@javax.annotation.Nonnull String domain, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable String onlyIfFree, @javax.annotation.Nullable String xReaconCursor, @javax.annotation.Nullable Integer xReaconLimit) throws ApiException {
+        okhttp3.Call localVarCall = listEmailsValidateBeforeCall(domain, limit, offset, cursor, onlyIfFree, xReaconCursor, xReaconLimit, null);
         Type localVarReturnType = new TypeToken<EmailPage>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * List and reveal emails for a domain (asynchronously)
-     * Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+     * Lists emails. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
      * @param domain  (required)
      * @param limit  (optional)
      * @param offset  (optional)
      * @param cursor  (optional)
-     * @param sourcesLimit  (optional)
      * @param onlyIfFree  (optional)
      * @param xReaconCursor Overrides the query cursor. (optional)
      * @param xReaconLimit Page size; capped by the query limit when both are provided. (optional)
@@ -572,9 +565,9 @@ public class EmailsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listEmailsAsync(@javax.annotation.Nonnull String domain, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable Integer sourcesLimit, @javax.annotation.Nullable String onlyIfFree, @javax.annotation.Nullable String xReaconCursor, @javax.annotation.Nullable Integer xReaconLimit, final ApiCallback<EmailPage> _callback) throws ApiException {
+    public okhttp3.Call listEmailsAsync(@javax.annotation.Nonnull String domain, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer offset, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable String onlyIfFree, @javax.annotation.Nullable String xReaconCursor, @javax.annotation.Nullable Integer xReaconLimit, final ApiCallback<EmailPage> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listEmailsValidateBeforeCall(domain, limit, offset, cursor, sourcesLimit, onlyIfFree, xReaconCursor, xReaconLimit, _callback);
+        okhttp3.Call localVarCall = listEmailsValidateBeforeCall(domain, limit, offset, cursor, onlyIfFree, xReaconCursor, xReaconLimit, _callback);
         Type localVarReturnType = new TypeToken<EmailPage>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -582,8 +575,7 @@ public class EmailsApi {
     /**
      * Build call for revealEmail
      * @param email  (required)
-     * @param limit  (optional)
-     * @param xReaconLimit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param limit Ignored, removed in the next release. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -602,7 +594,7 @@ public class EmailsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call revealEmailCall(@javax.annotation.Nonnull String email, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer xReaconLimit, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call revealEmailCall(@javax.annotation.Nonnull String email, @javax.annotation.Nullable Integer limit, final ApiCallback _callback) throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
@@ -634,32 +626,26 @@ public class EmailsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        if (xReaconLimit != null) {
-            localVarHeaderParams.put("x-reacon-limit", localVarApiClient.parameterToString(xReaconLimit));
-        }
-
-
         String[] localVarAuthNames = new String[] { "ApiKey" };
         return localVarApiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call revealEmailValidateBeforeCall(@javax.annotation.Nonnull String email, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer xReaconLimit, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call revealEmailValidateBeforeCall(@javax.annotation.Nonnull String email, @javax.annotation.Nullable Integer limit, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'email' is set
         if (email == null) {
             throw new ApiException("Missing the required parameter 'email' when calling revealEmail(Async)");
         }
 
-        return revealEmailCall(email, limit, xReaconLimit, _callback);
+        return revealEmailCall(email, limit, _callback);
 
     }
 
     /**
      * Reveal an email profile
-     * Reveals an email profile with a bounded list of mentions and may create a team lead. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
+     * Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
      * @param email  (required)
-     * @param limit  (optional)
-     * @param xReaconLimit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param limit Ignored, removed in the next release. (optional)
      * @return EmailRevealResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -677,17 +663,16 @@ public class EmailsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public EmailRevealResponse revealEmail(@javax.annotation.Nonnull String email, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer xReaconLimit) throws ApiException {
-        ApiResponse<EmailRevealResponse> localVarResp = revealEmailWithHttpInfo(email, limit, xReaconLimit);
+    public EmailRevealResponse revealEmail(@javax.annotation.Nonnull String email, @javax.annotation.Nullable Integer limit) throws ApiException {
+        ApiResponse<EmailRevealResponse> localVarResp = revealEmailWithHttpInfo(email, limit);
         return localVarResp.getData();
     }
 
     /**
      * Reveal an email profile
-     * Reveals an email profile with a bounded list of mentions and may create a team lead. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
+     * Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
      * @param email  (required)
-     * @param limit  (optional)
-     * @param xReaconLimit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param limit Ignored, removed in the next release. (optional)
      * @return ApiResponse&lt;EmailRevealResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -705,18 +690,17 @@ public class EmailsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<EmailRevealResponse> revealEmailWithHttpInfo(@javax.annotation.Nonnull String email, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer xReaconLimit) throws ApiException {
-        okhttp3.Call localVarCall = revealEmailValidateBeforeCall(email, limit, xReaconLimit, null);
+    public ApiResponse<EmailRevealResponse> revealEmailWithHttpInfo(@javax.annotation.Nonnull String email, @javax.annotation.Nullable Integer limit) throws ApiException {
+        okhttp3.Call localVarCall = revealEmailValidateBeforeCall(email, limit, null);
         Type localVarReturnType = new TypeToken<EmailRevealResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Reveal an email profile (asynchronously)
-     * Reveals an email profile with a bounded list of mentions and may create a team lead. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
+     * Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
      * @param email  (required)
-     * @param limit  (optional)
-     * @param xReaconLimit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param limit Ignored, removed in the next release. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -735,9 +719,9 @@ public class EmailsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call revealEmailAsync(@javax.annotation.Nonnull String email, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer xReaconLimit, final ApiCallback<EmailRevealResponse> _callback) throws ApiException {
+    public okhttp3.Call revealEmailAsync(@javax.annotation.Nonnull String email, @javax.annotation.Nullable Integer limit, final ApiCallback<EmailRevealResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = revealEmailValidateBeforeCall(email, limit, xReaconLimit, _callback);
+        okhttp3.Call localVarCall = revealEmailValidateBeforeCall(email, limit, _callback);
         Type localVarReturnType = new TypeToken<EmailRevealResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -745,8 +729,7 @@ public class EmailsApi {
     /**
      * Build call for revealEmailById
      * @param id  (required)
-     * @param limit  (optional)
-     * @param xReaconLimit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param limit Ignored, removed in the next release. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -765,7 +748,7 @@ public class EmailsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call revealEmailByIdCall(@javax.annotation.Nonnull String id, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer xReaconLimit, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call revealEmailByIdCall(@javax.annotation.Nonnull String id, @javax.annotation.Nullable Integer limit, final ApiCallback _callback) throws ApiException {
         Object localVarPostBody = null;
 
         // create path and map variables
@@ -797,32 +780,26 @@ public class EmailsApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
-        if (xReaconLimit != null) {
-            localVarHeaderParams.put("x-reacon-limit", localVarApiClient.parameterToString(xReaconLimit));
-        }
-
-
         String[] localVarAuthNames = new String[] { "ApiKey" };
         return localVarApiClient.buildCall(localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call revealEmailByIdValidateBeforeCall(@javax.annotation.Nonnull String id, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer xReaconLimit, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call revealEmailByIdValidateBeforeCall(@javax.annotation.Nonnull String id, @javax.annotation.Nullable Integer limit, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'id' is set
         if (id == null) {
             throw new ApiException("Missing the required parameter 'id' when calling revealEmailById(Async)");
         }
 
-        return revealEmailByIdCall(id, limit, xReaconLimit, _callback);
+        return revealEmailByIdCall(id, limit, _callback);
 
     }
 
     /**
      * Reveal an email profile by ID
-     * Reveals an email profile by its stable ID with a bounded list of mentions. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
+     * Reveals an email profile by its stable ID, with active_sources as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
      * @param id  (required)
-     * @param limit  (optional)
-     * @param xReaconLimit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param limit Ignored, removed in the next release. (optional)
      * @return EmailRevealResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -840,17 +817,16 @@ public class EmailsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public EmailRevealResponse revealEmailById(@javax.annotation.Nonnull String id, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer xReaconLimit) throws ApiException {
-        ApiResponse<EmailRevealResponse> localVarResp = revealEmailByIdWithHttpInfo(id, limit, xReaconLimit);
+    public EmailRevealResponse revealEmailById(@javax.annotation.Nonnull String id, @javax.annotation.Nullable Integer limit) throws ApiException {
+        ApiResponse<EmailRevealResponse> localVarResp = revealEmailByIdWithHttpInfo(id, limit);
         return localVarResp.getData();
     }
 
     /**
      * Reveal an email profile by ID
-     * Reveals an email profile by its stable ID with a bounded list of mentions. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
+     * Reveals an email profile by its stable ID, with active_sources as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
      * @param id  (required)
-     * @param limit  (optional)
-     * @param xReaconLimit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param limit Ignored, removed in the next release. (optional)
      * @return ApiResponse&lt;EmailRevealResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -868,18 +844,17 @@ public class EmailsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<EmailRevealResponse> revealEmailByIdWithHttpInfo(@javax.annotation.Nonnull String id, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer xReaconLimit) throws ApiException {
-        okhttp3.Call localVarCall = revealEmailByIdValidateBeforeCall(id, limit, xReaconLimit, null);
+    public ApiResponse<EmailRevealResponse> revealEmailByIdWithHttpInfo(@javax.annotation.Nonnull String id, @javax.annotation.Nullable Integer limit) throws ApiException {
+        okhttp3.Call localVarCall = revealEmailByIdValidateBeforeCall(id, limit, null);
         Type localVarReturnType = new TypeToken<EmailRevealResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Reveal an email profile by ID (asynchronously)
-     * Reveals an email profile by its stable ID with a bounded list of mentions. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
+     * Reveals an email profile by its stable ID, with active_sources as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
      * @param id  (required)
-     * @param limit  (optional)
-     * @param xReaconLimit Overrides the query limit, then bounded to 1–500. (optional)
+     * @param limit Ignored, removed in the next release. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -898,9 +873,9 @@ public class EmailsApi {
         <tr><td> 0 </td><td> Unexpected API error; SDKs also retain the raw body when a proxy returns non-JSON content. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call revealEmailByIdAsync(@javax.annotation.Nonnull String id, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Integer xReaconLimit, final ApiCallback<EmailRevealResponse> _callback) throws ApiException {
+    public okhttp3.Call revealEmailByIdAsync(@javax.annotation.Nonnull String id, @javax.annotation.Nullable Integer limit, final ApiCallback<EmailRevealResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = revealEmailByIdValidateBeforeCall(id, limit, xReaconLimit, _callback);
+        okhttp3.Call localVarCall = revealEmailByIdValidateBeforeCall(id, limit, _callback);
         Type localVarReturnType = new TypeToken<EmailRevealResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

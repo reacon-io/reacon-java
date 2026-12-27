@@ -1,6 +1,6 @@
 # Reacon Java SDK
 
-Package `io.reacon:reacon-java`, version `11.0.0-beta.3`.
+Package `io.reacon:reacon-java`, version `12.0.0-beta.1`.
 
 Minimum runtime: **Java 8**.
 
@@ -55,7 +55,7 @@ repositories {
     mavenCentral()
 }
 dependencies {
-    implementation("io.reacon:reacon-java:11.0.0-beta.3")
+    implementation("io.reacon:reacon-java:12.0.0-beta.1")
 }
 ```
 
@@ -76,7 +76,7 @@ Add these entries to your project's POM:
     <dependency>
         <groupId>io.reacon</groupId>
         <artifactId>reacon-java</artifactId>
-        <version>11.0.0-beta.3</version>
+        <version>12.0.0-beta.1</version>
     </dependency>
 </dependencies>
 ```
@@ -151,7 +151,7 @@ Class | Method | HTTP request | Description
 *EmailsApi* | [**revealEmail**](https://docs.reacon.io/api-reference/revealEmail) | **GET** /v1/emails/{email} | Reveal an email profile
 *EmailsApi* | [**revealEmailById**](https://docs.reacon.io/api-reference/revealEmailById) | **GET** /v1/emails/id/{id} | Reveal an email profile by ID
 *IdentityApi* | [**getApiKeyIdentity**](https://docs.reacon.io/api-reference/getApiKeyIdentity) | **GET** /v1/whoami | Get API-key identity
-*InsightsApi* | [**getEmailInsights**](https://docs.reacon.io/api-reference/getEmailInsights) | **GET** /v1/insights/{email} | Extract insights associated with an email
+*InsightsApi* | [**getEmailInsights**](https://docs.reacon.io/api-reference/getEmailInsights) | **GET** /v1/insights/{email} | Find the pages and platforms that show an email
 *IntegrationsApi* | [**bindTypeformForm**](https://docs.reacon.io/api-reference/bindTypeformForm) | **POST** /v1/teams/{teamId}/integrations/typeform/oauth/bind | Bind a Typeform OAuth form
 *IntegrationsApi* | [**bindWebflowForm**](https://docs.reacon.io/api-reference/bindWebflowForm) | **POST** /v1/teams/{teamId}/integrations/webflow/oauth/bind | Bind a Webflow OAuth form
 *IntegrationsApi* | [**cancelIntegrationJob**](https://docs.reacon.io/api-reference/cancelIntegrationJob) | **POST** /v1/teams/{teamId}/integrations/jobs/{jobId}/cancel | Cancel an integration job
@@ -379,7 +379,6 @@ Class | Method | HTTP request | Description
  - EmailNotFoundErrorError
  - EmailPage
  - EmailPageResultsInner
- - EmailPageResultsInnerSourcesInner
  - EmailRevealResponse
  - EmailRevealResponseProfile
  - ExcelWorkbookInspectionResponse
@@ -423,6 +422,7 @@ Class | Method | HTTP request | Description
  - InsightSocialProfile
  - InsightSource
  - InsightStartedEvent
+ - InsightsRequiredError
  - InsightsResponse
  - InspectCodaTableRequest
  - InspectExcelWorkbookRequest

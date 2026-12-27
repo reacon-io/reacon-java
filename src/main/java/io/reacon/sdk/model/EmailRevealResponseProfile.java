@@ -58,6 +58,7 @@ public class EmailRevealResponseProfile {
   /** Whether a wire property was supplied, including an explicit null. */
   public boolean isFieldSet(String wireName) {
     switch (wireName) {
+      case SERIALIZED_NAME_ACTIVE_SOURCES: return reaconPresentFields.contains(SERIALIZED_NAME_ACTIVE_SOURCES) || this.activeSources != null;
       case SERIALIZED_NAME_CATEGORY: return reaconPresentFields.contains(SERIALIZED_NAME_CATEGORY) || this.category != null;
       case SERIALIZED_NAME_CREATED_AT: return reaconPresentFields.contains(SERIALIZED_NAME_CREATED_AT) || this.createdAt != null;
       case SERIALIZED_NAME_DOMAIN: return reaconPresentFields.contains(SERIALIZED_NAME_DOMAIN) || this.domain != null;
@@ -81,6 +82,7 @@ public class EmailRevealResponseProfile {
   public void unsetField(String wireName) {
     if (openapiRequiredFields.contains(wireName)) throw new IllegalArgumentException("Required wire property: " + wireName);
     switch (wireName) {
+      case SERIALIZED_NAME_ACTIVE_SOURCES: this.activeSources = null; break;
       case SERIALIZED_NAME_CATEGORY: this.category = null; break;
       case SERIALIZED_NAME_CREATED_AT: this.createdAt = null; break;
       case SERIALIZED_NAME_DOMAIN: this.domain = null; break;
@@ -100,6 +102,11 @@ public class EmailRevealResponseProfile {
     }
     reaconPresentFields.remove(wireName);
   }
+
+  public static final String SERIALIZED_NAME_ACTIVE_SOURCES = "active_sources";
+  @SerializedName(SERIALIZED_NAME_ACTIVE_SOURCES)
+  @javax.annotation.Nullable
+  private Integer activeSources;
 
   public static final String SERIALIZED_NAME_CATEGORY = "category";
   @SerializedName(SERIALIZED_NAME_CATEGORY)
@@ -178,6 +185,27 @@ public class EmailRevealResponseProfile {
 
   public EmailRevealResponseProfile() {
   }
+
+  public EmailRevealResponseProfile activeSources(@javax.annotation.Nullable Integer activeSources) {
+    this.activeSources = activeSources;
+    this.reaconPresentFields.add(SERIALIZED_NAME_ACTIVE_SOURCES);
+    return this;
+  }
+
+  /**
+   * Get activeSources
+   * @return activeSources
+   */
+  @javax.annotation.Nullable
+  public Integer getActiveSources() {
+    return activeSources;
+  }
+
+  public void setActiveSources(@javax.annotation.Nullable Integer activeSources) {
+    this.activeSources = activeSources;
+    this.reaconPresentFields.add(SERIALIZED_NAME_ACTIVE_SOURCES);
+  }
+
 
   public EmailRevealResponseProfile category(@javax.annotation.Nullable String category) {
     this.category = category;
@@ -548,7 +576,8 @@ public class EmailRevealResponseProfile {
       return false;
     }
     EmailRevealResponseProfile emailRevealResponseProfile = (EmailRevealResponseProfile) o;
-    return Objects.equals(this.category, emailRevealResponseProfile.category) &&
+    return Objects.equals(this.activeSources, emailRevealResponseProfile.activeSources) &&
+        Objects.equals(this.category, emailRevealResponseProfile.category) &&
         Objects.equals(this.createdAt, emailRevealResponseProfile.createdAt) &&
         Objects.equals(this.domain, emailRevealResponseProfile.domain) &&
         Objects.equals(this.email, emailRevealResponseProfile.email) &&
@@ -572,7 +601,7 @@ public class EmailRevealResponseProfile {
 
   @Override
   public int hashCode() {
-    return Objects.hash(category, createdAt, domain, email, firstName, firstSeen, fullName, id, lastName, lastSeen, linkedin, position, score, status, updatedAt, additionalProperties);
+    return Objects.hash(activeSources, category, createdAt, domain, email, firstName, firstSeen, fullName, id, lastName, lastSeen, linkedin, position, score, status, updatedAt, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -586,6 +615,7 @@ public class EmailRevealResponseProfile {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class EmailRevealResponseProfile {\n");
+    sb.append("    activeSources: ").append(toIndentedString(activeSources)).append("\n");
     sb.append("    category: ").append(toIndentedString(category)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    domain: ").append(toIndentedString(domain)).append("\n");
@@ -620,7 +650,7 @@ public class EmailRevealResponseProfile {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("category", "created_at", "domain", "email", "first_name", "first_seen", "full_name", "id", "last_name", "last_seen", "linkedin", "position", "score", "status", "updated_at"));
+    openapiFields = new HashSet<String>(Arrays.asList("active_sources", "category", "created_at", "domain", "email", "first_name", "first_seen", "full_name", "id", "last_name", "last_seen", "linkedin", "position", "score", "status", "updated_at"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("domain", "email", "first_seen", "id", "last_seen", "score", "status"));
@@ -705,6 +735,10 @@ public class EmailRevealResponseProfile {
            @Override
            public void write(JsonWriter out, EmailRevealResponseProfile value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
+             if (value.activeSources == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_ACTIVE_SOURCES)) obj.add(SERIALIZED_NAME_ACTIVE_SOURCES, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_ACTIVE_SOURCES);
+             }
              if (value.category == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_CATEGORY)) obj.add(SERIALIZED_NAME_CATEGORY, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_CATEGORY);
