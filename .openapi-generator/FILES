@@ -120,6 +120,7 @@ src/main/java/io/reacon/sdk/model/EmailNotFoundErrorError.java
 src/main/java/io/reacon/sdk/model/EmailPage.java
 src/main/java/io/reacon/sdk/model/EmailPageResultsInner.java
 src/main/java/io/reacon/sdk/model/EmailRevealResponse.java
+src/main/java/io/reacon/sdk/model/EmailRevealResponseMentionsInner.java
 src/main/java/io/reacon/sdk/model/EmailRevealResponseProfile.java
 src/main/java/io/reacon/sdk/model/ExcelWorkbookInspectionResponse.java
 src/main/java/io/reacon/sdk/model/ExcelWorkbookInspectionResponseInspection.java
