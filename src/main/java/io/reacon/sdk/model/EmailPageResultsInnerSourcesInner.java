@@ -47,10 +47,10 @@ import java.util.Set;
 import io.reacon.sdk.JSON;
 
 /**
- * EmailRevealResponseMentionsInner
+ * EmailPageResultsInnerSourcesInner
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.25.0")
-public class EmailRevealResponseMentionsInner {
+public class EmailPageResultsInnerSourcesInner {
   private transient java.util.Set<String> reaconPresentFields = new java.util.HashSet<>();
 
   /** Whether a wire property was supplied, including an explicit null. */
@@ -111,10 +111,10 @@ public class EmailRevealResponseMentionsInner {
   @javax.annotation.Nonnull
   private String sourceUrl;
 
-  public EmailRevealResponseMentionsInner() {
+  public EmailPageResultsInnerSourcesInner() {
   }
 
-  public EmailRevealResponseMentionsInner domain(@javax.annotation.Nonnull String domain) {
+  public EmailPageResultsInnerSourcesInner domain(@javax.annotation.Nonnull String domain) {
     this.domain = domain;
     this.reaconPresentFields.add(SERIALIZED_NAME_DOMAIN);
     return this;
@@ -135,7 +135,7 @@ public class EmailRevealResponseMentionsInner {
   }
 
 
-  public EmailRevealResponseMentionsInner email(@javax.annotation.Nonnull String email) {
+  public EmailPageResultsInnerSourcesInner email(@javax.annotation.Nonnull String email) {
     this.email = email;
     this.reaconPresentFields.add(SERIALIZED_NAME_EMAIL);
     return this;
@@ -156,7 +156,7 @@ public class EmailRevealResponseMentionsInner {
   }
 
 
-  public EmailRevealResponseMentionsInner firstSeen(@javax.annotation.Nonnull String firstSeen) {
+  public EmailPageResultsInnerSourcesInner firstSeen(@javax.annotation.Nonnull String firstSeen) {
     this.firstSeen = firstSeen;
     this.reaconPresentFields.add(SERIALIZED_NAME_FIRST_SEEN);
     return this;
@@ -177,7 +177,7 @@ public class EmailRevealResponseMentionsInner {
   }
 
 
-  public EmailRevealResponseMentionsInner lastSeen(@javax.annotation.Nonnull String lastSeen) {
+  public EmailPageResultsInnerSourcesInner lastSeen(@javax.annotation.Nonnull String lastSeen) {
     this.lastSeen = lastSeen;
     this.reaconPresentFields.add(SERIALIZED_NAME_LAST_SEEN);
     return this;
@@ -198,7 +198,7 @@ public class EmailRevealResponseMentionsInner {
   }
 
 
-  public EmailRevealResponseMentionsInner sourceType(@javax.annotation.Nonnull String sourceType) {
+  public EmailPageResultsInnerSourcesInner sourceType(@javax.annotation.Nonnull String sourceType) {
     this.sourceType = sourceType;
     this.reaconPresentFields.add(SERIALIZED_NAME_SOURCE_TYPE);
     return this;
@@ -219,7 +219,7 @@ public class EmailRevealResponseMentionsInner {
   }
 
 
-  public EmailRevealResponseMentionsInner sourceUrl(@javax.annotation.Nonnull String sourceUrl) {
+  public EmailPageResultsInnerSourcesInner sourceUrl(@javax.annotation.Nonnull String sourceUrl) {
     this.sourceUrl = sourceUrl;
     this.reaconPresentFields.add(SERIALIZED_NAME_SOURCE_URL);
     return this;
@@ -252,9 +252,9 @@ public class EmailRevealResponseMentionsInner {
    *
    * @param key name of the property
    * @param value value of the property
-   * @return the EmailRevealResponseMentionsInner instance itself
+   * @return the EmailPageResultsInnerSourcesInner instance itself
    */
-  public EmailRevealResponseMentionsInner putAdditionalProperty(String key, Object value) {
+  public EmailPageResultsInnerSourcesInner putAdditionalProperty(String key, Object value) {
     if (this.additionalProperties == null) {
         this.additionalProperties = new HashMap<String, Object>();
     }
@@ -293,14 +293,14 @@ public class EmailRevealResponseMentionsInner {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    EmailRevealResponseMentionsInner emailRevealResponseMentionsInner = (EmailRevealResponseMentionsInner) o;
-    return Objects.equals(this.domain, emailRevealResponseMentionsInner.domain) &&
-        Objects.equals(this.email, emailRevealResponseMentionsInner.email) &&
-        Objects.equals(this.firstSeen, emailRevealResponseMentionsInner.firstSeen) &&
-        Objects.equals(this.lastSeen, emailRevealResponseMentionsInner.lastSeen) &&
-        Objects.equals(this.sourceType, emailRevealResponseMentionsInner.sourceType) &&
-        Objects.equals(this.sourceUrl, emailRevealResponseMentionsInner.sourceUrl)&&
-        Objects.equals(this.additionalProperties, emailRevealResponseMentionsInner.additionalProperties);
+    EmailPageResultsInnerSourcesInner emailPageResultsInnerSourcesInner = (EmailPageResultsInnerSourcesInner) o;
+    return Objects.equals(this.domain, emailPageResultsInnerSourcesInner.domain) &&
+        Objects.equals(this.email, emailPageResultsInnerSourcesInner.email) &&
+        Objects.equals(this.firstSeen, emailPageResultsInnerSourcesInner.firstSeen) &&
+        Objects.equals(this.lastSeen, emailPageResultsInnerSourcesInner.lastSeen) &&
+        Objects.equals(this.sourceType, emailPageResultsInnerSourcesInner.sourceType) &&
+        Objects.equals(this.sourceUrl, emailPageResultsInnerSourcesInner.sourceUrl)&&
+        Objects.equals(this.additionalProperties, emailPageResultsInnerSourcesInner.additionalProperties);
   }
 
   @Override
@@ -311,7 +311,7 @@ public class EmailRevealResponseMentionsInner {
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class EmailRevealResponseMentionsInner {\n");
+    sb.append("class EmailPageResultsInnerSourcesInner {\n");
     sb.append("    domain: ").append(toIndentedString(domain)).append("\n");
     sb.append("    email: ").append(toIndentedString(email)).append("\n");
     sb.append("    firstSeen: ").append(toIndentedString(firstSeen)).append("\n");
@@ -347,17 +347,17 @@ public class EmailRevealResponseMentionsInner {
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to EmailRevealResponseMentionsInner
+   * @throws IOException if the JSON Element is invalid with respect to EmailPageResultsInnerSourcesInner
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!EmailRevealResponseMentionsInner.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in EmailRevealResponseMentionsInner is not found in the empty JSON string", EmailRevealResponseMentionsInner.openapiRequiredFields.toString()));
+        if (!EmailPageResultsInnerSourcesInner.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in EmailPageResultsInnerSourcesInner is not found in the empty JSON string", EmailPageResultsInnerSourcesInner.openapiRequiredFields.toString()));
         }
       }
 
       // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : EmailRevealResponseMentionsInner.openapiRequiredFields) {
+      for (String requiredField : EmailPageResultsInnerSourcesInner.openapiRequiredFields) {
         if (jsonElement.getAsJsonObject().get(requiredField) == null) {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
@@ -387,16 +387,16 @@ public class EmailRevealResponseMentionsInner {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!EmailRevealResponseMentionsInner.class.isAssignableFrom(type.getRawType())) {
-         return null; // this class only serializes 'EmailRevealResponseMentionsInner' and its subtypes
+       if (!EmailPageResultsInnerSourcesInner.class.isAssignableFrom(type.getRawType())) {
+         return null; // this class only serializes 'EmailPageResultsInnerSourcesInner' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<EmailRevealResponseMentionsInner> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(EmailRevealResponseMentionsInner.class));
+       final TypeAdapter<EmailPageResultsInnerSourcesInner> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(EmailPageResultsInnerSourcesInner.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<EmailRevealResponseMentionsInner>() {
+       return (TypeAdapter<T>) new TypeAdapter<EmailPageResultsInnerSourcesInner>() {
            @Override
-           public void write(JsonWriter out, EmailRevealResponseMentionsInner value) throws IOException {
+           public void write(JsonWriter out, EmailPageResultsInnerSourcesInner value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              if (value.domain == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_DOMAIN)) obj.add(SERIALIZED_NAME_DOMAIN, com.google.gson.JsonNull.INSTANCE);
@@ -453,12 +453,12 @@ public class EmailRevealResponseMentionsInner {
            }
 
            @Override
-           public EmailRevealResponseMentionsInner read(JsonReader in) throws IOException {
+           public EmailPageResultsInnerSourcesInner read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              JsonObject jsonObj = jsonElement.getAsJsonObject();
              // store additional fields in the deserialized instance
-             EmailRevealResponseMentionsInner instance = thisAdapter.fromJsonTree(jsonObj);
+             EmailPageResultsInnerSourcesInner instance = thisAdapter.fromJsonTree(jsonObj);
              instance.reaconPresentFields.addAll(jsonObj.keySet());
              for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
                if (!openapiFields.contains(entry.getKey())) {
@@ -486,18 +486,18 @@ public class EmailRevealResponseMentionsInner {
   }
 
   /**
-   * Create an instance of EmailRevealResponseMentionsInner given an JSON string
+   * Create an instance of EmailPageResultsInnerSourcesInner given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of EmailRevealResponseMentionsInner
-   * @throws IOException if the JSON string is invalid with respect to EmailRevealResponseMentionsInner
+   * @return An instance of EmailPageResultsInnerSourcesInner
+   * @throws IOException if the JSON string is invalid with respect to EmailPageResultsInnerSourcesInner
    */
-  public static EmailRevealResponseMentionsInner fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, EmailRevealResponseMentionsInner.class);
+  public static EmailPageResultsInnerSourcesInner fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, EmailPageResultsInnerSourcesInner.class);
   }
 
   /**
-   * Convert an instance of EmailRevealResponseMentionsInner to an JSON string
+   * Convert an instance of EmailPageResultsInnerSourcesInner to an JSON string
    *
    * @return JSON string
    */
