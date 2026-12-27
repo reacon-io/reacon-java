@@ -19,7 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import io.reacon.sdk.model.EmailRevealResponseMentionsInner;
+import io.reacon.sdk.model.EmailPageResultsInnerSourcesInner;
 import io.reacon.sdk.model.EmailRevealResponseProfile;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -78,8 +78,8 @@ public class EmailRevealResponse {
   public static final String SERIALIZED_NAME_MENTIONS = "mentions";
   @Deprecated
   @SerializedName(SERIALIZED_NAME_MENTIONS)
-  @javax.annotation.Nullable
-  private List<EmailRevealResponseMentionsInner> mentions = new ArrayList<>();
+  @javax.annotation.Nonnull
+  private List<EmailPageResultsInnerSourcesInner> mentions = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_PROFILE = "profile";
   @SerializedName(SERIALIZED_NAME_PROFILE)
@@ -90,12 +90,12 @@ public class EmailRevealResponse {
   }
 
   @Deprecated
-  public EmailRevealResponse mentions(@javax.annotation.Nullable List<EmailRevealResponseMentionsInner> mentions) {
+  public EmailRevealResponse mentions(@javax.annotation.Nonnull List<EmailPageResultsInnerSourcesInner> mentions) {
     this.mentions = mentions;
     return this;
   }
 
-  public EmailRevealResponse addMentionsItem(EmailRevealResponseMentionsInner mentionsItem) {
+  public EmailRevealResponse addMentionsItem(EmailPageResultsInnerSourcesInner mentionsItem) {
     if (this.mentions == null) {
       this.mentions = new ArrayList<>();
     }
@@ -104,18 +104,18 @@ public class EmailRevealResponse {
   }
 
   /**
-   * No longer returned, removed in the next release. Use listEmailMentions.
+   * Always an empty list. Use listEmailMentions for the sources.
    * @return mentions
    * @deprecated
    */
   @Deprecated
-  @javax.annotation.Nullable
-  public List<EmailRevealResponseMentionsInner> getMentions() {
+  @javax.annotation.Nonnull
+  public List<EmailPageResultsInnerSourcesInner> getMentions() {
     return mentions;
   }
 
   @Deprecated
-  public void setMentions(@javax.annotation.Nullable List<EmailRevealResponseMentionsInner> mentions) {
+  public void setMentions(@javax.annotation.Nonnull List<EmailPageResultsInnerSourcesInner> mentions) {
     this.mentions = mentions;
   }
 
@@ -233,7 +233,7 @@ public class EmailRevealResponse {
     openapiFields = new HashSet<String>(Arrays.asList("mentions", "profile"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("profile"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("mentions", "profile"));
   }
 
   /**
@@ -256,18 +256,14 @@ public class EmailRevealResponse {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if (jsonObj.get("mentions") != null && !jsonObj.get("mentions").isJsonNull()) {
+      if (jsonObj.get("mentions") != null) {
+        if (!jsonObj.get("mentions").isJsonArray()) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mentions` to be an array in the JSON string but got `%s`", jsonObj.get("mentions").toString()));
+        }
         JsonArray jsonArraymentions = jsonObj.getAsJsonArray("mentions");
-        if (jsonArraymentions != null) {
-          // ensure the json data is an array
-          if (!jsonObj.get("mentions").isJsonArray()) {
-            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mentions` to be an array in the JSON string but got `%s`", jsonObj.get("mentions").toString()));
-          }
-
-          // validate the optional field `mentions` (array)
-          for (int i = 0; i < jsonArraymentions.size(); i++) {
-            EmailRevealResponseMentionsInner.validateJsonElement(jsonArraymentions.get(i));
-          };
+        // validate the required field `mentions` (array)
+        for (int i = 0; i < jsonArraymentions.size(); i++) {
+          EmailPageResultsInnerSourcesInner.validateJsonElement(jsonArraymentions.get(i));
         }
       }
       // validate the required field `profile`
