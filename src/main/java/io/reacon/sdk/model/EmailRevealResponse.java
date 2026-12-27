@@ -19,9 +19,12 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import io.reacon.sdk.model.EmailRevealResponseMentionsInner;
 import io.reacon.sdk.model.EmailRevealResponseProfile;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -72,6 +75,12 @@ public class EmailRevealResponse {
     reaconPresentFields.remove(wireName);
   }
 
+  public static final String SERIALIZED_NAME_MENTIONS = "mentions";
+  @Deprecated
+  @SerializedName(SERIALIZED_NAME_MENTIONS)
+  @javax.annotation.Nullable
+  private List<EmailRevealResponseMentionsInner> mentions = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_PROFILE = "profile";
   @SerializedName(SERIALIZED_NAME_PROFILE)
   @javax.annotation.Nonnull
@@ -79,6 +88,37 @@ public class EmailRevealResponse {
 
   public EmailRevealResponse() {
   }
+
+  @Deprecated
+  public EmailRevealResponse mentions(@javax.annotation.Nullable List<EmailRevealResponseMentionsInner> mentions) {
+    this.mentions = mentions;
+    return this;
+  }
+
+  public EmailRevealResponse addMentionsItem(EmailRevealResponseMentionsInner mentionsItem) {
+    if (this.mentions == null) {
+      this.mentions = new ArrayList<>();
+    }
+    this.mentions.add(mentionsItem);
+    return this;
+  }
+
+  /**
+   * No longer returned, removed in the next release. Use listEmailMentions.
+   * @return mentions
+   * @deprecated
+   */
+  @Deprecated
+  @javax.annotation.Nullable
+  public List<EmailRevealResponseMentionsInner> getMentions() {
+    return mentions;
+  }
+
+  @Deprecated
+  public void setMentions(@javax.annotation.Nullable List<EmailRevealResponseMentionsInner> mentions) {
+    this.mentions = mentions;
+  }
+
 
   public EmailRevealResponse profile(@javax.annotation.Nonnull EmailRevealResponseProfile profile) {
     this.profile = profile;
@@ -155,19 +195,21 @@ public class EmailRevealResponse {
       return false;
     }
     EmailRevealResponse emailRevealResponse = (EmailRevealResponse) o;
-    return Objects.equals(this.profile, emailRevealResponse.profile)&&
+    return Objects.equals(this.mentions, emailRevealResponse.mentions) &&
+        Objects.equals(this.profile, emailRevealResponse.profile)&&
         Objects.equals(this.additionalProperties, emailRevealResponse.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(profile, additionalProperties);
+    return Objects.hash(mentions, profile, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class EmailRevealResponse {\n");
+    sb.append("    mentions: ").append(toIndentedString(mentions)).append("\n");
     sb.append("    profile: ").append(toIndentedString(profile)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -188,7 +230,7 @@ public class EmailRevealResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("profile"));
+    openapiFields = new HashSet<String>(Arrays.asList("mentions", "profile"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("profile"));
@@ -214,6 +256,20 @@ public class EmailRevealResponse {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.get("mentions") != null && !jsonObj.get("mentions").isJsonNull()) {
+        JsonArray jsonArraymentions = jsonObj.getAsJsonArray("mentions");
+        if (jsonArraymentions != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("mentions").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mentions` to be an array in the JSON string but got `%s`", jsonObj.get("mentions").toString()));
+          }
+
+          // validate the optional field `mentions` (array)
+          for (int i = 0; i < jsonArraymentions.size(); i++) {
+            EmailRevealResponseMentionsInner.validateJsonElement(jsonArraymentions.get(i));
+          };
+        }
+      }
       // validate the required field `profile`
       EmailRevealResponseProfile.validateJsonElement(jsonObj.get("profile"));
   }
