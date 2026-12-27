@@ -60,6 +60,7 @@ public class InsightMention {
       case SERIALIZED_NAME_DOMAIN: return reaconPresentFields.contains(SERIALIZED_NAME_DOMAIN) || this.domain != null;
       case SERIALIZED_NAME_EMAIL_MOVED: return reaconPresentFields.contains(SERIALIZED_NAME_EMAIL_MOVED) || this.emailMoved != null;
       case SERIALIZED_NAME_ERROR: return reaconPresentFields.contains(SERIALIZED_NAME_ERROR) || this.error != null;
+      case SERIALIZED_NAME_EXCERPT: return reaconPresentFields.contains(SERIALIZED_NAME_EXCERPT) || this.excerpt != null;
       case SERIALIZED_NAME_FIRST_SEEN: return reaconPresentFields.contains(SERIALIZED_NAME_FIRST_SEEN) || this.firstSeen != null;
       case SERIALIZED_NAME_INSIGHT: return reaconPresentFields.contains(SERIALIZED_NAME_INSIGHT) || this.insight != null;
       case SERIALIZED_NAME_LAST_SEEN: return reaconPresentFields.contains(SERIALIZED_NAME_LAST_SEEN) || this.lastSeen != null;
@@ -76,6 +77,7 @@ public class InsightMention {
       case SERIALIZED_NAME_DOMAIN: this.domain = null; break;
       case SERIALIZED_NAME_EMAIL_MOVED: this.emailMoved = null; break;
       case SERIALIZED_NAME_ERROR: this.error = null; break;
+      case SERIALIZED_NAME_EXCERPT: this.excerpt = null; break;
       case SERIALIZED_NAME_FIRST_SEEN: this.firstSeen = null; break;
       case SERIALIZED_NAME_INSIGHT: this.insight = null; break;
       case SERIALIZED_NAME_LAST_SEEN: this.lastSeen = null; break;
@@ -100,6 +102,11 @@ public class InsightMention {
   @SerializedName(SERIALIZED_NAME_ERROR)
   @javax.annotation.Nullable
   private String error;
+
+  public static final String SERIALIZED_NAME_EXCERPT = "excerpt";
+  @SerializedName(SERIALIZED_NAME_EXCERPT)
+  @javax.annotation.Nullable
+  private String excerpt;
 
   public static final String SERIALIZED_NAME_FIRST_SEEN = "firstSeen";
   @SerializedName(SERIALIZED_NAME_FIRST_SEEN)
@@ -189,6 +196,27 @@ public class InsightMention {
   public void setError(@javax.annotation.Nullable String error) {
     this.error = error;
     this.reaconPresentFields.add(SERIALIZED_NAME_ERROR);
+  }
+
+
+  public InsightMention excerpt(@javax.annotation.Nullable String excerpt) {
+    this.excerpt = excerpt;
+    this.reaconPresentFields.add(SERIALIZED_NAME_EXCERPT);
+    return this;
+  }
+
+  /**
+   * Get excerpt
+   * @return excerpt
+   */
+  @javax.annotation.Nullable
+  public String getExcerpt() {
+    return excerpt;
+  }
+
+  public void setExcerpt(@javax.annotation.Nullable String excerpt) {
+    this.excerpt = excerpt;
+    this.reaconPresentFields.add(SERIALIZED_NAME_EXCERPT);
   }
 
 
@@ -354,6 +382,7 @@ public class InsightMention {
     return Objects.equals(this.domain, insightMention.domain) &&
         Objects.equals(this.emailMoved, insightMention.emailMoved) &&
         Objects.equals(this.error, insightMention.error) &&
+        Objects.equals(this.excerpt, insightMention.excerpt) &&
         Objects.equals(this.firstSeen, insightMention.firstSeen) &&
         Objects.equals(this.insight, insightMention.insight) &&
         Objects.equals(this.lastSeen, insightMention.lastSeen) &&
@@ -364,7 +393,7 @@ public class InsightMention {
 
   @Override
   public int hashCode() {
-    return Objects.hash(domain, emailMoved, error, firstSeen, insight, lastSeen, sourceType, sourceUrl, additionalProperties);
+    return Objects.hash(domain, emailMoved, error, excerpt, firstSeen, insight, lastSeen, sourceType, sourceUrl, additionalProperties);
   }
 
   @Override
@@ -374,6 +403,7 @@ public class InsightMention {
     sb.append("    domain: ").append(toIndentedString(domain)).append("\n");
     sb.append("    emailMoved: ").append(toIndentedString(emailMoved)).append("\n");
     sb.append("    error: ").append(toIndentedString(error)).append("\n");
+    sb.append("    excerpt: ").append(toIndentedString(excerpt)).append("\n");
     sb.append("    firstSeen: ").append(toIndentedString(firstSeen)).append("\n");
     sb.append("    insight: ").append(toIndentedString(insight)).append("\n");
     sb.append("    lastSeen: ").append(toIndentedString(lastSeen)).append("\n");
@@ -398,7 +428,7 @@ public class InsightMention {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("domain", "emailMoved", "error", "firstSeen", "insight", "lastSeen", "sourceType", "sourceUrl"));
+    openapiFields = new HashSet<String>(Arrays.asList("domain", "emailMoved", "error", "excerpt", "firstSeen", "insight", "lastSeen", "sourceType", "sourceUrl"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("domain", "emailMoved", "firstSeen", "lastSeen", "sourceType", "sourceUrl"));
@@ -429,6 +459,9 @@ public class InsightMention {
       }
       if ((jsonObj.get("error") != null && !jsonObj.get("error").isJsonNull()) && !jsonObj.get("error").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `error` to be a primitive type in the JSON string but got `%s`", jsonObj.get("error").toString()));
+      }
+      if ((jsonObj.get("excerpt") != null && !jsonObj.get("excerpt").isJsonNull()) && !jsonObj.get("excerpt").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `excerpt` to be a primitive type in the JSON string but got `%s`", jsonObj.get("excerpt").toString()));
       }
       if (!jsonObj.get("firstSeen").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `firstSeen` to be a primitive type in the JSON string but got `%s`", jsonObj.get("firstSeen").toString()));
@@ -470,6 +503,10 @@ public class InsightMention {
              if (value.error == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_ERROR)) obj.add(SERIALIZED_NAME_ERROR, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_ERROR);
+             }
+             if (value.excerpt == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_EXCERPT)) obj.add(SERIALIZED_NAME_EXCERPT, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_EXCERPT);
              }
              if (value.firstSeen == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_FIRST_SEEN)) obj.add(SERIALIZED_NAME_FIRST_SEEN, com.google.gson.JsonNull.INSTANCE);

@@ -19,12 +19,9 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import io.reacon.sdk.model.EmailPageResultsInnerSourcesInner;
 import io.reacon.sdk.model.EmailRevealResponseProfile;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -60,7 +57,6 @@ public class EmailRevealResponse {
   /** Whether a wire property was supplied, including an explicit null. */
   public boolean isFieldSet(String wireName) {
     switch (wireName) {
-      case SERIALIZED_NAME_MENTIONS: return reaconPresentFields.contains(SERIALIZED_NAME_MENTIONS) || this.mentions != null;
       case SERIALIZED_NAME_PROFILE: return reaconPresentFields.contains(SERIALIZED_NAME_PROFILE) || this.profile != null;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
     }
@@ -70,17 +66,11 @@ public class EmailRevealResponse {
   public void unsetField(String wireName) {
     if (openapiRequiredFields.contains(wireName)) throw new IllegalArgumentException("Required wire property: " + wireName);
     switch (wireName) {
-      case SERIALIZED_NAME_MENTIONS: this.mentions = null; break;
       case SERIALIZED_NAME_PROFILE: this.profile = null; break;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
     }
     reaconPresentFields.remove(wireName);
   }
-
-  public static final String SERIALIZED_NAME_MENTIONS = "mentions";
-  @SerializedName(SERIALIZED_NAME_MENTIONS)
-  @javax.annotation.Nonnull
-  private List<EmailPageResultsInnerSourcesInner> mentions = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_PROFILE = "profile";
   @SerializedName(SERIALIZED_NAME_PROFILE)
@@ -89,35 +79,6 @@ public class EmailRevealResponse {
 
   public EmailRevealResponse() {
   }
-
-  public EmailRevealResponse mentions(@javax.annotation.Nonnull List<EmailPageResultsInnerSourcesInner> mentions) {
-    this.mentions = mentions;
-    this.reaconPresentFields.add(SERIALIZED_NAME_MENTIONS);
-    return this;
-  }
-
-  public EmailRevealResponse addMentionsItem(EmailPageResultsInnerSourcesInner mentionsItem) {
-    if (this.mentions == null) {
-      this.mentions = new ArrayList<>();
-    }
-    this.mentions.add(mentionsItem);
-    return this;
-  }
-
-  /**
-   * Get mentions
-   * @return mentions
-   */
-  @javax.annotation.Nonnull
-  public List<EmailPageResultsInnerSourcesInner> getMentions() {
-    return mentions;
-  }
-
-  public void setMentions(@javax.annotation.Nonnull List<EmailPageResultsInnerSourcesInner> mentions) {
-    this.mentions = mentions;
-    this.reaconPresentFields.add(SERIALIZED_NAME_MENTIONS);
-  }
-
 
   public EmailRevealResponse profile(@javax.annotation.Nonnull EmailRevealResponseProfile profile) {
     this.profile = profile;
@@ -194,21 +155,19 @@ public class EmailRevealResponse {
       return false;
     }
     EmailRevealResponse emailRevealResponse = (EmailRevealResponse) o;
-    return Objects.equals(this.mentions, emailRevealResponse.mentions) &&
-        Objects.equals(this.profile, emailRevealResponse.profile)&&
+    return Objects.equals(this.profile, emailRevealResponse.profile)&&
         Objects.equals(this.additionalProperties, emailRevealResponse.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(mentions, profile, additionalProperties);
+    return Objects.hash(profile, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class EmailRevealResponse {\n");
-    sb.append("    mentions: ").append(toIndentedString(mentions)).append("\n");
     sb.append("    profile: ").append(toIndentedString(profile)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -229,10 +188,10 @@ public class EmailRevealResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("mentions", "profile"));
+    openapiFields = new HashSet<String>(Arrays.asList("profile"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("mentions", "profile"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("profile"));
   }
 
   /**
@@ -255,16 +214,6 @@ public class EmailRevealResponse {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if (jsonObj.get("mentions") != null) {
-        if (!jsonObj.get("mentions").isJsonArray()) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mentions` to be an array in the JSON string but got `%s`", jsonObj.get("mentions").toString()));
-        }
-        JsonArray jsonArraymentions = jsonObj.getAsJsonArray("mentions");
-        // validate the required field `mentions` (array)
-        for (int i = 0; i < jsonArraymentions.size(); i++) {
-          EmailPageResultsInnerSourcesInner.validateJsonElement(jsonArraymentions.get(i));
-        }
-      }
       // validate the required field `profile`
       EmailRevealResponseProfile.validateJsonElement(jsonObj.get("profile"));
   }
@@ -284,10 +233,6 @@ public class EmailRevealResponse {
            @Override
            public void write(JsonWriter out, EmailRevealResponse value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
-             if (value.mentions == null) {
-               if (value.reaconPresentFields.contains(SERIALIZED_NAME_MENTIONS)) obj.add(SERIALIZED_NAME_MENTIONS, com.google.gson.JsonNull.INSTANCE);
-               else obj.remove(SERIALIZED_NAME_MENTIONS);
-             }
              if (value.profile == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_PROFILE)) obj.add(SERIALIZED_NAME_PROFILE, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_PROFILE);
