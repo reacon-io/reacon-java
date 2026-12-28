@@ -147,7 +147,7 @@ public class ApiClient implements AutoCloseable {
         json = new JSON();
 
         // Set default User-Agent.
-        setUserAgent("OpenAPI-Generator/12.0.0-beta.4/java");
+        setUserAgent("OpenAPI-Generator/13.0.0-beta.1/java");
 
         authentications = new HashMap<String, Authentication>();
     }

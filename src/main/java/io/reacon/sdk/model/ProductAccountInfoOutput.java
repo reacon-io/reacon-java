@@ -20,6 +20,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.UUID;
 
@@ -58,6 +59,7 @@ public class ProductAccountInfoOutput {
   public boolean isFieldSet(String wireName) {
     switch (wireName) {
       case SERIALIZED_NAME_CREDITS_AVAILABLE: return reaconPresentFields.contains(SERIALIZED_NAME_CREDITS_AVAILABLE) || this.creditsAvailable != null;
+      case SERIALIZED_NAME_CREDITS_AVAILABLE_EXACT: return reaconPresentFields.contains(SERIALIZED_NAME_CREDITS_AVAILABLE_EXACT) || this.creditsAvailableExact != null;
       case SERIALIZED_NAME_ID: return reaconPresentFields.contains(SERIALIZED_NAME_ID) || this.id != null;
       case SERIALIZED_NAME_NAME: return reaconPresentFields.contains(SERIALIZED_NAME_NAME) || this.name != null;
       case SERIALIZED_NAME_PLAN: return reaconPresentFields.contains(SERIALIZED_NAME_PLAN) || this.plan != null;
@@ -71,6 +73,7 @@ public class ProductAccountInfoOutput {
     if (openapiRequiredFields.contains(wireName)) throw new IllegalArgumentException("Required wire property: " + wireName);
     switch (wireName) {
       case SERIALIZED_NAME_CREDITS_AVAILABLE: this.creditsAvailable = null; break;
+      case SERIALIZED_NAME_CREDITS_AVAILABLE_EXACT: this.creditsAvailableExact = null; break;
       case SERIALIZED_NAME_ID: this.id = null; break;
       case SERIALIZED_NAME_NAME: this.name = null; break;
       case SERIALIZED_NAME_PLAN: this.plan = null; break;
@@ -84,6 +87,11 @@ public class ProductAccountInfoOutput {
   @SerializedName(SERIALIZED_NAME_CREDITS_AVAILABLE)
   @javax.annotation.Nonnull
   private Integer creditsAvailable;
+
+  public static final String SERIALIZED_NAME_CREDITS_AVAILABLE_EXACT = "creditsAvailableExact";
+  @SerializedName(SERIALIZED_NAME_CREDITS_AVAILABLE_EXACT)
+  @javax.annotation.Nullable
+  private BigDecimal creditsAvailableExact;
 
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -126,6 +134,27 @@ public class ProductAccountInfoOutput {
   public void setCreditsAvailable(@javax.annotation.Nonnull Integer creditsAvailable) {
     this.creditsAvailable = creditsAvailable;
     this.reaconPresentFields.add(SERIALIZED_NAME_CREDITS_AVAILABLE);
+  }
+
+
+  public ProductAccountInfoOutput creditsAvailableExact(@javax.annotation.Nullable BigDecimal creditsAvailableExact) {
+    this.creditsAvailableExact = creditsAvailableExact;
+    this.reaconPresentFields.add(SERIALIZED_NAME_CREDITS_AVAILABLE_EXACT);
+    return this;
+  }
+
+  /**
+   * Credits left in halves of a credit; creditsAvailable rounds it down.
+   * @return creditsAvailableExact
+   */
+  @javax.annotation.Nullable
+  public BigDecimal getCreditsAvailableExact() {
+    return creditsAvailableExact;
+  }
+
+  public void setCreditsAvailableExact(@javax.annotation.Nullable BigDecimal creditsAvailableExact) {
+    this.creditsAvailableExact = creditsAvailableExact;
+    this.reaconPresentFields.add(SERIALIZED_NAME_CREDITS_AVAILABLE_EXACT);
   }
 
 
@@ -268,6 +297,7 @@ public class ProductAccountInfoOutput {
     }
     ProductAccountInfoOutput productAccountInfoOutput = (ProductAccountInfoOutput) o;
     return Objects.equals(this.creditsAvailable, productAccountInfoOutput.creditsAvailable) &&
+        Objects.equals(this.creditsAvailableExact, productAccountInfoOutput.creditsAvailableExact) &&
         Objects.equals(this.id, productAccountInfoOutput.id) &&
         Objects.equals(this.name, productAccountInfoOutput.name) &&
         Objects.equals(this.plan, productAccountInfoOutput.plan) &&
@@ -277,7 +307,7 @@ public class ProductAccountInfoOutput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(creditsAvailable, id, name, plan, type, additionalProperties);
+    return Objects.hash(creditsAvailable, creditsAvailableExact, id, name, plan, type, additionalProperties);
   }
 
   @Override
@@ -285,6 +315,7 @@ public class ProductAccountInfoOutput {
     StringBuilder sb = new StringBuilder();
     sb.append("class ProductAccountInfoOutput {\n");
     sb.append("    creditsAvailable: ").append(toIndentedString(creditsAvailable)).append("\n");
+    sb.append("    creditsAvailableExact: ").append(toIndentedString(creditsAvailableExact)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    plan: ").append(toIndentedString(plan)).append("\n");
@@ -308,7 +339,7 @@ public class ProductAccountInfoOutput {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("creditsAvailable", "id", "name", "plan", "type"));
+    openapiFields = new HashSet<String>(Arrays.asList("creditsAvailable", "creditsAvailableExact", "id", "name", "plan", "type"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("creditsAvailable", "id", "name", "plan", "type"));
@@ -366,6 +397,10 @@ public class ProductAccountInfoOutput {
              if (value.creditsAvailable == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_CREDITS_AVAILABLE)) obj.add(SERIALIZED_NAME_CREDITS_AVAILABLE, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_CREDITS_AVAILABLE);
+             }
+             if (value.creditsAvailableExact == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_CREDITS_AVAILABLE_EXACT)) obj.add(SERIALIZED_NAME_CREDITS_AVAILABLE_EXACT, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_CREDITS_AVAILABLE_EXACT);
              }
              if (value.id == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_ID)) obj.add(SERIALIZED_NAME_ID, com.google.gson.JsonNull.INSTANCE);
