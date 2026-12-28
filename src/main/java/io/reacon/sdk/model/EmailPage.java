@@ -59,8 +59,10 @@ public class EmailPage {
   /** Whether a wire property was supplied, including an explicit null. */
   public boolean isFieldSet(String wireName) {
     switch (wireName) {
+      case SERIALIZED_NAME_LIMITED_BY_PLAN: return reaconPresentFields.contains(SERIALIZED_NAME_LIMITED_BY_PLAN) || this.limitedByPlan != null;
       case SERIALIZED_NAME_NEXT_CURSOR: return reaconPresentFields.contains(SERIALIZED_NAME_NEXT_CURSOR) || this.nextCursor != null;
       case SERIALIZED_NAME_RESULTS: return reaconPresentFields.contains(SERIALIZED_NAME_RESULTS) || this.results != null;
+      case SERIALIZED_NAME_TOTAL: return reaconPresentFields.contains(SERIALIZED_NAME_TOTAL) || this.total != null;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
     }
   }
@@ -69,12 +71,19 @@ public class EmailPage {
   public void unsetField(String wireName) {
     if (openapiRequiredFields.contains(wireName)) throw new IllegalArgumentException("Required wire property: " + wireName);
     switch (wireName) {
+      case SERIALIZED_NAME_LIMITED_BY_PLAN: this.limitedByPlan = null; break;
       case SERIALIZED_NAME_NEXT_CURSOR: this.nextCursor = null; break;
       case SERIALIZED_NAME_RESULTS: this.results = null; break;
+      case SERIALIZED_NAME_TOTAL: this.total = null; break;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
     }
     reaconPresentFields.remove(wireName);
   }
+
+  public static final String SERIALIZED_NAME_LIMITED_BY_PLAN = "limitedByPlan";
+  @SerializedName(SERIALIZED_NAME_LIMITED_BY_PLAN)
+  @javax.annotation.Nullable
+  private Boolean limitedByPlan;
 
   public static final String SERIALIZED_NAME_NEXT_CURSOR = "nextCursor";
   @SerializedName(SERIALIZED_NAME_NEXT_CURSOR)
@@ -86,8 +95,34 @@ public class EmailPage {
   @javax.annotation.Nonnull
   private List<EmailPageResultsInner> results = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_TOTAL = "total";
+  @SerializedName(SERIALIZED_NAME_TOTAL)
+  @javax.annotation.Nullable
+  private Integer total;
+
   public EmailPage() {
   }
+
+  public EmailPage limitedByPlan(@javax.annotation.Nullable Boolean limitedByPlan) {
+    this.limitedByPlan = limitedByPlan;
+    this.reaconPresentFields.add(SERIALIZED_NAME_LIMITED_BY_PLAN);
+    return this;
+  }
+
+  /**
+   * True when the page ends where the free plan does and there are more emails.
+   * @return limitedByPlan
+   */
+  @javax.annotation.Nullable
+  public Boolean getLimitedByPlan() {
+    return limitedByPlan;
+  }
+
+  public void setLimitedByPlan(@javax.annotation.Nullable Boolean limitedByPlan) {
+    this.limitedByPlan = limitedByPlan;
+    this.reaconPresentFields.add(SERIALIZED_NAME_LIMITED_BY_PLAN);
+  }
+
 
   public EmailPage nextCursor(@javax.annotation.Nullable String nextCursor) {
     this.nextCursor = nextCursor;
@@ -136,6 +171,27 @@ public class EmailPage {
   public void setResults(@javax.annotation.Nonnull List<EmailPageResultsInner> results) {
     this.results = results;
     this.reaconPresentFields.add(SERIALIZED_NAME_RESULTS);
+  }
+
+
+  public EmailPage total(@javax.annotation.Nullable Integer total) {
+    this.total = total;
+    this.reaconPresentFields.add(SERIALIZED_NAME_TOTAL);
+    return this;
+  }
+
+  /**
+   * Every email known at the domain, whatever this page shows.
+   * @return total
+   */
+  @javax.annotation.Nullable
+  public Integer getTotal() {
+    return total;
+  }
+
+  public void setTotal(@javax.annotation.Nullable Integer total) {
+    this.total = total;
+    this.reaconPresentFields.add(SERIALIZED_NAME_TOTAL);
   }
 
   /**
@@ -193,22 +249,26 @@ public class EmailPage {
       return false;
     }
     EmailPage emailPage = (EmailPage) o;
-    return Objects.equals(this.nextCursor, emailPage.nextCursor) &&
-        Objects.equals(this.results, emailPage.results)&&
+    return Objects.equals(this.limitedByPlan, emailPage.limitedByPlan) &&
+        Objects.equals(this.nextCursor, emailPage.nextCursor) &&
+        Objects.equals(this.results, emailPage.results) &&
+        Objects.equals(this.total, emailPage.total)&&
         Objects.equals(this.additionalProperties, emailPage.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(nextCursor, results, additionalProperties);
+    return Objects.hash(limitedByPlan, nextCursor, results, total, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class EmailPage {\n");
+    sb.append("    limitedByPlan: ").append(toIndentedString(limitedByPlan)).append("\n");
     sb.append("    nextCursor: ").append(toIndentedString(nextCursor)).append("\n");
     sb.append("    results: ").append(toIndentedString(results)).append("\n");
+    sb.append("    total: ").append(toIndentedString(total)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -228,7 +288,7 @@ public class EmailPage {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("nextCursor", "results"));
+    openapiFields = new HashSet<String>(Arrays.asList("limitedByPlan", "nextCursor", "results", "total"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("nextCursor", "results"));
@@ -284,6 +344,10 @@ public class EmailPage {
            @Override
            public void write(JsonWriter out, EmailPage value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
+             if (value.limitedByPlan == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_LIMITED_BY_PLAN)) obj.add(SERIALIZED_NAME_LIMITED_BY_PLAN, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_LIMITED_BY_PLAN);
+             }
              if (value.nextCursor == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_NEXT_CURSOR)) obj.add(SERIALIZED_NAME_NEXT_CURSOR, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_NEXT_CURSOR);
@@ -291,6 +355,10 @@ public class EmailPage {
              if (value.results == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_RESULTS)) obj.add(SERIALIZED_NAME_RESULTS, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_RESULTS);
+             }
+             if (value.total == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_TOTAL)) obj.add(SERIALIZED_NAME_TOTAL, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_TOTAL);
              }
              obj.remove("additionalProperties");
              // serialize additional properties

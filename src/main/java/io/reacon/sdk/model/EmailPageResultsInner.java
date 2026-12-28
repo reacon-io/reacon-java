@@ -73,7 +73,9 @@ public class EmailPageResultsInner {
       case SERIALIZED_NAME_LAST_NAME: return reaconPresentFields.contains(SERIALIZED_NAME_LAST_NAME) || this.lastName != null;
       case SERIALIZED_NAME_LAST_SEEN: return reaconPresentFields.contains(SERIALIZED_NAME_LAST_SEEN) || this.lastSeen != null;
       case SERIALIZED_NAME_LINKEDIN: return reaconPresentFields.contains(SERIALIZED_NAME_LINKEDIN) || this.linkedin != null;
+      case SERIALIZED_NAME_LINKEDIN_KNOWN: return reaconPresentFields.contains(SERIALIZED_NAME_LINKEDIN_KNOWN) || this.linkedinKnown != null;
       case SERIALIZED_NAME_POSITION: return reaconPresentFields.contains(SERIALIZED_NAME_POSITION) || this.position != null;
+      case SERIALIZED_NAME_POSITION_KNOWN: return reaconPresentFields.contains(SERIALIZED_NAME_POSITION_KNOWN) || this.positionKnown != null;
       case SERIALIZED_NAME_REVEALED: return reaconPresentFields.contains(SERIALIZED_NAME_REVEALED) || this.revealed != null;
       case SERIALIZED_NAME_SCORE: return reaconPresentFields.contains(SERIALIZED_NAME_SCORE) || this.score != null;
       case SERIALIZED_NAME_STATUS: return reaconPresentFields.contains(SERIALIZED_NAME_STATUS) || this.status != null;
@@ -98,7 +100,9 @@ public class EmailPageResultsInner {
       case SERIALIZED_NAME_LAST_NAME: this.lastName = null; break;
       case SERIALIZED_NAME_LAST_SEEN: this.lastSeen = null; break;
       case SERIALIZED_NAME_LINKEDIN: this.linkedin = null; break;
+      case SERIALIZED_NAME_LINKEDIN_KNOWN: this.linkedinKnown = null; break;
       case SERIALIZED_NAME_POSITION: this.position = null; break;
+      case SERIALIZED_NAME_POSITION_KNOWN: this.positionKnown = null; break;
       case SERIALIZED_NAME_REVEALED: this.revealed = null; break;
       case SERIALIZED_NAME_SCORE: this.score = null; break;
       case SERIALIZED_NAME_STATUS: this.status = null; break;
@@ -168,10 +172,20 @@ public class EmailPageResultsInner {
   @javax.annotation.Nullable
   private String linkedin;
 
+  public static final String SERIALIZED_NAME_LINKEDIN_KNOWN = "linkedin_known";
+  @SerializedName(SERIALIZED_NAME_LINKEDIN_KNOWN)
+  @javax.annotation.Nullable
+  private Boolean linkedinKnown;
+
   public static final String SERIALIZED_NAME_POSITION = "position";
   @SerializedName(SERIALIZED_NAME_POSITION)
   @javax.annotation.Nullable
   private String position;
+
+  public static final String SERIALIZED_NAME_POSITION_KNOWN = "position_known";
+  @SerializedName(SERIALIZED_NAME_POSITION_KNOWN)
+  @javax.annotation.Nullable
+  private Boolean positionKnown;
 
   public static final String SERIALIZED_NAME_REVEALED = "revealed";
   @SerializedName(SERIALIZED_NAME_REVEALED)
@@ -460,6 +474,27 @@ public class EmailPageResultsInner {
   }
 
 
+  public EmailPageResultsInner linkedinKnown(@javax.annotation.Nullable Boolean linkedinKnown) {
+    this.linkedinKnown = linkedinKnown;
+    this.reaconPresentFields.add(SERIALIZED_NAME_LINKEDIN_KNOWN);
+    return this;
+  }
+
+  /**
+   * Get linkedinKnown
+   * @return linkedinKnown
+   */
+  @javax.annotation.Nullable
+  public Boolean getLinkedinKnown() {
+    return linkedinKnown;
+  }
+
+  public void setLinkedinKnown(@javax.annotation.Nullable Boolean linkedinKnown) {
+    this.linkedinKnown = linkedinKnown;
+    this.reaconPresentFields.add(SERIALIZED_NAME_LINKEDIN_KNOWN);
+  }
+
+
   public EmailPageResultsInner position(@javax.annotation.Nullable String position) {
     this.position = position;
     this.reaconPresentFields.add(SERIALIZED_NAME_POSITION);
@@ -478,6 +513,27 @@ public class EmailPageResultsInner {
   public void setPosition(@javax.annotation.Nullable String position) {
     this.position = position;
     this.reaconPresentFields.add(SERIALIZED_NAME_POSITION);
+  }
+
+
+  public EmailPageResultsInner positionKnown(@javax.annotation.Nullable Boolean positionKnown) {
+    this.positionKnown = positionKnown;
+    this.reaconPresentFields.add(SERIALIZED_NAME_POSITION_KNOWN);
+    return this;
+  }
+
+  /**
+   * Get positionKnown
+   * @return positionKnown
+   */
+  @javax.annotation.Nullable
+  public Boolean getPositionKnown() {
+    return positionKnown;
+  }
+
+  public void setPositionKnown(@javax.annotation.Nullable Boolean positionKnown) {
+    this.positionKnown = positionKnown;
+    this.reaconPresentFields.add(SERIALIZED_NAME_POSITION_KNOWN);
   }
 
 
@@ -685,7 +741,9 @@ public class EmailPageResultsInner {
         Objects.equals(this.lastName, emailPageResultsInner.lastName) &&
         Objects.equals(this.lastSeen, emailPageResultsInner.lastSeen) &&
         Objects.equals(this.linkedin, emailPageResultsInner.linkedin) &&
+        Objects.equals(this.linkedinKnown, emailPageResultsInner.linkedinKnown) &&
         Objects.equals(this.position, emailPageResultsInner.position) &&
+        Objects.equals(this.positionKnown, emailPageResultsInner.positionKnown) &&
         Objects.equals(this.revealed, emailPageResultsInner.revealed) &&
         Objects.equals(this.score, emailPageResultsInner.score) &&
         Objects.equals(this.sources, emailPageResultsInner.sources) &&
@@ -701,7 +759,7 @@ public class EmailPageResultsInner {
 
   @Override
   public int hashCode() {
-    return Objects.hash(activeSources, category, createdAt, domain, email, firstName, firstSeen, fullName, id, lastName, lastSeen, linkedin, position, revealed, score, sources, sourcesNextCursor, status, updatedAt, additionalProperties);
+    return Objects.hash(activeSources, category, createdAt, domain, email, firstName, firstSeen, fullName, id, lastName, lastSeen, linkedin, linkedinKnown, position, positionKnown, revealed, score, sources, sourcesNextCursor, status, updatedAt, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -727,7 +785,9 @@ public class EmailPageResultsInner {
     sb.append("    lastName: ").append(toIndentedString(lastName)).append("\n");
     sb.append("    lastSeen: ").append(toIndentedString(lastSeen)).append("\n");
     sb.append("    linkedin: ").append(toIndentedString(linkedin)).append("\n");
+    sb.append("    linkedinKnown: ").append(toIndentedString(linkedinKnown)).append("\n");
     sb.append("    position: ").append(toIndentedString(position)).append("\n");
+    sb.append("    positionKnown: ").append(toIndentedString(positionKnown)).append("\n");
     sb.append("    revealed: ").append(toIndentedString(revealed)).append("\n");
     sb.append("    score: ").append(toIndentedString(score)).append("\n");
     sb.append("    sources: ").append(toIndentedString(sources)).append("\n");
@@ -753,7 +813,7 @@ public class EmailPageResultsInner {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("active_sources", "category", "created_at", "domain", "email", "first_name", "first_seen", "full_name", "id", "last_name", "last_seen", "linkedin", "position", "revealed", "score", "sources", "sourcesNextCursor", "status", "updated_at"));
+    openapiFields = new HashSet<String>(Arrays.asList("active_sources", "category", "created_at", "domain", "email", "first_name", "first_seen", "full_name", "id", "last_name", "last_seen", "linkedin", "linkedin_known", "position", "position_known", "revealed", "score", "sources", "sourcesNextCursor", "status", "updated_at"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("created_at", "domain", "first_seen", "id", "last_seen", "revealed", "score", "status", "updated_at"));
@@ -903,9 +963,17 @@ public class EmailPageResultsInner {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_LINKEDIN)) obj.add(SERIALIZED_NAME_LINKEDIN, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_LINKEDIN);
              }
+             if (value.linkedinKnown == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_LINKEDIN_KNOWN)) obj.add(SERIALIZED_NAME_LINKEDIN_KNOWN, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_LINKEDIN_KNOWN);
+             }
              if (value.position == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_POSITION)) obj.add(SERIALIZED_NAME_POSITION, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_POSITION);
+             }
+             if (value.positionKnown == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_POSITION_KNOWN)) obj.add(SERIALIZED_NAME_POSITION_KNOWN, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_POSITION_KNOWN);
              }
              if (value.revealed == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_REVEALED)) obj.add(SERIALIZED_NAME_REVEALED, com.google.gson.JsonNull.INSTANCE);
