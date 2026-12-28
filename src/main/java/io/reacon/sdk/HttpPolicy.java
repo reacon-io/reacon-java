@@ -95,7 +95,13 @@ public final class HttpPolicy {
         if (millis < 1 || millis > Integer.MAX_VALUE) throw new IllegalArgumentException("Request timeout must be 1..2147483647 milliseconds");
         return (int) millis;
     }
-    public static Call call(OkHttpClient client, Request request) { return new DeadlineCall(client.newCall(request)); }
+    public static Call call(OkHttpClient client, Request request) { return call(client, request, true); }
+    /** A Web insights search can take about 50 seconds; every other call keeps 30. A limit the caller set always applies. */
+    public static Call call(OkHttpClient client, Request request, boolean limitSet) {
+        Call call = client.newCall(request);
+        if (!limitSet && request.url().encodedPath().matches("/v1/insights/[^/]+")) call.timeout().timeout(90, TimeUnit.SECONDS);
+        return new DeadlineCall(call);
+    }
     public static ApiException failure(Call call, IOException error) {
         if (error instanceof StatusIOException) return ((StatusIOException) error).error;
         if (call instanceof DeadlineCall && ((DeadlineCall) call).expired.get()) return new RequestTimeoutException(error);

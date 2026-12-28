@@ -61,6 +61,7 @@ import io.reacon.sdk.auth.ApiKeyAuth;
  */
 public class ApiClient implements AutoCloseable {
     private boolean reaconOwnsTransport = true;
+    private boolean reaconLimitSet = false;
 
     protected String basePath = "https://api.reacon.io";
     protected List<ServerConfiguration> servers = new ArrayList<ServerConfiguration>(Arrays.asList(
@@ -146,7 +147,7 @@ public class ApiClient implements AutoCloseable {
         json = new JSON();
 
         // Set default User-Agent.
-        setUserAgent("OpenAPI-Generator/12.0.0-beta.3/java");
+        setUserAgent("OpenAPI-Generator/12.0.0-beta.4/java");
 
         authentications = new HashMap<String, Authentication>();
     }
@@ -190,6 +191,7 @@ public class ApiClient implements AutoCloseable {
     /** Total request deadline, including async queue and response body reads. */
     public ApiClient setRequestTimeout(java.time.Duration duration) {
         httpClient = httpClient.newBuilder().callTimeout(HttpPolicy.timeoutMillis(duration), java.util.concurrent.TimeUnit.MILLISECONDS).build();
+        reaconLimitSet = true;
         return this;
     }
     public java.time.Duration getRequestTimeout() { return java.time.Duration.ofMillis(httpClient.callTimeoutMillis()); }
@@ -212,6 +214,7 @@ public class ApiClient implements AutoCloseable {
     public ApiClient setHttpClient(OkHttpClient newHttpClient) {
         this.httpClient = HttpPolicy.client(Objects.requireNonNull(newHttpClient, "HttpClient must not be null!"));
         reaconOwnsTransport = false;
+        reaconLimitSet = false;
         return this;
     }
 
@@ -1135,7 +1138,7 @@ public class ApiClient implements AutoCloseable {
     public Call buildCall(String path, String method, List<Pair> queryParams, List<Pair> collectionQueryParams, Object body, Map<String, String> headerParams, Map<String, String> cookieParams, Map<String, Object> formParams, String[] authNames, ApiCallback callback) throws ApiException {
         Request request = buildRequest(path, method, queryParams, collectionQueryParams, body, headerParams, cookieParams, formParams, authNames, callback);
 
-        return HttpPolicy.call(httpClient, request);
+        return HttpPolicy.call(httpClient, request, reaconLimitSet);
     }
 
     /**

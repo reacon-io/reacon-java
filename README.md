@@ -1,6 +1,6 @@
 # Reacon Java SDK
 
-Package `io.reacon:reacon-java`, version `12.0.0-beta.3`.
+Package `io.reacon:reacon-java`, version `12.0.0-beta.4`.
 
 Minimum runtime: **Java 8**.
 
@@ -55,7 +55,7 @@ repositories {
     mavenCentral()
 }
 dependencies {
-    implementation("io.reacon:reacon-java:12.0.0-beta.3")
+    implementation("io.reacon:reacon-java:12.0.0-beta.4")
 }
 ```
 
@@ -76,7 +76,7 @@ Add these entries to your project's POM:
     <dependency>
         <groupId>io.reacon</groupId>
         <artifactId>reacon-java</artifactId>
-        <version>12.0.0-beta.3</version>
+        <version>12.0.0-beta.4</version>
     </dependency>
 </dependencies>
 ```
@@ -111,6 +111,12 @@ execute it through `ApiClient.execute(call, ResponseModel.class)`. This leaves
 shared client configuration unchanged. `call.cancel()` cancels pending headers,
 bodies or queued work. Async operation methods return the cancellable `Call`. Callbacks should return
 promptly; deadline cancellation is independent of callback delivery.
+
+**Changed default:** `getEmailInsights` waits up to 90 seconds instead of 30, because a
+Web insights search can take about 50 seconds. A limit you set with `setRequestTimeout`
+or the timeout of one call applies to this call too. After 75 seconds without an
+answer the Reacon API may answer HTTP 504. The search can still finish and keep
+the credits; calling again for the same email is then free.
 
 `HttpPolicy.RequestTimeoutException`, `RequestCancelledException`,
 `TransportException` and `ResponseDecodeException` extend `ApiException` and
@@ -147,7 +153,7 @@ Class | Method | HTTP request | Description
 *DomainsApi* | [**getDomainCounts**](https://docs.reacon.io/api-reference/getDomainCounts) | **GET** /v1/domains/{domain}/counts | Count known emails for a domain
 *EmailsApi* | [**deleteEmail**](https://docs.reacon.io/api-reference/deleteEmail) | **DELETE** /v1/emails/{email} | Delete an email and its mentions
 *EmailsApi* | [**listEmailMentions**](https://docs.reacon.io/api-reference/listEmailMentions) | **GET** /v1/emails/{email}/mentions | List sources mentioning an email
-*EmailsApi* | [**listEmails**](https://docs.reacon.io/api-reference/listEmails) | **GET** /v1/emails | List and reveal emails for a domain
+*EmailsApi* | [**listEmails**](https://docs.reacon.io/api-reference/listEmails) | **GET** /v1/emails | List emails for a domain
 *EmailsApi* | [**revealEmail**](https://docs.reacon.io/api-reference/revealEmail) | **GET** /v1/emails/{email} | Reveal an email profile
 *EmailsApi* | [**revealEmailById**](https://docs.reacon.io/api-reference/revealEmailById) | **GET** /v1/emails/id/{id} | Reveal an email profile by ID
 *IdentityApi* | [**getApiKeyIdentity**](https://docs.reacon.io/api-reference/getApiKeyIdentity) | **GET** /v1/whoami | Get API-key identity
