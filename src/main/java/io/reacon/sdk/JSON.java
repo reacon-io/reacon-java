@@ -261,6 +261,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.HubSpotConfigurationOptionsResponseOptionsOwnersInner.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.HubSpotConfigurationOptionsResponseOptionsPipelinesInner.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.HubSpotConfigurationOptionsResponseOptionsPipelinesInnerStagesInner.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.InsightAccounts.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.InsightAddress.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.InsightAddressEntry.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.InsightAttribute.CustomTypeAdapterFactory());
@@ -268,6 +269,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.InsightEvidence.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.InsightFinalEvent.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.InsightGeo.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.InsightIconCrop.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.InsightIdentifier.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.InsightJurisdiction.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.InsightMention.CustomTypeAdapterFactory());
@@ -277,7 +279,9 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.InsightOffice.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.InsightOrganization.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.InsightPhone.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.InsightPlatformAccount.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.InsightPlatformDetectedEvent.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.InsightPlatformGroup.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.InsightPlatformProgressEvent.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.InsightPlatformScan.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.reacon.sdk.model.InsightPlatformScanEvent.CustomTypeAdapterFactory());

@@ -139,6 +139,7 @@ src/main/java/io/reacon/sdk/model/HubSpotConfigurationOptionsResponseOptions.jav
 src/main/java/io/reacon/sdk/model/HubSpotConfigurationOptionsResponseOptionsOwnersInner.java
 src/main/java/io/reacon/sdk/model/HubSpotConfigurationOptionsResponseOptionsPipelinesInner.java
 src/main/java/io/reacon/sdk/model/HubSpotConfigurationOptionsResponseOptionsPipelinesInnerStagesInner.java
+src/main/java/io/reacon/sdk/model/InsightAccounts.java
 src/main/java/io/reacon/sdk/model/InsightAddress.java
 src/main/java/io/reacon/sdk/model/InsightAddressEntry.java
 src/main/java/io/reacon/sdk/model/InsightAttribute.java
@@ -146,6 +147,7 @@ src/main/java/io/reacon/sdk/model/InsightErrorEvent.java
 src/main/java/io/reacon/sdk/model/InsightEvidence.java
 src/main/java/io/reacon/sdk/model/InsightFinalEvent.java
 src/main/java/io/reacon/sdk/model/InsightGeo.java
+src/main/java/io/reacon/sdk/model/InsightIconCrop.java
 src/main/java/io/reacon/sdk/model/InsightIdentifier.java
 src/main/java/io/reacon/sdk/model/InsightJurisdiction.java
 src/main/java/io/reacon/sdk/model/InsightMention.java
@@ -155,7 +157,9 @@ src/main/java/io/reacon/sdk/model/InsightMentionInsightEvent.java
 src/main/java/io/reacon/sdk/model/InsightOffice.java
 src/main/java/io/reacon/sdk/model/InsightOrganization.java
 src/main/java/io/reacon/sdk/model/InsightPhone.java
+src/main/java/io/reacon/sdk/model/InsightPlatformAccount.java
 src/main/java/io/reacon/sdk/model/InsightPlatformDetectedEvent.java
+src/main/java/io/reacon/sdk/model/InsightPlatformGroup.java
 src/main/java/io/reacon/sdk/model/InsightPlatformProgressEvent.java
 src/main/java/io/reacon/sdk/model/InsightPlatformScan.java
 src/main/java/io/reacon/sdk/model/InsightPlatformScanEvent.java

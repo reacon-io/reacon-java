@@ -19,6 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import io.reacon.sdk.model.InsightAccounts;
 import io.reacon.sdk.model.InsightMention;
 import io.reacon.sdk.model.InsightPlatformScan;
 import java.io.IOException;
@@ -60,6 +61,7 @@ public class InsightsResponse {
   /** Whether a wire property was supplied, including an explicit null. */
   public boolean isFieldSet(String wireName) {
     switch (wireName) {
+      case SERIALIZED_NAME_ACCOUNTS: return reaconPresentFields.contains(SERIALIZED_NAME_ACCOUNTS) || this.accounts != null;
       case SERIALIZED_NAME_EMAIL: return reaconPresentFields.contains(SERIALIZED_NAME_EMAIL) || this.email != null;
       case SERIALIZED_NAME_MENTIONS: return reaconPresentFields.contains(SERIALIZED_NAME_MENTIONS) || this.mentions != null;
       case SERIALIZED_NAME_PLATFORMS: return reaconPresentFields.contains(SERIALIZED_NAME_PLATFORMS) || this.platforms != null;
@@ -72,6 +74,7 @@ public class InsightsResponse {
   public void unsetField(String wireName) {
     if (openapiRequiredFields.contains(wireName)) throw new IllegalArgumentException("Required wire property: " + wireName);
     switch (wireName) {
+      case SERIALIZED_NAME_ACCOUNTS: this.accounts = null; break;
       case SERIALIZED_NAME_EMAIL: this.email = null; break;
       case SERIALIZED_NAME_MENTIONS: this.mentions = null; break;
       case SERIALIZED_NAME_PLATFORMS: this.platforms = null; break;
@@ -80,6 +83,11 @@ public class InsightsResponse {
     }
     reaconPresentFields.remove(wireName);
   }
+
+  public static final String SERIALIZED_NAME_ACCOUNTS = "accounts";
+  @SerializedName(SERIALIZED_NAME_ACCOUNTS)
+  @javax.annotation.Nullable
+  private InsightAccounts accounts;
 
   public static final String SERIALIZED_NAME_EMAIL = "email";
   @SerializedName(SERIALIZED_NAME_EMAIL)
@@ -103,6 +111,27 @@ public class InsightsResponse {
 
   public InsightsResponse() {
   }
+
+  public InsightsResponse accounts(@javax.annotation.Nullable InsightAccounts accounts) {
+    this.accounts = accounts;
+    this.reaconPresentFields.add(SERIALIZED_NAME_ACCOUNTS);
+    return this;
+  }
+
+  /**
+   * Get accounts
+   * @return accounts
+   */
+  @javax.annotation.Nullable
+  public InsightAccounts getAccounts() {
+    return accounts;
+  }
+
+  public void setAccounts(@javax.annotation.Nullable InsightAccounts accounts) {
+    this.accounts = accounts;
+    this.reaconPresentFields.add(SERIALIZED_NAME_ACCOUNTS);
+  }
+
 
   public InsightsResponse email(@javax.annotation.Nonnull String email) {
     this.email = email;
@@ -258,7 +287,8 @@ public class InsightsResponse {
       return false;
     }
     InsightsResponse insightsResponse = (InsightsResponse) o;
-    return Objects.equals(this.email, insightsResponse.email) &&
+    return Objects.equals(this.accounts, insightsResponse.accounts) &&
+        Objects.equals(this.email, insightsResponse.email) &&
         Objects.equals(this.mentions, insightsResponse.mentions) &&
         Objects.equals(this.platforms, insightsResponse.platforms) &&
         Objects.equals(this.platformScan, insightsResponse.platformScan)&&
@@ -267,13 +297,14 @@ public class InsightsResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(email, mentions, platforms, platformScan, additionalProperties);
+    return Objects.hash(accounts, email, mentions, platforms, platformScan, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class InsightsResponse {\n");
+    sb.append("    accounts: ").append(toIndentedString(accounts)).append("\n");
     sb.append("    email: ").append(toIndentedString(email)).append("\n");
     sb.append("    mentions: ").append(toIndentedString(mentions)).append("\n");
     sb.append("    platforms: ").append(toIndentedString(platforms)).append("\n");
@@ -297,7 +328,7 @@ public class InsightsResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("email", "mentions", "platforms", "platformScan"));
+    openapiFields = new HashSet<String>(Arrays.asList("accounts", "email", "mentions", "platforms", "platformScan"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("email", "mentions", "platforms", "platformScan"));
@@ -355,6 +386,10 @@ public class InsightsResponse {
            @Override
            public void write(JsonWriter out, InsightsResponse value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
+             if (value.accounts == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_ACCOUNTS)) obj.add(SERIALIZED_NAME_ACCOUNTS, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_ACCOUNTS);
+             }
              if (value.email == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_EMAIL)) obj.add(SERIALIZED_NAME_EMAIL, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_EMAIL);
