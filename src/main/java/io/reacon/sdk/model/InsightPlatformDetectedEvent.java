@@ -19,6 +19,8 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import io.reacon.sdk.model.InsightPlatformAccount;
+import io.reacon.sdk.model.InsightPlatformGroup;
 import java.io.IOException;
 import java.util.Arrays;
 
@@ -56,7 +58,9 @@ public class InsightPlatformDetectedEvent {
   /** Whether a wire property was supplied, including an explicit null. */
   public boolean isFieldSet(String wireName) {
     switch (wireName) {
+      case SERIALIZED_NAME_ACCOUNT: return reaconPresentFields.contains(SERIALIZED_NAME_ACCOUNT) || this.account != null;
       case SERIALIZED_NAME_EMAIL: return reaconPresentFields.contains(SERIALIZED_NAME_EMAIL) || this.email != null;
+      case SERIALIZED_NAME_GROUP: return reaconPresentFields.contains(SERIALIZED_NAME_GROUP) || this.group != null;
       case SERIALIZED_NAME_KIND: return reaconPresentFields.contains(SERIALIZED_NAME_KIND) || this.kind != null;
       case SERIALIZED_NAME_PLATFORM: return reaconPresentFields.contains(SERIALIZED_NAME_PLATFORM) || this.platform != null;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
@@ -67,7 +71,9 @@ public class InsightPlatformDetectedEvent {
   public void unsetField(String wireName) {
     if (openapiRequiredFields.contains(wireName)) throw new IllegalArgumentException("Required wire property: " + wireName);
     switch (wireName) {
+      case SERIALIZED_NAME_ACCOUNT: this.account = null; break;
       case SERIALIZED_NAME_EMAIL: this.email = null; break;
+      case SERIALIZED_NAME_GROUP: this.group = null; break;
       case SERIALIZED_NAME_KIND: this.kind = null; break;
       case SERIALIZED_NAME_PLATFORM: this.platform = null; break;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
@@ -75,10 +81,20 @@ public class InsightPlatformDetectedEvent {
     reaconPresentFields.remove(wireName);
   }
 
+  public static final String SERIALIZED_NAME_ACCOUNT = "account";
+  @SerializedName(SERIALIZED_NAME_ACCOUNT)
+  @javax.annotation.Nullable
+  private InsightPlatformAccount account;
+
   public static final String SERIALIZED_NAME_EMAIL = "email";
   @SerializedName(SERIALIZED_NAME_EMAIL)
   @javax.annotation.Nonnull
   private String email;
+
+  public static final String SERIALIZED_NAME_GROUP = "group";
+  @SerializedName(SERIALIZED_NAME_GROUP)
+  @javax.annotation.Nullable
+  private InsightPlatformGroup group;
 
   public static final String SERIALIZED_NAME_KIND = "kind";
   @SerializedName(SERIALIZED_NAME_KIND)
@@ -92,6 +108,27 @@ public class InsightPlatformDetectedEvent {
 
   public InsightPlatformDetectedEvent() {
   }
+
+  public InsightPlatformDetectedEvent account(@javax.annotation.Nullable InsightPlatformAccount account) {
+    this.account = account;
+    this.reaconPresentFields.add(SERIALIZED_NAME_ACCOUNT);
+    return this;
+  }
+
+  /**
+   * Get account
+   * @return account
+   */
+  @javax.annotation.Nullable
+  public InsightPlatformAccount getAccount() {
+    return account;
+  }
+
+  public void setAccount(@javax.annotation.Nullable InsightPlatformAccount account) {
+    this.account = account;
+    this.reaconPresentFields.add(SERIALIZED_NAME_ACCOUNT);
+  }
+
 
   public InsightPlatformDetectedEvent email(@javax.annotation.Nonnull String email) {
     this.email = email;
@@ -111,6 +148,27 @@ public class InsightPlatformDetectedEvent {
   public void setEmail(@javax.annotation.Nonnull String email) {
     this.email = email;
     this.reaconPresentFields.add(SERIALIZED_NAME_EMAIL);
+  }
+
+
+  public InsightPlatformDetectedEvent group(@javax.annotation.Nullable InsightPlatformGroup group) {
+    this.group = group;
+    this.reaconPresentFields.add(SERIALIZED_NAME_GROUP);
+    return this;
+  }
+
+  /**
+   * Get group
+   * @return group
+   */
+  @javax.annotation.Nullable
+  public InsightPlatformGroup getGroup() {
+    return group;
+  }
+
+  public void setGroup(@javax.annotation.Nullable InsightPlatformGroup group) {
+    this.group = group;
+    this.reaconPresentFields.add(SERIALIZED_NAME_GROUP);
   }
 
 
@@ -210,7 +268,9 @@ public class InsightPlatformDetectedEvent {
       return false;
     }
     InsightPlatformDetectedEvent insightPlatformDetectedEvent = (InsightPlatformDetectedEvent) o;
-    return Objects.equals(this.email, insightPlatformDetectedEvent.email) &&
+    return Objects.equals(this.account, insightPlatformDetectedEvent.account) &&
+        Objects.equals(this.email, insightPlatformDetectedEvent.email) &&
+        Objects.equals(this.group, insightPlatformDetectedEvent.group) &&
         Objects.equals(this.kind, insightPlatformDetectedEvent.kind) &&
         Objects.equals(this.platform, insightPlatformDetectedEvent.platform)&&
         Objects.equals(this.additionalProperties, insightPlatformDetectedEvent.additionalProperties);
@@ -218,14 +278,16 @@ public class InsightPlatformDetectedEvent {
 
   @Override
   public int hashCode() {
-    return Objects.hash(email, kind, platform, additionalProperties);
+    return Objects.hash(account, email, group, kind, platform, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class InsightPlatformDetectedEvent {\n");
+    sb.append("    account: ").append(toIndentedString(account)).append("\n");
     sb.append("    email: ").append(toIndentedString(email)).append("\n");
+    sb.append("    group: ").append(toIndentedString(group)).append("\n");
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    platform: ").append(toIndentedString(platform)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -247,7 +309,7 @@ public class InsightPlatformDetectedEvent {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("email", "kind", "platform"));
+    openapiFields = new HashSet<String>(Arrays.asList("account", "email", "group", "kind", "platform"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("email", "kind", "platform"));
@@ -299,9 +361,17 @@ public class InsightPlatformDetectedEvent {
            @Override
            public void write(JsonWriter out, InsightPlatformDetectedEvent value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
+             if (value.account == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_ACCOUNT)) obj.add(SERIALIZED_NAME_ACCOUNT, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_ACCOUNT);
+             }
              if (value.email == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_EMAIL)) obj.add(SERIALIZED_NAME_EMAIL, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_EMAIL);
+             }
+             if (value.group == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_GROUP)) obj.add(SERIALIZED_NAME_GROUP, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_GROUP);
              }
              if (value.kind == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_KIND)) obj.add(SERIALIZED_NAME_KIND, com.google.gson.JsonNull.INSTANCE);
