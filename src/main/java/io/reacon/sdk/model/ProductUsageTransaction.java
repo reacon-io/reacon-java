@@ -20,6 +20,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
 import java.util.UUID;
@@ -59,6 +60,7 @@ public class ProductUsageTransaction {
   public boolean isFieldSet(String wireName) {
     switch (wireName) {
       case SERIALIZED_NAME_AMOUNT: return reaconPresentFields.contains(SERIALIZED_NAME_AMOUNT) || this.amount != null;
+      case SERIALIZED_NAME_AMOUNT_EXACT: return reaconPresentFields.contains(SERIALIZED_NAME_AMOUNT_EXACT) || this.amountExact != null;
       case SERIALIZED_NAME_DESCRIPTION: return reaconPresentFields.contains(SERIALIZED_NAME_DESCRIPTION) || this.description != null;
       case SERIALIZED_NAME_ID: return reaconPresentFields.contains(SERIALIZED_NAME_ID) || this.id != null;
       case SERIALIZED_NAME_OCCURRED_AT: return reaconPresentFields.contains(SERIALIZED_NAME_OCCURRED_AT) || this.occurredAt != null;
@@ -72,6 +74,7 @@ public class ProductUsageTransaction {
     if (openapiRequiredFields.contains(wireName)) throw new IllegalArgumentException("Required wire property: " + wireName);
     switch (wireName) {
       case SERIALIZED_NAME_AMOUNT: this.amount = null; break;
+      case SERIALIZED_NAME_AMOUNT_EXACT: this.amountExact = null; break;
       case SERIALIZED_NAME_DESCRIPTION: this.description = null; break;
       case SERIALIZED_NAME_ID: this.id = null; break;
       case SERIALIZED_NAME_OCCURRED_AT: this.occurredAt = null; break;
@@ -85,6 +88,11 @@ public class ProductUsageTransaction {
   @SerializedName(SERIALIZED_NAME_AMOUNT)
   @javax.annotation.Nonnull
   private Integer amount;
+
+  public static final String SERIALIZED_NAME_AMOUNT_EXACT = "amountExact";
+  @SerializedName(SERIALIZED_NAME_AMOUNT_EXACT)
+  @javax.annotation.Nullable
+  private BigDecimal amountExact;
 
   public static final String SERIALIZED_NAME_DESCRIPTION = "description";
   @SerializedName(SERIALIZED_NAME_DESCRIPTION)
@@ -127,6 +135,27 @@ public class ProductUsageTransaction {
   public void setAmount(@javax.annotation.Nonnull Integer amount) {
     this.amount = amount;
     this.reaconPresentFields.add(SERIALIZED_NAME_AMOUNT);
+  }
+
+
+  public ProductUsageTransaction amountExact(@javax.annotation.Nullable BigDecimal amountExact) {
+    this.amountExact = amountExact;
+    this.reaconPresentFields.add(SERIALIZED_NAME_AMOUNT_EXACT);
+    return this;
+  }
+
+  /**
+   * The amount in halves of a credit; amount rounds it away from zero.
+   * @return amountExact
+   */
+  @javax.annotation.Nullable
+  public BigDecimal getAmountExact() {
+    return amountExact;
+  }
+
+  public void setAmountExact(@javax.annotation.Nullable BigDecimal amountExact) {
+    this.amountExact = amountExact;
+    this.reaconPresentFields.add(SERIALIZED_NAME_AMOUNT_EXACT);
   }
 
 
@@ -269,6 +298,7 @@ public class ProductUsageTransaction {
     }
     ProductUsageTransaction productUsageTransaction = (ProductUsageTransaction) o;
     return Objects.equals(this.amount, productUsageTransaction.amount) &&
+        Objects.equals(this.amountExact, productUsageTransaction.amountExact) &&
         Objects.equals(this.description, productUsageTransaction.description) &&
         Objects.equals(this.id, productUsageTransaction.id) &&
         Objects.equals(this.occurredAt, productUsageTransaction.occurredAt) &&
@@ -278,7 +308,7 @@ public class ProductUsageTransaction {
 
   @Override
   public int hashCode() {
-    return Objects.hash(amount, description, id, occurredAt, type, additionalProperties);
+    return Objects.hash(amount, amountExact, description, id, occurredAt, type, additionalProperties);
   }
 
   @Override
@@ -286,6 +316,7 @@ public class ProductUsageTransaction {
     StringBuilder sb = new StringBuilder();
     sb.append("class ProductUsageTransaction {\n");
     sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
+    sb.append("    amountExact: ").append(toIndentedString(amountExact)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    occurredAt: ").append(toIndentedString(occurredAt)).append("\n");
@@ -309,7 +340,7 @@ public class ProductUsageTransaction {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("amount", "description", "id", "occurredAt", "type"));
+    openapiFields = new HashSet<String>(Arrays.asList("amount", "amountExact", "description", "id", "occurredAt", "type"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("amount", "description", "id", "occurredAt", "type"));
@@ -364,6 +395,10 @@ public class ProductUsageTransaction {
              if (value.amount == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_AMOUNT)) obj.add(SERIALIZED_NAME_AMOUNT, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_AMOUNT);
+             }
+             if (value.amountExact == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_AMOUNT_EXACT)) obj.add(SERIALIZED_NAME_AMOUNT_EXACT, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_AMOUNT_EXACT);
              }
              if (value.description == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_DESCRIPTION)) obj.add(SERIALIZED_NAME_DESCRIPTION, com.google.gson.JsonNull.INSTANCE);

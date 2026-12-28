@@ -20,6 +20,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
 
@@ -58,7 +59,9 @@ public class ProductUsageOutput {
   public boolean isFieldSet(String wireName) {
     switch (wireName) {
       case SERIALIZED_NAME_CREDITS_AVAILABLE: return reaconPresentFields.contains(SERIALIZED_NAME_CREDITS_AVAILABLE) || this.creditsAvailable != null;
+      case SERIALIZED_NAME_CREDITS_AVAILABLE_EXACT: return reaconPresentFields.contains(SERIALIZED_NAME_CREDITS_AVAILABLE_EXACT) || this.creditsAvailableExact != null;
       case SERIALIZED_NAME_CREDITS_USED: return reaconPresentFields.contains(SERIALIZED_NAME_CREDITS_USED) || this.creditsUsed != null;
+      case SERIALIZED_NAME_CREDITS_USED_EXACT: return reaconPresentFields.contains(SERIALIZED_NAME_CREDITS_USED_EXACT) || this.creditsUsedExact != null;
       case SERIALIZED_NAME_NEXT_EXPIRATION: return reaconPresentFields.contains(SERIALIZED_NAME_NEXT_EXPIRATION) || this.nextExpiration != null;
       case SERIALIZED_NAME_REQUESTS: return reaconPresentFields.contains(SERIALIZED_NAME_REQUESTS) || this.requests != null;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
@@ -70,7 +73,9 @@ public class ProductUsageOutput {
     if (openapiRequiredFields.contains(wireName)) throw new IllegalArgumentException("Required wire property: " + wireName);
     switch (wireName) {
       case SERIALIZED_NAME_CREDITS_AVAILABLE: this.creditsAvailable = null; break;
+      case SERIALIZED_NAME_CREDITS_AVAILABLE_EXACT: this.creditsAvailableExact = null; break;
       case SERIALIZED_NAME_CREDITS_USED: this.creditsUsed = null; break;
+      case SERIALIZED_NAME_CREDITS_USED_EXACT: this.creditsUsedExact = null; break;
       case SERIALIZED_NAME_NEXT_EXPIRATION: this.nextExpiration = null; break;
       case SERIALIZED_NAME_REQUESTS: this.requests = null; break;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
@@ -83,10 +88,20 @@ public class ProductUsageOutput {
   @javax.annotation.Nonnull
   private Integer creditsAvailable;
 
+  public static final String SERIALIZED_NAME_CREDITS_AVAILABLE_EXACT = "creditsAvailableExact";
+  @SerializedName(SERIALIZED_NAME_CREDITS_AVAILABLE_EXACT)
+  @javax.annotation.Nullable
+  private BigDecimal creditsAvailableExact;
+
   public static final String SERIALIZED_NAME_CREDITS_USED = "creditsUsed";
   @SerializedName(SERIALIZED_NAME_CREDITS_USED)
   @javax.annotation.Nonnull
   private Integer creditsUsed;
+
+  public static final String SERIALIZED_NAME_CREDITS_USED_EXACT = "creditsUsedExact";
+  @SerializedName(SERIALIZED_NAME_CREDITS_USED_EXACT)
+  @javax.annotation.Nullable
+  private BigDecimal creditsUsedExact;
 
   public static final String SERIALIZED_NAME_NEXT_EXPIRATION = "nextExpiration";
   @SerializedName(SERIALIZED_NAME_NEXT_EXPIRATION)
@@ -122,6 +137,27 @@ public class ProductUsageOutput {
   }
 
 
+  public ProductUsageOutput creditsAvailableExact(@javax.annotation.Nullable BigDecimal creditsAvailableExact) {
+    this.creditsAvailableExact = creditsAvailableExact;
+    this.reaconPresentFields.add(SERIALIZED_NAME_CREDITS_AVAILABLE_EXACT);
+    return this;
+  }
+
+  /**
+   * Credits left in halves of a credit; creditsAvailable rounds it down.
+   * @return creditsAvailableExact
+   */
+  @javax.annotation.Nullable
+  public BigDecimal getCreditsAvailableExact() {
+    return creditsAvailableExact;
+  }
+
+  public void setCreditsAvailableExact(@javax.annotation.Nullable BigDecimal creditsAvailableExact) {
+    this.creditsAvailableExact = creditsAvailableExact;
+    this.reaconPresentFields.add(SERIALIZED_NAME_CREDITS_AVAILABLE_EXACT);
+  }
+
+
   public ProductUsageOutput creditsUsed(@javax.annotation.Nonnull Integer creditsUsed) {
     this.creditsUsed = creditsUsed;
     this.reaconPresentFields.add(SERIALIZED_NAME_CREDITS_USED);
@@ -140,6 +176,27 @@ public class ProductUsageOutput {
   public void setCreditsUsed(@javax.annotation.Nonnull Integer creditsUsed) {
     this.creditsUsed = creditsUsed;
     this.reaconPresentFields.add(SERIALIZED_NAME_CREDITS_USED);
+  }
+
+
+  public ProductUsageOutput creditsUsedExact(@javax.annotation.Nullable BigDecimal creditsUsedExact) {
+    this.creditsUsedExact = creditsUsedExact;
+    this.reaconPresentFields.add(SERIALIZED_NAME_CREDITS_USED_EXACT);
+    return this;
+  }
+
+  /**
+   * Credits used in halves of a credit; creditsUsed rounds it up.
+   * @return creditsUsedExact
+   */
+  @javax.annotation.Nullable
+  public BigDecimal getCreditsUsedExact() {
+    return creditsUsedExact;
+  }
+
+  public void setCreditsUsedExact(@javax.annotation.Nullable BigDecimal creditsUsedExact) {
+    this.creditsUsedExact = creditsUsedExact;
+    this.reaconPresentFields.add(SERIALIZED_NAME_CREDITS_USED_EXACT);
   }
 
 
@@ -240,7 +297,9 @@ public class ProductUsageOutput {
     }
     ProductUsageOutput productUsageOutput = (ProductUsageOutput) o;
     return Objects.equals(this.creditsAvailable, productUsageOutput.creditsAvailable) &&
+        Objects.equals(this.creditsAvailableExact, productUsageOutput.creditsAvailableExact) &&
         Objects.equals(this.creditsUsed, productUsageOutput.creditsUsed) &&
+        Objects.equals(this.creditsUsedExact, productUsageOutput.creditsUsedExact) &&
         Objects.equals(this.nextExpiration, productUsageOutput.nextExpiration) &&
         Objects.equals(this.requests, productUsageOutput.requests)&&
         Objects.equals(this.additionalProperties, productUsageOutput.additionalProperties);
@@ -248,7 +307,7 @@ public class ProductUsageOutput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(creditsAvailable, creditsUsed, nextExpiration, requests, additionalProperties);
+    return Objects.hash(creditsAvailable, creditsAvailableExact, creditsUsed, creditsUsedExact, nextExpiration, requests, additionalProperties);
   }
 
   @Override
@@ -256,7 +315,9 @@ public class ProductUsageOutput {
     StringBuilder sb = new StringBuilder();
     sb.append("class ProductUsageOutput {\n");
     sb.append("    creditsAvailable: ").append(toIndentedString(creditsAvailable)).append("\n");
+    sb.append("    creditsAvailableExact: ").append(toIndentedString(creditsAvailableExact)).append("\n");
     sb.append("    creditsUsed: ").append(toIndentedString(creditsUsed)).append("\n");
+    sb.append("    creditsUsedExact: ").append(toIndentedString(creditsUsedExact)).append("\n");
     sb.append("    nextExpiration: ").append(toIndentedString(nextExpiration)).append("\n");
     sb.append("    requests: ").append(toIndentedString(requests)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -278,7 +339,7 @@ public class ProductUsageOutput {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("creditsAvailable", "creditsUsed", "nextExpiration", "requests"));
+    openapiFields = new HashSet<String>(Arrays.asList("creditsAvailable", "creditsAvailableExact", "creditsUsed", "creditsUsedExact", "nextExpiration", "requests"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("creditsAvailable", "creditsUsed", "nextExpiration", "requests"));
@@ -325,9 +386,17 @@ public class ProductUsageOutput {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_CREDITS_AVAILABLE)) obj.add(SERIALIZED_NAME_CREDITS_AVAILABLE, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_CREDITS_AVAILABLE);
              }
+             if (value.creditsAvailableExact == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_CREDITS_AVAILABLE_EXACT)) obj.add(SERIALIZED_NAME_CREDITS_AVAILABLE_EXACT, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_CREDITS_AVAILABLE_EXACT);
+             }
              if (value.creditsUsed == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_CREDITS_USED)) obj.add(SERIALIZED_NAME_CREDITS_USED, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_CREDITS_USED);
+             }
+             if (value.creditsUsedExact == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_CREDITS_USED_EXACT)) obj.add(SERIALIZED_NAME_CREDITS_USED_EXACT, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_CREDITS_USED_EXACT);
              }
              if (value.nextExpiration == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_NEXT_EXPIRATION)) obj.add(SERIALIZED_NAME_NEXT_EXPIRATION, com.google.gson.JsonNull.INSTANCE);
