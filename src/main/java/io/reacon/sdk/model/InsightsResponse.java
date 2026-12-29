@@ -23,6 +23,7 @@ import io.reacon.sdk.model.InsightAccounts;
 import io.reacon.sdk.model.InsightMention;
 import io.reacon.sdk.model.InsightPlatformScan;
 import java.io.IOException;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -63,6 +64,7 @@ public class InsightsResponse {
     switch (wireName) {
       case SERIALIZED_NAME_ACCOUNTS: return reaconPresentFields.contains(SERIALIZED_NAME_ACCOUNTS) || this.accounts != null;
       case SERIALIZED_NAME_EMAIL: return reaconPresentFields.contains(SERIALIZED_NAME_EMAIL) || this.email != null;
+      case SERIALIZED_NAME_FETCHED_AT: return reaconPresentFields.contains(SERIALIZED_NAME_FETCHED_AT) || this.fetchedAt != null;
       case SERIALIZED_NAME_MENTIONS: return reaconPresentFields.contains(SERIALIZED_NAME_MENTIONS) || this.mentions != null;
       case SERIALIZED_NAME_PLATFORMS: return reaconPresentFields.contains(SERIALIZED_NAME_PLATFORMS) || this.platforms != null;
       case SERIALIZED_NAME_PLATFORM_SCAN: return reaconPresentFields.contains(SERIALIZED_NAME_PLATFORM_SCAN) || this.platformScan != null;
@@ -76,6 +78,7 @@ public class InsightsResponse {
     switch (wireName) {
       case SERIALIZED_NAME_ACCOUNTS: this.accounts = null; break;
       case SERIALIZED_NAME_EMAIL: this.email = null; break;
+      case SERIALIZED_NAME_FETCHED_AT: this.fetchedAt = null; break;
       case SERIALIZED_NAME_MENTIONS: this.mentions = null; break;
       case SERIALIZED_NAME_PLATFORMS: this.platforms = null; break;
       case SERIALIZED_NAME_PLATFORM_SCAN: this.platformScan = null; break;
@@ -93,6 +96,11 @@ public class InsightsResponse {
   @SerializedName(SERIALIZED_NAME_EMAIL)
   @javax.annotation.Nonnull
   private String email;
+
+  public static final String SERIALIZED_NAME_FETCHED_AT = "fetchedAt";
+  @SerializedName(SERIALIZED_NAME_FETCHED_AT)
+  @javax.annotation.Nullable
+  private OffsetDateTime fetchedAt;
 
   public static final String SERIALIZED_NAME_MENTIONS = "mentions";
   @SerializedName(SERIALIZED_NAME_MENTIONS)
@@ -151,6 +159,27 @@ public class InsightsResponse {
   public void setEmail(@javax.annotation.Nonnull String email) {
     this.email = email;
     this.reaconPresentFields.add(SERIALIZED_NAME_EMAIL);
+  }
+
+
+  public InsightsResponse fetchedAt(@javax.annotation.Nullable OffsetDateTime fetchedAt) {
+    this.fetchedAt = fetchedAt;
+    this.reaconPresentFields.add(SERIALIZED_NAME_FETCHED_AT);
+    return this;
+  }
+
+  /**
+   * Since when your team has this result (UTC). Present only when you ask again for an email your team already has.
+   * @return fetchedAt
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getFetchedAt() {
+    return fetchedAt;
+  }
+
+  public void setFetchedAt(@javax.annotation.Nullable OffsetDateTime fetchedAt) {
+    this.fetchedAt = fetchedAt;
+    this.reaconPresentFields.add(SERIALIZED_NAME_FETCHED_AT);
   }
 
 
@@ -289,6 +318,7 @@ public class InsightsResponse {
     InsightsResponse insightsResponse = (InsightsResponse) o;
     return Objects.equals(this.accounts, insightsResponse.accounts) &&
         Objects.equals(this.email, insightsResponse.email) &&
+        Objects.equals(this.fetchedAt, insightsResponse.fetchedAt) &&
         Objects.equals(this.mentions, insightsResponse.mentions) &&
         Objects.equals(this.platforms, insightsResponse.platforms) &&
         Objects.equals(this.platformScan, insightsResponse.platformScan)&&
@@ -297,7 +327,7 @@ public class InsightsResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accounts, email, mentions, platforms, platformScan, additionalProperties);
+    return Objects.hash(accounts, email, fetchedAt, mentions, platforms, platformScan, additionalProperties);
   }
 
   @Override
@@ -306,6 +336,7 @@ public class InsightsResponse {
     sb.append("class InsightsResponse {\n");
     sb.append("    accounts: ").append(toIndentedString(accounts)).append("\n");
     sb.append("    email: ").append(toIndentedString(email)).append("\n");
+    sb.append("    fetchedAt: ").append(toIndentedString(fetchedAt)).append("\n");
     sb.append("    mentions: ").append(toIndentedString(mentions)).append("\n");
     sb.append("    platforms: ").append(toIndentedString(platforms)).append("\n");
     sb.append("    platformScan: ").append(toIndentedString(platformScan)).append("\n");
@@ -328,7 +359,7 @@ public class InsightsResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("accounts", "email", "mentions", "platforms", "platformScan"));
+    openapiFields = new HashSet<String>(Arrays.asList("accounts", "email", "fetchedAt", "mentions", "platforms", "platformScan"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("email", "mentions", "platforms", "platformScan"));
@@ -393,6 +424,10 @@ public class InsightsResponse {
              if (value.email == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_EMAIL)) obj.add(SERIALIZED_NAME_EMAIL, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_EMAIL);
+             }
+             if (value.fetchedAt == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_FETCHED_AT)) obj.add(SERIALIZED_NAME_FETCHED_AT, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_FETCHED_AT);
              }
              if (value.mentions == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_MENTIONS)) obj.add(SERIALIZED_NAME_MENTIONS, com.google.gson.JsonNull.INSTANCE);
