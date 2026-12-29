@@ -57,6 +57,7 @@ public class CreateLeadResponse {
   /** Whether a wire property was supplied, including an explicit null. */
   public boolean isFieldSet(String wireName) {
     switch (wireName) {
+      case SERIALIZED_NAME_CREATED: return reaconPresentFields.contains(SERIALIZED_NAME_CREATED) || this.created != null;
       case SERIALIZED_NAME_LEAD: return reaconPresentFields.contains(SERIALIZED_NAME_LEAD) || this.lead != null;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
     }
@@ -66,11 +67,17 @@ public class CreateLeadResponse {
   public void unsetField(String wireName) {
     if (openapiRequiredFields.contains(wireName)) throw new IllegalArgumentException("Required wire property: " + wireName);
     switch (wireName) {
+      case SERIALIZED_NAME_CREATED: this.created = null; break;
       case SERIALIZED_NAME_LEAD: this.lead = null; break;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
     }
     reaconPresentFields.remove(wireName);
   }
+
+  public static final String SERIALIZED_NAME_CREATED = "created";
+  @SerializedName(SERIALIZED_NAME_CREATED)
+  @javax.annotation.Nullable
+  private Boolean created;
 
   public static final String SERIALIZED_NAME_LEAD = "lead";
   @SerializedName(SERIALIZED_NAME_LEAD)
@@ -79,6 +86,27 @@ public class CreateLeadResponse {
 
   public CreateLeadResponse() {
   }
+
+  public CreateLeadResponse created(@javax.annotation.Nullable Boolean created) {
+    this.created = created;
+    this.reaconPresentFields.add(SERIALIZED_NAME_CREATED);
+    return this;
+  }
+
+  /**
+   * false when the team already had a lead with this email: that lead is returned unchanged and the submitted details are not saved.
+   * @return created
+   */
+  @javax.annotation.Nullable
+  public Boolean getCreated() {
+    return created;
+  }
+
+  public void setCreated(@javax.annotation.Nullable Boolean created) {
+    this.created = created;
+    this.reaconPresentFields.add(SERIALIZED_NAME_CREATED);
+  }
+
 
   public CreateLeadResponse lead(@javax.annotation.Nonnull CreateLeadResponseLead lead) {
     this.lead = lead;
@@ -155,19 +183,21 @@ public class CreateLeadResponse {
       return false;
     }
     CreateLeadResponse createLeadResponse = (CreateLeadResponse) o;
-    return Objects.equals(this.lead, createLeadResponse.lead)&&
+    return Objects.equals(this.created, createLeadResponse.created) &&
+        Objects.equals(this.lead, createLeadResponse.lead)&&
         Objects.equals(this.additionalProperties, createLeadResponse.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(lead, additionalProperties);
+    return Objects.hash(created, lead, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateLeadResponse {\n");
+    sb.append("    created: ").append(toIndentedString(created)).append("\n");
     sb.append("    lead: ").append(toIndentedString(lead)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -188,7 +218,7 @@ public class CreateLeadResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("lead"));
+    openapiFields = new HashSet<String>(Arrays.asList("created", "lead"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("lead"));
@@ -233,6 +263,10 @@ public class CreateLeadResponse {
            @Override
            public void write(JsonWriter out, CreateLeadResponse value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
+             if (value.created == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_CREATED)) obj.add(SERIALIZED_NAME_CREATED, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_CREATED);
+             }
              if (value.lead == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_LEAD)) obj.add(SERIALIZED_NAME_LEAD, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_LEAD);

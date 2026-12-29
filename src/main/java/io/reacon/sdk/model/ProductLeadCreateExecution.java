@@ -19,7 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import io.reacon.sdk.model.ProductLeadWithAttributes;
+import io.reacon.sdk.model.ProductCreatedLead;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.UUID;
@@ -87,7 +87,7 @@ public class ProductLeadCreateExecution {
   public static final String SERIALIZED_NAME_OUTPUT = "output";
   @SerializedName(SERIALIZED_NAME_OUTPUT)
   @javax.annotation.Nonnull
-  private ProductLeadWithAttributes output;
+  private ProductCreatedLead output;
 
   public static final String SERIALIZED_NAME_REPLAY = "replay";
   @SerializedName(SERIALIZED_NAME_REPLAY)
@@ -173,7 +173,7 @@ public class ProductLeadCreateExecution {
   }
 
 
-  public ProductLeadCreateExecution output(@javax.annotation.Nonnull ProductLeadWithAttributes output) {
+  public ProductLeadCreateExecution output(@javax.annotation.Nonnull ProductCreatedLead output) {
     this.output = output;
     this.reaconPresentFields.add(SERIALIZED_NAME_OUTPUT);
     return this;
@@ -184,11 +184,11 @@ public class ProductLeadCreateExecution {
    * @return output
    */
   @javax.annotation.Nonnull
-  public ProductLeadWithAttributes getOutput() {
+  public ProductCreatedLead getOutput() {
     return output;
   }
 
-  public void setOutput(@javax.annotation.Nonnull ProductLeadWithAttributes output) {
+  public void setOutput(@javax.annotation.Nonnull ProductCreatedLead output) {
     this.output = output;
     this.reaconPresentFields.add(SERIALIZED_NAME_OUTPUT);
   }
@@ -359,7 +359,7 @@ public class ProductLeadCreateExecution {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `executionId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("executionId").toString()));
       }
       // validate the required field `output`
-      ProductLeadWithAttributes.validateJsonElement(jsonObj.get("output"));
+      ProductCreatedLead.validateJsonElement(jsonObj.get("output"));
       if (!jsonObj.get("tool").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tool` to be a primitive type in the JSON string but got `%s`", jsonObj.get("tool").toString()));
       }
