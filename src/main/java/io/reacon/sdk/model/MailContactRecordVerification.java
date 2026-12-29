@@ -48,7 +48,7 @@ import java.util.Set;
 import io.reacon.sdk.JSON;
 
 /**
- * MailContactRecordVerification
+ * Our newest check result, if the team paid for one of this address in any month; otherwise only the status the team brought itself.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.25.0")
 public class MailContactRecordVerification {

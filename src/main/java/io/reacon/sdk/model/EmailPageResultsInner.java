@@ -216,7 +216,7 @@ public class EmailPageResultsInner {
 
   public static final String SERIALIZED_NAME_UPDATED_AT = "updated_at";
   @SerializedName(SERIALIZED_NAME_UPDATED_AT)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private String updatedAt;
 
   public EmailPageResultsInner() {
@@ -654,7 +654,7 @@ public class EmailPageResultsInner {
   }
 
 
-  public EmailPageResultsInner updatedAt(@javax.annotation.Nonnull String updatedAt) {
+  public EmailPageResultsInner updatedAt(@javax.annotation.Nullable String updatedAt) {
     this.updatedAt = updatedAt;
     this.reaconPresentFields.add(SERIALIZED_NAME_UPDATED_AT);
     return this;
@@ -664,12 +664,12 @@ public class EmailPageResultsInner {
    * Get updatedAt
    * @return updatedAt
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getUpdatedAt() {
     return updatedAt;
   }
 
-  public void setUpdatedAt(@javax.annotation.Nonnull String updatedAt) {
+  public void setUpdatedAt(@javax.annotation.Nullable String updatedAt) {
     this.updatedAt = updatedAt;
     this.reaconPresentFields.add(SERIALIZED_NAME_UPDATED_AT);
   }
@@ -895,7 +895,7 @@ public class EmailPageResultsInner {
       if (!jsonObj.get("status").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));
       }
-      if (!jsonObj.get("updated_at").isJsonPrimitive()) {
+      if ((jsonObj.get("updated_at") != null && !jsonObj.get("updated_at").isJsonNull()) && !jsonObj.get("updated_at").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `updated_at` to be a primitive type in the JSON string but got `%s`", jsonObj.get("updated_at").toString()));
       }
   }

@@ -26,6 +26,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -65,6 +66,7 @@ public class UpdateLeadRequest {
       case SERIALIZED_NAME_COMPANY: return reaconPresentFields.contains(SERIALIZED_NAME_COMPANY) || this.company != null;
       case SERIALIZED_NAME_COMPANY_ADDRESSES: return reaconPresentFields.contains(SERIALIZED_NAME_COMPANY_ADDRESSES) || this.companyAddresses != null;
       case SERIALIZED_NAME_COMPANY_FOUNDED_ON: return reaconPresentFields.contains(SERIALIZED_NAME_COMPANY_FOUNDED_ON) || this.companyFoundedOn != null;
+      case SERIALIZED_NAME_COMPANY_ID: return reaconPresentFields.contains(SERIALIZED_NAME_COMPANY_ID) || this.companyId != null;
       case SERIALIZED_NAME_COMPANY_INDUSTRY: return reaconPresentFields.contains(SERIALIZED_NAME_COMPANY_INDUSTRY) || this.companyIndustry != null;
       case SERIALIZED_NAME_COMPANY_LINKEDIN: return reaconPresentFields.contains(SERIALIZED_NAME_COMPANY_LINKEDIN) || this.companyLinkedin != null;
       case SERIALIZED_NAME_COMPANY_LOCATION: return reaconPresentFields.contains(SERIALIZED_NAME_COMPANY_LOCATION) || this.companyLocation != null;
@@ -94,6 +96,7 @@ public class UpdateLeadRequest {
       case SERIALIZED_NAME_COMPANY: this.company = null; break;
       case SERIALIZED_NAME_COMPANY_ADDRESSES: this.companyAddresses = null; break;
       case SERIALIZED_NAME_COMPANY_FOUNDED_ON: this.companyFoundedOn = null; break;
+      case SERIALIZED_NAME_COMPANY_ID: this.companyId = null; break;
       case SERIALIZED_NAME_COMPANY_INDUSTRY: this.companyIndustry = null; break;
       case SERIALIZED_NAME_COMPANY_LINKEDIN: this.companyLinkedin = null; break;
       case SERIALIZED_NAME_COMPANY_LOCATION: this.companyLocation = null; break;
@@ -131,6 +134,11 @@ public class UpdateLeadRequest {
   @SerializedName(SERIALIZED_NAME_COMPANY_FOUNDED_ON)
   @javax.annotation.Nullable
   private String companyFoundedOn;
+
+  public static final String SERIALIZED_NAME_COMPANY_ID = "company_id";
+  @SerializedName(SERIALIZED_NAME_COMPANY_ID)
+  @javax.annotation.Nullable
+  private UUID companyId;
 
   public static final String SERIALIZED_NAME_COMPANY_INDUSTRY = "company_industry";
   @SerializedName(SERIALIZED_NAME_COMPANY_INDUSTRY)
@@ -293,6 +301,27 @@ public class UpdateLeadRequest {
   public void setCompanyFoundedOn(@javax.annotation.Nullable String companyFoundedOn) {
     this.companyFoundedOn = companyFoundedOn;
     this.reaconPresentFields.add(SERIALIZED_NAME_COMPANY_FOUNDED_ON);
+  }
+
+
+  public UpdateLeadRequest companyId(@javax.annotation.Nullable UUID companyId) {
+    this.companyId = companyId;
+    this.reaconPresentFields.add(SERIALIZED_NAME_COMPANY_ID);
+    return this;
+  }
+
+  /**
+   * A company of the shared directory (see the companies list). null removes the link. So does any company detail with a value sent without company_id: the lead then shows only its own company details. An unknown id is refused with INVALID_COMPANY_ID.
+   * @return companyId
+   */
+  @javax.annotation.Nullable
+  public UUID getCompanyId() {
+    return companyId;
+  }
+
+  public void setCompanyId(@javax.annotation.Nullable UUID companyId) {
+    this.companyId = companyId;
+    this.reaconPresentFields.add(SERIALIZED_NAME_COMPANY_ID);
   }
 
 
@@ -695,6 +724,7 @@ public class UpdateLeadRequest {
     return Objects.equals(this.company, updateLeadRequest.company) &&
         Objects.equals(this.companyAddresses, updateLeadRequest.companyAddresses) &&
         Objects.equals(this.companyFoundedOn, updateLeadRequest.companyFoundedOn) &&
+        Objects.equals(this.companyId, updateLeadRequest.companyId) &&
         Objects.equals(this.companyIndustry, updateLeadRequest.companyIndustry) &&
         Objects.equals(this.companyLinkedin, updateLeadRequest.companyLinkedin) &&
         Objects.equals(this.companyLocation, updateLeadRequest.companyLocation) &&
@@ -721,7 +751,7 @@ public class UpdateLeadRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(company, companyAddresses, companyFoundedOn, companyIndustry, companyLinkedin, companyLocation, companyName, companyNumberOfEmployees, companyStock, companyTwitter, companyType, companyWebsite, person, personFirstName, personLastName, personLeadLocation, personLinkedin, personPhoneNumber, personPosition, personTwitter, tags);
+    return Objects.hash(company, companyAddresses, companyFoundedOn, companyId, companyIndustry, companyLinkedin, companyLocation, companyName, companyNumberOfEmployees, companyStock, companyTwitter, companyType, companyWebsite, person, personFirstName, personLastName, personLeadLocation, personLinkedin, personPhoneNumber, personPosition, personTwitter, tags);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -738,6 +768,7 @@ public class UpdateLeadRequest {
     sb.append("    company: ").append(toIndentedString(company)).append("\n");
     sb.append("    companyAddresses: ").append(toIndentedString(companyAddresses)).append("\n");
     sb.append("    companyFoundedOn: ").append(toIndentedString(companyFoundedOn)).append("\n");
+    sb.append("    companyId: ").append(toIndentedString(companyId)).append("\n");
     sb.append("    companyIndustry: ").append(toIndentedString(companyIndustry)).append("\n");
     sb.append("    companyLinkedin: ").append(toIndentedString(companyLinkedin)).append("\n");
     sb.append("    companyLocation: ").append(toIndentedString(companyLocation)).append("\n");
@@ -774,7 +805,7 @@ public class UpdateLeadRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("company", "company_addresses", "company_founded_on", "company_industry", "company_linkedin", "company_location", "company_name", "company_number_of_employees", "company_stock", "company_twitter", "company_type", "company_website", "person", "person_first_name", "person_last_name", "person_lead_location", "person_linkedin", "person_phone_number", "person_position", "person_twitter", "tags"));
+    openapiFields = new HashSet<String>(Arrays.asList("company", "company_addresses", "company_founded_on", "company_id", "company_industry", "company_linkedin", "company_location", "company_name", "company_number_of_employees", "company_stock", "company_twitter", "company_type", "company_website", "person", "person_first_name", "person_last_name", "person_lead_location", "person_linkedin", "person_phone_number", "person_position", "person_twitter", "tags"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -817,6 +848,9 @@ public class UpdateLeadRequest {
       }
       if ((jsonObj.get("company_founded_on") != null && !jsonObj.get("company_founded_on").isJsonNull()) && !jsonObj.get("company_founded_on").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `company_founded_on` to be a primitive type in the JSON string but got `%s`", jsonObj.get("company_founded_on").toString()));
+      }
+      if ((jsonObj.get("company_id") != null && !jsonObj.get("company_id").isJsonNull()) && !jsonObj.get("company_id").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `company_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("company_id").toString()));
       }
       if ((jsonObj.get("company_industry") != null && !jsonObj.get("company_industry").isJsonNull()) && !jsonObj.get("company_industry").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `company_industry` to be a primitive type in the JSON string but got `%s`", jsonObj.get("company_industry").toString()));
@@ -895,6 +929,10 @@ public class UpdateLeadRequest {
              if (value.companyFoundedOn == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_COMPANY_FOUNDED_ON)) obj.add(SERIALIZED_NAME_COMPANY_FOUNDED_ON, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_COMPANY_FOUNDED_ON);
+             }
+             if (value.companyId == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_COMPANY_ID)) obj.add(SERIALIZED_NAME_COMPANY_ID, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_COMPANY_ID);
              }
              if (value.companyIndustry == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_COMPANY_INDUSTRY)) obj.add(SERIALIZED_NAME_COMPANY_INDUSTRY, com.google.gson.JsonNull.INSTANCE);

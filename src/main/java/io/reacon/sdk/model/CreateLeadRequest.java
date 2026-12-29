@@ -25,6 +25,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -61,6 +63,7 @@ public class CreateLeadRequest {
   public boolean isFieldSet(String wireName) {
     switch (wireName) {
       case SERIALIZED_NAME_COMPANY: return reaconPresentFields.contains(SERIALIZED_NAME_COMPANY) || this.company != null;
+      case SERIALIZED_NAME_COMPANY_ID: return reaconPresentFields.contains(SERIALIZED_NAME_COMPANY_ID) || this.companyId != null;
       case SERIALIZED_NAME_EMAIL: return reaconPresentFields.contains(SERIALIZED_NAME_EMAIL) || this.email != null;
       case SERIALIZED_NAME_PERSON: return reaconPresentFields.contains(SERIALIZED_NAME_PERSON) || this.person != null;
       case SERIALIZED_NAME_TAGS: return reaconPresentFields.contains(SERIALIZED_NAME_TAGS) || this.tags != null;
@@ -73,6 +76,7 @@ public class CreateLeadRequest {
     if (openapiRequiredFields.contains(wireName)) throw new IllegalArgumentException("Required wire property: " + wireName);
     switch (wireName) {
       case SERIALIZED_NAME_COMPANY: this.company = null; break;
+      case SERIALIZED_NAME_COMPANY_ID: this.companyId = null; break;
       case SERIALIZED_NAME_EMAIL: this.email = null; break;
       case SERIALIZED_NAME_PERSON: this.person = null; break;
       case SERIALIZED_NAME_TAGS: this.tags = null; break;
@@ -85,6 +89,11 @@ public class CreateLeadRequest {
   @SerializedName(SERIALIZED_NAME_COMPANY)
   @javax.annotation.Nullable
   private CreateLeadRequestCompany company;
+
+  public static final String SERIALIZED_NAME_COMPANY_ID = "company_id";
+  @SerializedName(SERIALIZED_NAME_COMPANY_ID)
+  @javax.annotation.Nullable
+  private UUID companyId;
 
   public static final String SERIALIZED_NAME_EMAIL = "email";
   @SerializedName(SERIALIZED_NAME_EMAIL)
@@ -122,6 +131,27 @@ public class CreateLeadRequest {
   public void setCompany(@javax.annotation.Nullable CreateLeadRequestCompany company) {
     this.company = company;
     this.reaconPresentFields.add(SERIALIZED_NAME_COMPANY);
+  }
+
+
+  public CreateLeadRequest companyId(@javax.annotation.Nullable UUID companyId) {
+    this.companyId = companyId;
+    this.reaconPresentFields.add(SERIALIZED_NAME_COMPANY_ID);
+    return this;
+  }
+
+  /**
+   * A company of the shared directory (see the companies list). Without it, and without company details, the company is found from the email domain. An unknown id is refused with INVALID_COMPANY_ID.
+   * @return companyId
+   */
+  @javax.annotation.Nullable
+  public UUID getCompanyId() {
+    return companyId;
+  }
+
+  public void setCompanyId(@javax.annotation.Nullable UUID companyId) {
+    this.companyId = companyId;
+    this.reaconPresentFields.add(SERIALIZED_NAME_COMPANY_ID);
   }
 
 
@@ -207,14 +237,26 @@ public class CreateLeadRequest {
     }
     CreateLeadRequest createLeadRequest = (CreateLeadRequest) o;
     return Objects.equals(this.company, createLeadRequest.company) &&
+        Objects.equals(this.companyId, createLeadRequest.companyId) &&
         Objects.equals(this.email, createLeadRequest.email) &&
         Objects.equals(this.person, createLeadRequest.person) &&
         Objects.equals(this.tags, createLeadRequest.tags);
   }
 
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+  }
+
   @Override
   public int hashCode() {
-    return Objects.hash(company, email, person, tags);
+    return Objects.hash(company, companyId, email, person, tags);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -222,6 +264,7 @@ public class CreateLeadRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateLeadRequest {\n");
     sb.append("    company: ").append(toIndentedString(company)).append("\n");
+    sb.append("    companyId: ").append(toIndentedString(companyId)).append("\n");
     sb.append("    email: ").append(toIndentedString(email)).append("\n");
     sb.append("    person: ").append(toIndentedString(person)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
@@ -243,7 +286,7 @@ public class CreateLeadRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("company", "email", "person", "tags"));
+    openapiFields = new HashSet<String>(Arrays.asList("company", "company_id", "email", "person", "tags"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("email"));
@@ -281,6 +324,9 @@ public class CreateLeadRequest {
       if (jsonObj.get("company") != null && !jsonObj.get("company").isJsonNull()) {
         CreateLeadRequestCompany.validateJsonElement(jsonObj.get("company"));
       }
+      if ((jsonObj.get("company_id") != null && !jsonObj.get("company_id").isJsonNull()) && !jsonObj.get("company_id").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `company_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("company_id").toString()));
+      }
       if (!jsonObj.get("email").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `email` to be a primitive type in the JSON string but got `%s`", jsonObj.get("email").toString()));
       }
@@ -312,6 +358,10 @@ public class CreateLeadRequest {
              if (value.company == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_COMPANY)) obj.add(SERIALIZED_NAME_COMPANY, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_COMPANY);
+             }
+             if (value.companyId == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_COMPANY_ID)) obj.add(SERIALIZED_NAME_COMPANY_ID, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_COMPANY_ID);
              }
              if (value.email == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_EMAIL)) obj.add(SERIALIZED_NAME_EMAIL, com.google.gson.JsonNull.INSTANCE);

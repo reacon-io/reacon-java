@@ -540,6 +540,7 @@ src/main/java/io/reacon/sdk/model/ProductConnectedAppPushInput.java
 src/main/java/io/reacon/sdk/model/ProductConnectedAppPushOutput.java
 src/main/java/io/reacon/sdk/model/ProductConnectedAppsExecution.java
 src/main/java/io/reacon/sdk/model/ProductConnectedAppsOutput.java
+src/main/java/io/reacon/sdk/model/ProductCreatedLead.java
 src/main/java/io/reacon/sdk/model/ProductCustomAttribute.java
 src/main/java/io/reacon/sdk/model/ProductCustomAttributeCreateExecution.java
 src/main/java/io/reacon/sdk/model/ProductCustomAttributeCreateInput.java
