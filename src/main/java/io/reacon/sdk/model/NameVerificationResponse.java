@@ -23,6 +23,7 @@ import io.reacon.sdk.model.NamePattern;
 import io.reacon.sdk.model.NameVerificationItem;
 import io.reacon.sdk.model.VerificationStage;
 import java.io.IOException;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -62,8 +63,13 @@ public class NameVerificationResponse {
   public boolean isFieldSet(String wireName) {
     switch (wireName) {
       case SERIALIZED_NAME_GLOBAL_STAGES: return reaconPresentFields.contains(SERIALIZED_NAME_GLOBAL_STAGES) || this.globalStages != null;
+      case SERIALIZED_NAME_MESSAGE: return reaconPresentFields.contains(SERIALIZED_NAME_MESSAGE) || this.message != null;
+      case SERIALIZED_NAME_NEXT_RETRY_AT: return reaconPresentFields.contains(SERIALIZED_NAME_NEXT_RETRY_AT) || this.nextRetryAt != null;
       case SERIALIZED_NAME_PATTERNS: return reaconPresentFields.contains(SERIALIZED_NAME_PATTERNS) || this.patterns != null;
       case SERIALIZED_NAME_RESULTS: return reaconPresentFields.contains(SERIALIZED_NAME_RESULTS) || this.results != null;
+      case SERIALIZED_NAME_RETRY_AFTER_SECONDS: return reaconPresentFields.contains(SERIALIZED_NAME_RETRY_AFTER_SECONDS) || this.retryAfterSeconds != null;
+      case SERIALIZED_NAME_STATE: return reaconPresentFields.contains(SERIALIZED_NAME_STATE) || this.state != null;
+      case SERIALIZED_NAME_UPDATED_AT: return reaconPresentFields.contains(SERIALIZED_NAME_UPDATED_AT) || this.updatedAt != null;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
     }
   }
@@ -73,8 +79,13 @@ public class NameVerificationResponse {
     if (openapiRequiredFields.contains(wireName)) throw new IllegalArgumentException("Required wire property: " + wireName);
     switch (wireName) {
       case SERIALIZED_NAME_GLOBAL_STAGES: this.globalStages = null; break;
+      case SERIALIZED_NAME_MESSAGE: this.message = null; break;
+      case SERIALIZED_NAME_NEXT_RETRY_AT: this.nextRetryAt = null; break;
       case SERIALIZED_NAME_PATTERNS: this.patterns = null; break;
       case SERIALIZED_NAME_RESULTS: this.results = null; break;
+      case SERIALIZED_NAME_RETRY_AFTER_SECONDS: this.retryAfterSeconds = null; break;
+      case SERIALIZED_NAME_STATE: this.state = null; break;
+      case SERIALIZED_NAME_UPDATED_AT: this.updatedAt = null; break;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
     }
     reaconPresentFields.remove(wireName);
@@ -85,6 +96,16 @@ public class NameVerificationResponse {
   @javax.annotation.Nonnull
   private List<VerificationStage> globalStages = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_MESSAGE = "message";
+  @SerializedName(SERIALIZED_NAME_MESSAGE)
+  @javax.annotation.Nullable
+  private String message;
+
+  public static final String SERIALIZED_NAME_NEXT_RETRY_AT = "nextRetryAt";
+  @SerializedName(SERIALIZED_NAME_NEXT_RETRY_AT)
+  @javax.annotation.Nullable
+  private OffsetDateTime nextRetryAt;
+
   public static final String SERIALIZED_NAME_PATTERNS = "patterns";
   @SerializedName(SERIALIZED_NAME_PATTERNS)
   @javax.annotation.Nonnull
@@ -94,6 +115,21 @@ public class NameVerificationResponse {
   @SerializedName(SERIALIZED_NAME_RESULTS)
   @javax.annotation.Nonnull
   private List<NameVerificationItem> results = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_RETRY_AFTER_SECONDS = "retryAfterSeconds";
+  @SerializedName(SERIALIZED_NAME_RETRY_AFTER_SECONDS)
+  @javax.annotation.Nullable
+  private Integer retryAfterSeconds;
+
+  public static final String SERIALIZED_NAME_STATE = "state";
+  @SerializedName(SERIALIZED_NAME_STATE)
+  @javax.annotation.Nullable
+  private String state;
+
+  public static final String SERIALIZED_NAME_UPDATED_AT = "updatedAt";
+  @SerializedName(SERIALIZED_NAME_UPDATED_AT)
+  @javax.annotation.Nullable
+  private OffsetDateTime updatedAt;
 
   public NameVerificationResponse() {
   }
@@ -124,6 +160,48 @@ public class NameVerificationResponse {
   public void setGlobalStages(@javax.annotation.Nonnull List<VerificationStage> globalStages) {
     this.globalStages = globalStages;
     this.reaconPresentFields.add(SERIALIZED_NAME_GLOBAL_STAGES);
+  }
+
+
+  public NameVerificationResponse message(@javax.annotation.Nullable String message) {
+    this.message = message;
+    this.reaconPresentFields.add(SERIALIZED_NAME_MESSAGE);
+    return this;
+  }
+
+  /**
+   * Get message
+   * @return message
+   */
+  @javax.annotation.Nullable
+  public String getMessage() {
+    return message;
+  }
+
+  public void setMessage(@javax.annotation.Nullable String message) {
+    this.message = message;
+    this.reaconPresentFields.add(SERIALIZED_NAME_MESSAGE);
+  }
+
+
+  public NameVerificationResponse nextRetryAt(@javax.annotation.Nullable OffsetDateTime nextRetryAt) {
+    this.nextRetryAt = nextRetryAt;
+    this.reaconPresentFields.add(SERIALIZED_NAME_NEXT_RETRY_AT);
+    return this;
+  }
+
+  /**
+   * Get nextRetryAt
+   * @return nextRetryAt
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getNextRetryAt() {
+    return nextRetryAt;
+  }
+
+  public void setNextRetryAt(@javax.annotation.Nullable OffsetDateTime nextRetryAt) {
+    this.nextRetryAt = nextRetryAt;
+    this.reaconPresentFields.add(SERIALIZED_NAME_NEXT_RETRY_AT);
   }
 
 
@@ -184,6 +262,69 @@ public class NameVerificationResponse {
     this.reaconPresentFields.add(SERIALIZED_NAME_RESULTS);
   }
 
+
+  public NameVerificationResponse retryAfterSeconds(@javax.annotation.Nullable Integer retryAfterSeconds) {
+    this.retryAfterSeconds = retryAfterSeconds;
+    this.reaconPresentFields.add(SERIALIZED_NAME_RETRY_AFTER_SECONDS);
+    return this;
+  }
+
+  /**
+   * Get retryAfterSeconds
+   * @return retryAfterSeconds
+   */
+  @javax.annotation.Nullable
+  public Integer getRetryAfterSeconds() {
+    return retryAfterSeconds;
+  }
+
+  public void setRetryAfterSeconds(@javax.annotation.Nullable Integer retryAfterSeconds) {
+    this.retryAfterSeconds = retryAfterSeconds;
+    this.reaconPresentFields.add(SERIALIZED_NAME_RETRY_AFTER_SECONDS);
+  }
+
+
+  public NameVerificationResponse state(@javax.annotation.Nullable String state) {
+    this.state = state;
+    this.reaconPresentFields.add(SERIALIZED_NAME_STATE);
+    return this;
+  }
+
+  /**
+   * Known values: queued, processing. Clients preserve future values.
+   * @return state
+   */
+  @javax.annotation.Nullable
+  public String getState() {
+    return state;
+  }
+
+  public void setState(@javax.annotation.Nullable String state) {
+    this.state = state;
+    this.reaconPresentFields.add(SERIALIZED_NAME_STATE);
+  }
+
+
+  public NameVerificationResponse updatedAt(@javax.annotation.Nullable OffsetDateTime updatedAt) {
+    this.updatedAt = updatedAt;
+    this.reaconPresentFields.add(SERIALIZED_NAME_UPDATED_AT);
+    return this;
+  }
+
+  /**
+   * Get updatedAt
+   * @return updatedAt
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getUpdatedAt() {
+    return updatedAt;
+  }
+
+  public void setUpdatedAt(@javax.annotation.Nullable OffsetDateTime updatedAt) {
+    this.updatedAt = updatedAt;
+    this.reaconPresentFields.add(SERIALIZED_NAME_UPDATED_AT);
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -240,14 +381,19 @@ public class NameVerificationResponse {
     }
     NameVerificationResponse nameVerificationResponse = (NameVerificationResponse) o;
     return Objects.equals(this.globalStages, nameVerificationResponse.globalStages) &&
+        Objects.equals(this.message, nameVerificationResponse.message) &&
+        Objects.equals(this.nextRetryAt, nameVerificationResponse.nextRetryAt) &&
         Objects.equals(this.patterns, nameVerificationResponse.patterns) &&
-        Objects.equals(this.results, nameVerificationResponse.results)&&
+        Objects.equals(this.results, nameVerificationResponse.results) &&
+        Objects.equals(this.retryAfterSeconds, nameVerificationResponse.retryAfterSeconds) &&
+        Objects.equals(this.state, nameVerificationResponse.state) &&
+        Objects.equals(this.updatedAt, nameVerificationResponse.updatedAt)&&
         Objects.equals(this.additionalProperties, nameVerificationResponse.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(globalStages, patterns, results, additionalProperties);
+    return Objects.hash(globalStages, message, nextRetryAt, patterns, results, retryAfterSeconds, state, updatedAt, additionalProperties);
   }
 
   @Override
@@ -255,8 +401,13 @@ public class NameVerificationResponse {
     StringBuilder sb = new StringBuilder();
     sb.append("class NameVerificationResponse {\n");
     sb.append("    globalStages: ").append(toIndentedString(globalStages)).append("\n");
+    sb.append("    message: ").append(toIndentedString(message)).append("\n");
+    sb.append("    nextRetryAt: ").append(toIndentedString(nextRetryAt)).append("\n");
     sb.append("    patterns: ").append(toIndentedString(patterns)).append("\n");
     sb.append("    results: ").append(toIndentedString(results)).append("\n");
+    sb.append("    retryAfterSeconds: ").append(toIndentedString(retryAfterSeconds)).append("\n");
+    sb.append("    state: ").append(toIndentedString(state)).append("\n");
+    sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -276,7 +427,7 @@ public class NameVerificationResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("globalStages", "patterns", "results"));
+    openapiFields = new HashSet<String>(Arrays.asList("globalStages", "message", "nextRetryAt", "patterns", "results", "retryAfterSeconds", "state", "updatedAt"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("globalStages", "patterns", "results"));
@@ -308,6 +459,9 @@ public class NameVerificationResponse {
       } else if (!jsonObj.get("globalStages").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `globalStages` to be an array in the JSON string but got `%s`", jsonObj.get("globalStages").toString()));
       }
+      if ((jsonObj.get("message") != null && !jsonObj.get("message").isJsonNull()) && !jsonObj.get("message").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `message` to be a primitive type in the JSON string but got `%s`", jsonObj.get("message").toString()));
+      }
       // ensure the required json array is present
       if (jsonObj.get("patterns") == null) {
         throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
@@ -319,6 +473,9 @@ public class NameVerificationResponse {
         throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
       } else if (!jsonObj.get("results").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `results` to be an array in the JSON string but got `%s`", jsonObj.get("results").toString()));
+      }
+      if ((jsonObj.get("state") != null && !jsonObj.get("state").isJsonNull()) && !jsonObj.get("state").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `state` to be a primitive type in the JSON string but got `%s`", jsonObj.get("state").toString()));
       }
   }
 
@@ -341,6 +498,14 @@ public class NameVerificationResponse {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_GLOBAL_STAGES)) obj.add(SERIALIZED_NAME_GLOBAL_STAGES, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_GLOBAL_STAGES);
              }
+             if (value.message == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_MESSAGE)) obj.add(SERIALIZED_NAME_MESSAGE, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_MESSAGE);
+             }
+             if (value.nextRetryAt == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_NEXT_RETRY_AT)) obj.add(SERIALIZED_NAME_NEXT_RETRY_AT, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_NEXT_RETRY_AT);
+             }
              if (value.patterns == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_PATTERNS)) obj.add(SERIALIZED_NAME_PATTERNS, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_PATTERNS);
@@ -348,6 +513,18 @@ public class NameVerificationResponse {
              if (value.results == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_RESULTS)) obj.add(SERIALIZED_NAME_RESULTS, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_RESULTS);
+             }
+             if (value.retryAfterSeconds == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_RETRY_AFTER_SECONDS)) obj.add(SERIALIZED_NAME_RETRY_AFTER_SECONDS, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_RETRY_AFTER_SECONDS);
+             }
+             if (value.state == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_STATE)) obj.add(SERIALIZED_NAME_STATE, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_STATE);
+             }
+             if (value.updatedAt == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_UPDATED_AT)) obj.add(SERIALIZED_NAME_UPDATED_AT, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_UPDATED_AT);
              }
              obj.remove("additionalProperties");
              // serialize additional properties

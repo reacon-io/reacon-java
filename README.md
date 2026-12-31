@@ -1,6 +1,6 @@
 # Reacon Java SDK
 
-Package `io.reacon:reacon-java`, version `15.0.0-beta.3`.
+Package `io.reacon:reacon-java`, version `16.0.0-beta.1`.
 
 Minimum runtime: **Java 8**.
 
@@ -55,7 +55,7 @@ repositories {
     mavenCentral()
 }
 dependencies {
-    implementation("io.reacon:reacon-java:15.0.0-beta.3")
+    implementation("io.reacon:reacon-java:16.0.0-beta.1")
 }
 ```
 
@@ -76,7 +76,7 @@ Add these entries to your project's POM:
     <dependency>
         <groupId>io.reacon</groupId>
         <artifactId>reacon-java</artifactId>
-        <version>15.0.0-beta.3</version>
+        <version>16.0.0-beta.1</version>
     </dependency>
 </dependencies>
 ```
@@ -459,6 +459,7 @@ Class | Method | HTTP request | Description
  - IntegrationProviderListProvidersInner
  - IntegrationProviderListProvidersInnerConnectability
  - IntegrationProviderListProvidersInnerReadiness
+ - LastClearResult
  - LeadExportInner
  - LeadExportInnerCompany
  - LeadExportInnerPerson
@@ -959,6 +960,7 @@ Class | Method | HTTP request | Description
  - UpdateLeadResponseLead
  - UpdateSheetWorkflowStateRequest
  - VerificationFinal
+ - VerificationPending
  - VerificationProgress
  - VerificationResponse
  - VerificationResult

@@ -57,7 +57,8 @@ public class NameVerificationItem {
   /** Whether a wire property was supplied, including an explicit null. */
   public boolean isFieldSet(String wireName) {
     switch (wireName) {
-      case SERIALIZED_NAME_ERROR: return reaconPresentFields.contains(SERIALIZED_NAME_ERROR) || this.error != null;
+      case SERIALIZED_NAME_CHECKED_AT: return reaconPresentFields.contains(SERIALIZED_NAME_CHECKED_AT) || this.checkedAt != null;
+      case SERIALIZED_NAME_EMAIL: return reaconPresentFields.contains(SERIALIZED_NAME_EMAIL) || this.email != null;
       case SERIALIZED_NAME_ID: return reaconPresentFields.contains(SERIALIZED_NAME_ID) || this.id != null;
       case SERIALIZED_NAME_UPDATED_AT: return reaconPresentFields.contains(SERIALIZED_NAME_UPDATED_AT) || this.updatedAt != null;
       case SERIALIZED_NAME_VERDICT: return reaconPresentFields.contains(SERIALIZED_NAME_VERDICT) || this.verdict != null;
@@ -69,7 +70,8 @@ public class NameVerificationItem {
   public void unsetField(String wireName) {
     if (openapiRequiredFields.contains(wireName)) throw new IllegalArgumentException("Required wire property: " + wireName);
     switch (wireName) {
-      case SERIALIZED_NAME_ERROR: this.error = null; break;
+      case SERIALIZED_NAME_CHECKED_AT: this.checkedAt = null; break;
+      case SERIALIZED_NAME_EMAIL: this.email = null; break;
       case SERIALIZED_NAME_ID: this.id = null; break;
       case SERIALIZED_NAME_UPDATED_AT: this.updatedAt = null; break;
       case SERIALIZED_NAME_VERDICT: this.verdict = null; break;
@@ -78,7 +80,18 @@ public class NameVerificationItem {
     reaconPresentFields.remove(wireName);
   }
 
+  public static final String SERIALIZED_NAME_CHECKED_AT = "checkedAt";
+  @SerializedName(SERIALIZED_NAME_CHECKED_AT)
+  @javax.annotation.Nullable
+  private OffsetDateTime checkedAt;
+
+  public static final String SERIALIZED_NAME_EMAIL = "email";
+  @SerializedName(SERIALIZED_NAME_EMAIL)
+  @javax.annotation.Nullable
+  private String email;
+
   public static final String SERIALIZED_NAME_ERROR = "error";
+  @Deprecated
   @SerializedName(SERIALIZED_NAME_ERROR)
   @javax.annotation.Nullable
   private String error;
@@ -101,24 +114,68 @@ public class NameVerificationItem {
   public NameVerificationItem() {
   }
 
-  public NameVerificationItem error(@javax.annotation.Nullable String error) {
-    this.error = error;
-    this.reaconPresentFields.add(SERIALIZED_NAME_ERROR);
+  public NameVerificationItem checkedAt(@javax.annotation.Nullable OffsetDateTime checkedAt) {
+    this.checkedAt = checkedAt;
+    this.reaconPresentFields.add(SERIALIZED_NAME_CHECKED_AT);
     return this;
   }
 
   /**
-   * Get error
-   * @return error
+   * Get checkedAt
+   * @return checkedAt
    */
+  @javax.annotation.Nullable
+  public OffsetDateTime getCheckedAt() {
+    return checkedAt;
+  }
+
+  public void setCheckedAt(@javax.annotation.Nullable OffsetDateTime checkedAt) {
+    this.checkedAt = checkedAt;
+    this.reaconPresentFields.add(SERIALIZED_NAME_CHECKED_AT);
+  }
+
+
+  public NameVerificationItem email(@javax.annotation.Nullable String email) {
+    this.email = email;
+    this.reaconPresentFields.add(SERIALIZED_NAME_EMAIL);
+    return this;
+  }
+
+  /**
+   * Get email
+   * @return email
+   */
+  @javax.annotation.Nullable
+  public String getEmail() {
+    return email;
+  }
+
+  public void setEmail(@javax.annotation.Nullable String email) {
+    this.email = email;
+    this.reaconPresentFields.add(SERIALIZED_NAME_EMAIL);
+  }
+
+
+  @Deprecated
+  public NameVerificationItem error(@javax.annotation.Nullable String error) {
+    this.error = error;
+    return this;
+  }
+
+  /**
+   * No longer sent: verdict unknown says that an address could not be checked.
+   * @return error
+   * @deprecated
+   */
+  @Deprecated
   @javax.annotation.Nullable
   public String getError() {
     return error;
   }
 
+  @Deprecated
   public void setError(@javax.annotation.Nullable String error) {
     this.error = error;
-    this.reaconPresentFields.add(SERIALIZED_NAME_ERROR);
   }
 
 
@@ -171,7 +228,7 @@ public class NameVerificationItem {
   }
 
   /**
-   * Known values: deliverable, undeliverable. Clients preserve future values.
+   * Known values: deliverable, undeliverable, accepts_all, unknown. Clients preserve future values.
    * @return verdict
    */
   @javax.annotation.Nonnull
@@ -239,7 +296,9 @@ public class NameVerificationItem {
       return false;
     }
     NameVerificationItem nameVerificationItem = (NameVerificationItem) o;
-    return Objects.equals(this.error, nameVerificationItem.error) &&
+    return Objects.equals(this.checkedAt, nameVerificationItem.checkedAt) &&
+        Objects.equals(this.email, nameVerificationItem.email) &&
+        Objects.equals(this.error, nameVerificationItem.error) &&
         Objects.equals(this.id, nameVerificationItem.id) &&
         Objects.equals(this.updatedAt, nameVerificationItem.updatedAt) &&
         Objects.equals(this.verdict, nameVerificationItem.verdict)&&
@@ -248,13 +307,15 @@ public class NameVerificationItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(error, id, updatedAt, verdict, additionalProperties);
+    return Objects.hash(checkedAt, email, error, id, updatedAt, verdict, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class NameVerificationItem {\n");
+    sb.append("    checkedAt: ").append(toIndentedString(checkedAt)).append("\n");
+    sb.append("    email: ").append(toIndentedString(email)).append("\n");
     sb.append("    error: ").append(toIndentedString(error)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
@@ -278,7 +339,7 @@ public class NameVerificationItem {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("error", "id", "updatedAt", "verdict"));
+    openapiFields = new HashSet<String>(Arrays.asList("checkedAt", "email", "error", "id", "updatedAt", "verdict"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("id", "updatedAt", "verdict"));
@@ -304,6 +365,9 @@ public class NameVerificationItem {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("email") != null && !jsonObj.get("email").isJsonNull()) && !jsonObj.get("email").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `email` to be a primitive type in the JSON string but got `%s`", jsonObj.get("email").toString()));
+      }
       if ((jsonObj.get("error") != null && !jsonObj.get("error").isJsonNull()) && !jsonObj.get("error").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `error` to be a primitive type in the JSON string but got `%s`", jsonObj.get("error").toString()));
       }
@@ -330,9 +394,13 @@ public class NameVerificationItem {
            @Override
            public void write(JsonWriter out, NameVerificationItem value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
-             if (value.error == null) {
-               if (value.reaconPresentFields.contains(SERIALIZED_NAME_ERROR)) obj.add(SERIALIZED_NAME_ERROR, com.google.gson.JsonNull.INSTANCE);
-               else obj.remove(SERIALIZED_NAME_ERROR);
+             if (value.checkedAt == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_CHECKED_AT)) obj.add(SERIALIZED_NAME_CHECKED_AT, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_CHECKED_AT);
+             }
+             if (value.email == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_EMAIL)) obj.add(SERIALIZED_NAME_EMAIL, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_EMAIL);
              }
              if (value.id == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_ID)) obj.add(SERIALIZED_NAME_ID, com.google.gson.JsonNull.INSTANCE);

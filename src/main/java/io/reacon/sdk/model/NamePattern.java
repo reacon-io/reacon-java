@@ -59,6 +59,7 @@ public class NamePattern {
     switch (wireName) {
       case SERIALIZED_NAME_PATTERN: return reaconPresentFields.contains(SERIALIZED_NAME_PATTERN) || this.pattern != null;
       case SERIALIZED_NAME_SCORE: return reaconPresentFields.contains(SERIALIZED_NAME_SCORE) || this.score != null;
+      case SERIALIZED_NAME_SEEN: return reaconPresentFields.contains(SERIALIZED_NAME_SEEN) || this.seen != null;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
     }
   }
@@ -69,6 +70,7 @@ public class NamePattern {
     switch (wireName) {
       case SERIALIZED_NAME_PATTERN: this.pattern = null; break;
       case SERIALIZED_NAME_SCORE: this.score = null; break;
+      case SERIALIZED_NAME_SEEN: this.seen = null; break;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
     }
     reaconPresentFields.remove(wireName);
@@ -83,6 +85,11 @@ public class NamePattern {
   @SerializedName(SERIALIZED_NAME_SCORE)
   @javax.annotation.Nonnull
   private BigDecimal score;
+
+  public static final String SERIALIZED_NAME_SEEN = "seen";
+  @SerializedName(SERIALIZED_NAME_SEEN)
+  @javax.annotation.Nullable
+  private Integer seen;
 
   public NamePattern() {
   }
@@ -126,6 +133,27 @@ public class NamePattern {
   public void setScore(@javax.annotation.Nonnull BigDecimal score) {
     this.score = score;
     this.reaconPresentFields.add(SERIALIZED_NAME_SCORE);
+  }
+
+
+  public NamePattern seen(@javax.annotation.Nullable Integer seen) {
+    this.seen = seen;
+    this.reaconPresentFields.add(SERIALIZED_NAME_SEEN);
+    return this;
+  }
+
+  /**
+   * Get seen
+   * @return seen
+   */
+  @javax.annotation.Nullable
+  public Integer getSeen() {
+    return seen;
+  }
+
+  public void setSeen(@javax.annotation.Nullable Integer seen) {
+    this.seen = seen;
+    this.reaconPresentFields.add(SERIALIZED_NAME_SEEN);
   }
 
   /**
@@ -184,13 +212,14 @@ public class NamePattern {
     }
     NamePattern namePattern = (NamePattern) o;
     return Objects.equals(this.pattern, namePattern.pattern) &&
-        Objects.equals(this.score, namePattern.score)&&
+        Objects.equals(this.score, namePattern.score) &&
+        Objects.equals(this.seen, namePattern.seen)&&
         Objects.equals(this.additionalProperties, namePattern.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(pattern, score, additionalProperties);
+    return Objects.hash(pattern, score, seen, additionalProperties);
   }
 
   @Override
@@ -199,6 +228,7 @@ public class NamePattern {
     sb.append("class NamePattern {\n");
     sb.append("    pattern: ").append(toIndentedString(pattern)).append("\n");
     sb.append("    score: ").append(toIndentedString(score)).append("\n");
+    sb.append("    seen: ").append(toIndentedString(seen)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -218,7 +248,7 @@ public class NamePattern {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("pattern", "score"));
+    openapiFields = new HashSet<String>(Arrays.asList("pattern", "score", "seen"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("pattern", "score"));
@@ -271,6 +301,10 @@ public class NamePattern {
              if (value.score == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_SCORE)) obj.add(SERIALIZED_NAME_SCORE, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_SCORE);
+             }
+             if (value.seen == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_SEEN)) obj.add(SERIALIZED_NAME_SEEN, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_SEEN);
              }
              obj.remove("additionalProperties");
              // serialize additional properties

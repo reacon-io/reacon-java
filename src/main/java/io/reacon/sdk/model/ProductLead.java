@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -69,6 +70,7 @@ public class ProductLead {
       case SERIALIZED_NAME_POSITION: return reaconPresentFields.contains(SERIALIZED_NAME_POSITION) || this.position != null;
       case SERIALIZED_NAME_TAGS: return reaconPresentFields.contains(SERIALIZED_NAME_TAGS) || this.tags != null;
       case SERIALIZED_NAME_UPDATED_AT: return reaconPresentFields.contains(SERIALIZED_NAME_UPDATED_AT) || this.updatedAt != null;
+      case SERIALIZED_NAME_VERIFICATION_CHECKED_AT: return reaconPresentFields.contains(SERIALIZED_NAME_VERIFICATION_CHECKED_AT) || this.verificationCheckedAt != null;
       case SERIALIZED_NAME_VERIFICATION_STATUS: return reaconPresentFields.contains(SERIALIZED_NAME_VERIFICATION_STATUS) || this.verificationStatus != null;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
     }
@@ -87,6 +89,7 @@ public class ProductLead {
       case SERIALIZED_NAME_POSITION: this.position = null; break;
       case SERIALIZED_NAME_TAGS: this.tags = null; break;
       case SERIALIZED_NAME_UPDATED_AT: this.updatedAt = null; break;
+      case SERIALIZED_NAME_VERIFICATION_CHECKED_AT: this.verificationCheckedAt = null; break;
       case SERIALIZED_NAME_VERIFICATION_STATUS: this.verificationStatus = null; break;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
     }
@@ -137,6 +140,11 @@ public class ProductLead {
   @SerializedName(SERIALIZED_NAME_UPDATED_AT)
   @javax.annotation.Nonnull
   private OffsetDateTime updatedAt;
+
+  public static final String SERIALIZED_NAME_VERIFICATION_CHECKED_AT = "verificationCheckedAt";
+  @SerializedName(SERIALIZED_NAME_VERIFICATION_CHECKED_AT)
+  @javax.annotation.Nullable
+  private OffsetDateTime verificationCheckedAt;
 
   public static final String SERIALIZED_NAME_VERIFICATION_STATUS = "verificationStatus";
   @SerializedName(SERIALIZED_NAME_VERIFICATION_STATUS)
@@ -343,6 +351,27 @@ public class ProductLead {
   }
 
 
+  public ProductLead verificationCheckedAt(@javax.annotation.Nullable OffsetDateTime verificationCheckedAt) {
+    this.verificationCheckedAt = verificationCheckedAt;
+    this.reaconPresentFields.add(SERIALIZED_NAME_VERIFICATION_CHECKED_AT);
+    return this;
+  }
+
+  /**
+   * The day of the check behind verificationStatus, as midnight UTC. Check an address again when it is older than 30 days.
+   * @return verificationCheckedAt
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getVerificationCheckedAt() {
+    return verificationCheckedAt;
+  }
+
+  public void setVerificationCheckedAt(@javax.annotation.Nullable OffsetDateTime verificationCheckedAt) {
+    this.verificationCheckedAt = verificationCheckedAt;
+    this.reaconPresentFields.add(SERIALIZED_NAME_VERIFICATION_CHECKED_AT);
+  }
+
+
   public ProductLead verificationStatus(@javax.annotation.Nullable String verificationStatus) {
     this.verificationStatus = verificationStatus;
     this.reaconPresentFields.add(SERIALIZED_NAME_VERIFICATION_STATUS);
@@ -427,13 +456,25 @@ public class ProductLead {
         Objects.equals(this.position, productLead.position) &&
         Objects.equals(this.tags, productLead.tags) &&
         Objects.equals(this.updatedAt, productLead.updatedAt) &&
+        Objects.equals(this.verificationCheckedAt, productLead.verificationCheckedAt) &&
         Objects.equals(this.verificationStatus, productLead.verificationStatus)&&
         Objects.equals(this.additionalProperties, productLead.additionalProperties);
   }
 
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+  }
+
   @Override
   public int hashCode() {
-    return Objects.hash(company, createdAt, email, firstName, id, lastName, position, tags, updatedAt, verificationStatus, additionalProperties);
+    return Objects.hash(company, createdAt, email, firstName, id, lastName, position, tags, updatedAt, verificationCheckedAt, verificationStatus, additionalProperties);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -449,6 +490,7 @@ public class ProductLead {
     sb.append("    position: ").append(toIndentedString(position)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
+    sb.append("    verificationCheckedAt: ").append(toIndentedString(verificationCheckedAt)).append("\n");
     sb.append("    verificationStatus: ").append(toIndentedString(verificationStatus)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -469,7 +511,7 @@ public class ProductLead {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("company", "createdAt", "email", "firstName", "id", "lastName", "position", "tags", "updatedAt", "verificationStatus"));
+    openapiFields = new HashSet<String>(Arrays.asList("company", "createdAt", "email", "firstName", "id", "lastName", "position", "tags", "updatedAt", "verificationCheckedAt", "verificationStatus"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("company", "createdAt", "email", "firstName", "id", "lastName", "position", "tags", "updatedAt", "verificationStatus"));
@@ -574,6 +616,10 @@ public class ProductLead {
              if (value.updatedAt == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_UPDATED_AT)) obj.add(SERIALIZED_NAME_UPDATED_AT, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_UPDATED_AT);
+             }
+             if (value.verificationCheckedAt == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_VERIFICATION_CHECKED_AT)) obj.add(SERIALIZED_NAME_VERIFICATION_CHECKED_AT, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_VERIFICATION_CHECKED_AT);
              }
              if (value.verificationStatus == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_VERIFICATION_STATUS)) obj.add(SERIALIZED_NAME_VERIFICATION_STATUS, com.google.gson.JsonNull.INSTANCE);

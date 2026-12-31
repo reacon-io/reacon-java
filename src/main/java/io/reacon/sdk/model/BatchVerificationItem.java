@@ -20,6 +20,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.reacon.sdk.model.BatchVerificationError;
+import io.reacon.sdk.model.VerificationPending;
 import io.reacon.sdk.model.VerificationResult;
 import io.reacon.sdk.model.VerificationStage;
 import java.io.IOException;
@@ -52,7 +53,7 @@ import java.util.Set;
 import io.reacon.sdk.JSON;
 
 /**
- * Each item has either result or error. An item failure does not change the batch HTTP 200 status.
+ * Each item has one of result, pending or error. pending means the mail server has not answered yet: send that address again after retryAfterSeconds. An item failure does not change the batch HTTP 200 status.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.25.0")
 public class BatchVerificationItem {
@@ -63,6 +64,7 @@ public class BatchVerificationItem {
     switch (wireName) {
       case SERIALIZED_NAME_EMAIL: return reaconPresentFields.contains(SERIALIZED_NAME_EMAIL) || this.email != null;
       case SERIALIZED_NAME_ERROR: return reaconPresentFields.contains(SERIALIZED_NAME_ERROR) || this.error != null;
+      case SERIALIZED_NAME_PENDING: return reaconPresentFields.contains(SERIALIZED_NAME_PENDING) || this.pending != null;
       case SERIALIZED_NAME_RESULT: return reaconPresentFields.contains(SERIALIZED_NAME_RESULT) || this.result != null;
       case SERIALIZED_NAME_STAGES: return reaconPresentFields.contains(SERIALIZED_NAME_STAGES) || this.stages != null;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
@@ -75,6 +77,7 @@ public class BatchVerificationItem {
     switch (wireName) {
       case SERIALIZED_NAME_EMAIL: this.email = null; break;
       case SERIALIZED_NAME_ERROR: this.error = null; break;
+      case SERIALIZED_NAME_PENDING: this.pending = null; break;
       case SERIALIZED_NAME_RESULT: this.result = null; break;
       case SERIALIZED_NAME_STAGES: this.stages = null; break;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
@@ -91,6 +94,11 @@ public class BatchVerificationItem {
   @SerializedName(SERIALIZED_NAME_ERROR)
   @javax.annotation.Nullable
   private BatchVerificationError error;
+
+  public static final String SERIALIZED_NAME_PENDING = "pending";
+  @SerializedName(SERIALIZED_NAME_PENDING)
+  @javax.annotation.Nullable
+  private VerificationPending pending;
 
   public static final String SERIALIZED_NAME_RESULT = "result";
   @SerializedName(SERIALIZED_NAME_RESULT)
@@ -144,6 +152,27 @@ public class BatchVerificationItem {
   public void setError(@javax.annotation.Nullable BatchVerificationError error) {
     this.error = error;
     this.reaconPresentFields.add(SERIALIZED_NAME_ERROR);
+  }
+
+
+  public BatchVerificationItem pending(@javax.annotation.Nullable VerificationPending pending) {
+    this.pending = pending;
+    this.reaconPresentFields.add(SERIALIZED_NAME_PENDING);
+    return this;
+  }
+
+  /**
+   * Get pending
+   * @return pending
+   */
+  @javax.annotation.Nullable
+  public VerificationPending getPending() {
+    return pending;
+  }
+
+  public void setPending(@javax.annotation.Nullable VerificationPending pending) {
+    this.pending = pending;
+    this.reaconPresentFields.add(SERIALIZED_NAME_PENDING);
   }
 
 
@@ -253,6 +282,7 @@ public class BatchVerificationItem {
     BatchVerificationItem batchVerificationItem = (BatchVerificationItem) o;
     return Objects.equals(this.email, batchVerificationItem.email) &&
         Objects.equals(this.error, batchVerificationItem.error) &&
+        Objects.equals(this.pending, batchVerificationItem.pending) &&
         Objects.equals(this.result, batchVerificationItem.result) &&
         Objects.equals(this.stages, batchVerificationItem.stages)&&
         Objects.equals(this.additionalProperties, batchVerificationItem.additionalProperties);
@@ -260,7 +290,7 @@ public class BatchVerificationItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(email, error, result, stages, additionalProperties);
+    return Objects.hash(email, error, pending, result, stages, additionalProperties);
   }
 
   @Override
@@ -269,6 +299,7 @@ public class BatchVerificationItem {
     sb.append("class BatchVerificationItem {\n");
     sb.append("    email: ").append(toIndentedString(email)).append("\n");
     sb.append("    error: ").append(toIndentedString(error)).append("\n");
+    sb.append("    pending: ").append(toIndentedString(pending)).append("\n");
     sb.append("    result: ").append(toIndentedString(result)).append("\n");
     sb.append("    stages: ").append(toIndentedString(stages)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -290,7 +321,7 @@ public class BatchVerificationItem {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("email", "error", "result", "stages"));
+    openapiFields = new HashSet<String>(Arrays.asList("email", "error", "pending", "result", "stages"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("email", "stages"));
@@ -349,6 +380,10 @@ public class BatchVerificationItem {
              if (value.error == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_ERROR)) obj.add(SERIALIZED_NAME_ERROR, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_ERROR);
+             }
+             if (value.pending == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_PENDING)) obj.add(SERIALIZED_NAME_PENDING, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_PENDING);
              }
              if (value.result == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_RESULT)) obj.add(SERIALIZED_NAME_RESULT, com.google.gson.JsonNull.INSTANCE);

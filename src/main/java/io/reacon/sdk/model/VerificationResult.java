@@ -19,8 +19,10 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import io.reacon.sdk.model.LastClearResult;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.time.OffsetDateTime;
 import java.util.Arrays;
 
 import com.google.gson.Gson;
@@ -58,10 +60,14 @@ public class VerificationResult {
   public boolean isFieldSet(String wireName) {
     switch (wireName) {
       case SERIALIZED_NAME_ACCEPTS_ALL: return reaconPresentFields.contains(SERIALIZED_NAME_ACCEPTS_ALL) || this.acceptsAll != null;
+      case SERIALIZED_NAME_ANSWER: return reaconPresentFields.contains(SERIALIZED_NAME_ANSWER) || this.answer != null;
       case SERIALIZED_NAME_CACHED: return reaconPresentFields.contains(SERIALIZED_NAME_CACHED) || this.cached != null;
       case SERIALIZED_NAME_CACHE_POLICY: return reaconPresentFields.contains(SERIALIZED_NAME_CACHE_POLICY) || this.cachePolicy != null;
       case SERIALIZED_NAME_CATCH_ALL: return reaconPresentFields.contains(SERIALIZED_NAME_CATCH_ALL) || this.catchAll != null;
+      case SERIALIZED_NAME_CHECKED_AT: return reaconPresentFields.contains(SERIALIZED_NAME_CHECKED_AT) || this.checkedAt != null;
       case SERIALIZED_NAME_DISPOSABLE: return reaconPresentFields.contains(SERIALIZED_NAME_DISPOSABLE) || this.disposable != null;
+      case SERIALIZED_NAME_DISPOSABLE_CHECKED: return reaconPresentFields.contains(SERIALIZED_NAME_DISPOSABLE_CHECKED) || this.disposableChecked != null;
+      case SERIALIZED_NAME_LAST_CLEAR: return reaconPresentFields.contains(SERIALIZED_NAME_LAST_CLEAR) || this.lastClear != null;
       case SERIALIZED_NAME_MX_HOST: return reaconPresentFields.contains(SERIALIZED_NAME_MX_HOST) || this.mxHost != null;
       case SERIALIZED_NAME_RESOLVED_IP: return reaconPresentFields.contains(SERIALIZED_NAME_RESOLVED_IP) || this.resolvedIp != null;
       case SERIALIZED_NAME_SCORE: return reaconPresentFields.contains(SERIALIZED_NAME_SCORE) || this.score != null;
@@ -75,10 +81,14 @@ public class VerificationResult {
     if (openapiRequiredFields.contains(wireName)) throw new IllegalArgumentException("Required wire property: " + wireName);
     switch (wireName) {
       case SERIALIZED_NAME_ACCEPTS_ALL: this.acceptsAll = null; break;
+      case SERIALIZED_NAME_ANSWER: this.answer = null; break;
       case SERIALIZED_NAME_CACHED: this.cached = null; break;
       case SERIALIZED_NAME_CACHE_POLICY: this.cachePolicy = null; break;
       case SERIALIZED_NAME_CATCH_ALL: this.catchAll = null; break;
+      case SERIALIZED_NAME_CHECKED_AT: this.checkedAt = null; break;
       case SERIALIZED_NAME_DISPOSABLE: this.disposable = null; break;
+      case SERIALIZED_NAME_DISPOSABLE_CHECKED: this.disposableChecked = null; break;
+      case SERIALIZED_NAME_LAST_CLEAR: this.lastClear = null; break;
       case SERIALIZED_NAME_MX_HOST: this.mxHost = null; break;
       case SERIALIZED_NAME_RESOLVED_IP: this.resolvedIp = null; break;
       case SERIALIZED_NAME_SCORE: this.score = null; break;
@@ -92,6 +102,11 @@ public class VerificationResult {
   @SerializedName(SERIALIZED_NAME_ACCEPTS_ALL)
   @javax.annotation.Nullable
   private Boolean acceptsAll;
+
+  public static final String SERIALIZED_NAME_ANSWER = "answer";
+  @SerializedName(SERIALIZED_NAME_ANSWER)
+  @javax.annotation.Nullable
+  private String answer;
 
   public static final String SERIALIZED_NAME_CACHED = "cached";
   @SerializedName(SERIALIZED_NAME_CACHED)
@@ -108,10 +123,25 @@ public class VerificationResult {
   @javax.annotation.Nonnull
   private Boolean catchAll;
 
+  public static final String SERIALIZED_NAME_CHECKED_AT = "checkedAt";
+  @SerializedName(SERIALIZED_NAME_CHECKED_AT)
+  @javax.annotation.Nullable
+  private OffsetDateTime checkedAt;
+
   public static final String SERIALIZED_NAME_DISPOSABLE = "disposable";
   @SerializedName(SERIALIZED_NAME_DISPOSABLE)
   @javax.annotation.Nonnull
   private Boolean disposable;
+
+  public static final String SERIALIZED_NAME_DISPOSABLE_CHECKED = "disposableChecked";
+  @SerializedName(SERIALIZED_NAME_DISPOSABLE_CHECKED)
+  @javax.annotation.Nullable
+  private Boolean disposableChecked;
+
+  public static final String SERIALIZED_NAME_LAST_CLEAR = "lastClear";
+  @SerializedName(SERIALIZED_NAME_LAST_CLEAR)
+  @javax.annotation.Nullable
+  private LastClearResult lastClear;
 
   public static final String SERIALIZED_NAME_MX_HOST = "mxHost";
   @SerializedName(SERIALIZED_NAME_MX_HOST)
@@ -154,6 +184,27 @@ public class VerificationResult {
   public void setAcceptsAll(@javax.annotation.Nullable Boolean acceptsAll) {
     this.acceptsAll = acceptsAll;
     this.reaconPresentFields.add(SERIALIZED_NAME_ACCEPTS_ALL);
+  }
+
+
+  public VerificationResult answer(@javax.annotation.Nullable String answer) {
+    this.answer = answer;
+    this.reaconPresentFields.add(SERIALIZED_NAME_ANSWER);
+    return this;
+  }
+
+  /**
+   * What the mail server said about the address. Missing on older stored results. Known values: accepted, recipient_invalid, route_blocked, retryable, unresolved. Clients preserve future values.
+   * @return answer
+   */
+  @javax.annotation.Nullable
+  public String getAnswer() {
+    return answer;
+  }
+
+  public void setAnswer(@javax.annotation.Nullable String answer) {
+    this.answer = answer;
+    this.reaconPresentFields.add(SERIALIZED_NAME_ANSWER);
   }
 
 
@@ -220,6 +271,27 @@ public class VerificationResult {
   }
 
 
+  public VerificationResult checkedAt(@javax.annotation.Nullable OffsetDateTime checkedAt) {
+    this.checkedAt = checkedAt;
+    this.reaconPresentFields.add(SERIALIZED_NAME_CHECKED_AT);
+    return this;
+  }
+
+  /**
+   * When the mail server was asked. Earlier than the request when cached is true; only the day (midnight UTC) when it was not a check of your team.
+   * @return checkedAt
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getCheckedAt() {
+    return checkedAt;
+  }
+
+  public void setCheckedAt(@javax.annotation.Nullable OffsetDateTime checkedAt) {
+    this.checkedAt = checkedAt;
+    this.reaconPresentFields.add(SERIALIZED_NAME_CHECKED_AT);
+  }
+
+
   public VerificationResult disposable(@javax.annotation.Nonnull Boolean disposable) {
     this.disposable = disposable;
     this.reaconPresentFields.add(SERIALIZED_NAME_DISPOSABLE);
@@ -227,7 +299,7 @@ public class VerificationResult {
   }
 
   /**
-   * Get disposable
+   * Whether the domain is known for throwaway addresses. False also when that was not tested: read disposableChecked first.
    * @return disposable
    */
   @javax.annotation.Nonnull
@@ -238,6 +310,48 @@ public class VerificationResult {
   public void setDisposable(@javax.annotation.Nonnull Boolean disposable) {
     this.disposable = disposable;
     this.reaconPresentFields.add(SERIALIZED_NAME_DISPOSABLE);
+  }
+
+
+  public VerificationResult disposableChecked(@javax.annotation.Nullable Boolean disposableChecked) {
+    this.disposableChecked = disposableChecked;
+    this.reaconPresentFields.add(SERIALIZED_NAME_DISPOSABLE_CHECKED);
+    return this;
+  }
+
+  /**
+   * Whether disposable was really tested. When it is false or missing, disposable says nothing.
+   * @return disposableChecked
+   */
+  @javax.annotation.Nullable
+  public Boolean getDisposableChecked() {
+    return disposableChecked;
+  }
+
+  public void setDisposableChecked(@javax.annotation.Nullable Boolean disposableChecked) {
+    this.disposableChecked = disposableChecked;
+    this.reaconPresentFields.add(SERIALIZED_NAME_DISPOSABLE_CHECKED);
+  }
+
+
+  public VerificationResult lastClear(@javax.annotation.Nullable LastClearResult lastClear) {
+    this.lastClear = lastClear;
+    this.reaconPresentFields.add(SERIALIZED_NAME_LAST_CLEAR);
+    return this;
+  }
+
+  /**
+   * Get lastClear
+   * @return lastClear
+   */
+  @javax.annotation.Nullable
+  public LastClearResult getLastClear() {
+    return lastClear;
+  }
+
+  public void setLastClear(@javax.annotation.Nullable LastClearResult lastClear) {
+    this.lastClear = lastClear;
+    this.reaconPresentFields.add(SERIALIZED_NAME_LAST_CLEAR);
   }
 
 
@@ -380,10 +494,14 @@ public class VerificationResult {
     }
     VerificationResult verificationResult = (VerificationResult) o;
     return Objects.equals(this.acceptsAll, verificationResult.acceptsAll) &&
+        Objects.equals(this.answer, verificationResult.answer) &&
         Objects.equals(this.cached, verificationResult.cached) &&
         Objects.equals(this.cachePolicy, verificationResult.cachePolicy) &&
         Objects.equals(this.catchAll, verificationResult.catchAll) &&
+        Objects.equals(this.checkedAt, verificationResult.checkedAt) &&
         Objects.equals(this.disposable, verificationResult.disposable) &&
+        Objects.equals(this.disposableChecked, verificationResult.disposableChecked) &&
+        Objects.equals(this.lastClear, verificationResult.lastClear) &&
         Objects.equals(this.mxHost, verificationResult.mxHost) &&
         Objects.equals(this.resolvedIp, verificationResult.resolvedIp) &&
         Objects.equals(this.score, verificationResult.score) &&
@@ -393,7 +511,7 @@ public class VerificationResult {
 
   @Override
   public int hashCode() {
-    return Objects.hash(acceptsAll, cached, cachePolicy, catchAll, disposable, mxHost, resolvedIp, score, status, additionalProperties);
+    return Objects.hash(acceptsAll, answer, cached, cachePolicy, catchAll, checkedAt, disposable, disposableChecked, lastClear, mxHost, resolvedIp, score, status, additionalProperties);
   }
 
   @Override
@@ -401,10 +519,14 @@ public class VerificationResult {
     StringBuilder sb = new StringBuilder();
     sb.append("class VerificationResult {\n");
     sb.append("    acceptsAll: ").append(toIndentedString(acceptsAll)).append("\n");
+    sb.append("    answer: ").append(toIndentedString(answer)).append("\n");
     sb.append("    cached: ").append(toIndentedString(cached)).append("\n");
     sb.append("    cachePolicy: ").append(toIndentedString(cachePolicy)).append("\n");
     sb.append("    catchAll: ").append(toIndentedString(catchAll)).append("\n");
+    sb.append("    checkedAt: ").append(toIndentedString(checkedAt)).append("\n");
     sb.append("    disposable: ").append(toIndentedString(disposable)).append("\n");
+    sb.append("    disposableChecked: ").append(toIndentedString(disposableChecked)).append("\n");
+    sb.append("    lastClear: ").append(toIndentedString(lastClear)).append("\n");
     sb.append("    mxHost: ").append(toIndentedString(mxHost)).append("\n");
     sb.append("    resolvedIp: ").append(toIndentedString(resolvedIp)).append("\n");
     sb.append("    score: ").append(toIndentedString(score)).append("\n");
@@ -428,7 +550,7 @@ public class VerificationResult {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("acceptsAll", "cached", "cachePolicy", "catchAll", "disposable", "mxHost", "resolvedIp", "score", "status"));
+    openapiFields = new HashSet<String>(Arrays.asList("acceptsAll", "answer", "cached", "cachePolicy", "catchAll", "checkedAt", "disposable", "disposableChecked", "lastClear", "mxHost", "resolvedIp", "score", "status"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("acceptsAll", "catchAll", "disposable", "status"));
@@ -454,6 +576,9 @@ public class VerificationResult {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("answer") != null && !jsonObj.get("answer").isJsonNull()) && !jsonObj.get("answer").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `answer` to be a primitive type in the JSON string but got `%s`", jsonObj.get("answer").toString()));
+      }
       if ((jsonObj.get("cachePolicy") != null && !jsonObj.get("cachePolicy").isJsonNull()) && !jsonObj.get("cachePolicy").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cachePolicy` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cachePolicy").toString()));
       }
@@ -487,6 +612,10 @@ public class VerificationResult {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_ACCEPTS_ALL)) obj.add(SERIALIZED_NAME_ACCEPTS_ALL, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_ACCEPTS_ALL);
              }
+             if (value.answer == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_ANSWER)) obj.add(SERIALIZED_NAME_ANSWER, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_ANSWER);
+             }
              if (value.cached == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_CACHED)) obj.add(SERIALIZED_NAME_CACHED, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_CACHED);
@@ -499,9 +628,21 @@ public class VerificationResult {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_CATCH_ALL)) obj.add(SERIALIZED_NAME_CATCH_ALL, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_CATCH_ALL);
              }
+             if (value.checkedAt == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_CHECKED_AT)) obj.add(SERIALIZED_NAME_CHECKED_AT, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_CHECKED_AT);
+             }
              if (value.disposable == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_DISPOSABLE)) obj.add(SERIALIZED_NAME_DISPOSABLE, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_DISPOSABLE);
+             }
+             if (value.disposableChecked == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_DISPOSABLE_CHECKED)) obj.add(SERIALIZED_NAME_DISPOSABLE_CHECKED, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_DISPOSABLE_CHECKED);
+             }
+             if (value.lastClear == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_LAST_CLEAR)) obj.add(SERIALIZED_NAME_LAST_CLEAR, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_LAST_CLEAR);
              }
              if (value.mxHost == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_MX_HOST)) obj.add(SERIALIZED_NAME_MX_HOST, com.google.gson.JsonNull.INSTANCE);
