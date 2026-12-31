@@ -193,6 +193,7 @@ src/main/java/io/reacon/sdk/model/IntegrationProviderList.java
 src/main/java/io/reacon/sdk/model/IntegrationProviderListProvidersInner.java
 src/main/java/io/reacon/sdk/model/IntegrationProviderListProvidersInnerConnectability.java
 src/main/java/io/reacon/sdk/model/IntegrationProviderListProvidersInnerReadiness.java
+src/main/java/io/reacon/sdk/model/LastClearResult.java
 src/main/java/io/reacon/sdk/model/LeadExportInner.java
 src/main/java/io/reacon/sdk/model/LeadExportInnerCompany.java
 src/main/java/io/reacon/sdk/model/LeadExportInnerPerson.java
@@ -693,6 +694,7 @@ src/main/java/io/reacon/sdk/model/UpdateLeadResponse.java
 src/main/java/io/reacon/sdk/model/UpdateLeadResponseLead.java
 src/main/java/io/reacon/sdk/model/UpdateSheetWorkflowStateRequest.java
 src/main/java/io/reacon/sdk/model/VerificationFinal.java
+src/main/java/io/reacon/sdk/model/VerificationPending.java
 src/main/java/io/reacon/sdk/model/VerificationProgress.java
 src/main/java/io/reacon/sdk/model/VerificationResponse.java
 src/main/java/io/reacon/sdk/model/VerificationResult.java

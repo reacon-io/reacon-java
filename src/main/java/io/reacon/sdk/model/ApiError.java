@@ -20,6 +20,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.reacon.sdk.model.ApiValidationIssue;
+import io.reacon.sdk.model.LastClearResult;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
@@ -65,9 +66,11 @@ public class ApiError {
       case SERIALIZED_NAME_DETAILS: return reaconPresentFields.contains(SERIALIZED_NAME_DETAILS) || this.details != null;
       case SERIALIZED_NAME_ERROR: return reaconPresentFields.contains(SERIALIZED_NAME_ERROR) || this.error != null;
       case SERIALIZED_NAME_ISSUES: return reaconPresentFields.contains(SERIALIZED_NAME_ISSUES) || this.issues != null;
+      case SERIALIZED_NAME_LAST_CLEAR: return reaconPresentFields.contains(SERIALIZED_NAME_LAST_CLEAR) || this.lastClear != null;
       case SERIALIZED_NAME_MESSAGE: return reaconPresentFields.contains(SERIALIZED_NAME_MESSAGE) || this.message != null;
       case SERIALIZED_NAME_REMAINING_CREDITS: return reaconPresentFields.contains(SERIALIZED_NAME_REMAINING_CREDITS) || this.remainingCredits != null;
       case SERIALIZED_NAME_REQUEST_ID: return reaconPresentFields.contains(SERIALIZED_NAME_REQUEST_ID) || this.requestId != null;
+      case SERIALIZED_NAME_RETRY_AFTER_SECONDS: return reaconPresentFields.contains(SERIALIZED_NAME_RETRY_AFTER_SECONDS) || this.retryAfterSeconds != null;
       case SERIALIZED_NAME_STATUS_CODE: return reaconPresentFields.contains(SERIALIZED_NAME_STATUS_CODE) || this.statusCode != null;
       case SERIALIZED_NAME_UPDATED_AT: return reaconPresentFields.contains(SERIALIZED_NAME_UPDATED_AT) || this.updatedAt != null;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
@@ -82,9 +85,11 @@ public class ApiError {
       case SERIALIZED_NAME_DETAILS: this.details = null; break;
       case SERIALIZED_NAME_ERROR: this.error = null; break;
       case SERIALIZED_NAME_ISSUES: this.issues = null; break;
+      case SERIALIZED_NAME_LAST_CLEAR: this.lastClear = null; break;
       case SERIALIZED_NAME_MESSAGE: this.message = null; break;
       case SERIALIZED_NAME_REMAINING_CREDITS: this.remainingCredits = null; break;
       case SERIALIZED_NAME_REQUEST_ID: this.requestId = null; break;
+      case SERIALIZED_NAME_RETRY_AFTER_SECONDS: this.retryAfterSeconds = null; break;
       case SERIALIZED_NAME_STATUS_CODE: this.statusCode = null; break;
       case SERIALIZED_NAME_UPDATED_AT: this.updatedAt = null; break;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
@@ -112,6 +117,11 @@ public class ApiError {
   @javax.annotation.Nullable
   private List<ApiValidationIssue> issues;
 
+  public static final String SERIALIZED_NAME_LAST_CLEAR = "lastClear";
+  @SerializedName(SERIALIZED_NAME_LAST_CLEAR)
+  @javax.annotation.Nullable
+  private LastClearResult lastClear;
+
   public static final String SERIALIZED_NAME_MESSAGE = "message";
   @SerializedName(SERIALIZED_NAME_MESSAGE)
   @javax.annotation.Nullable
@@ -126,6 +136,11 @@ public class ApiError {
   @SerializedName(SERIALIZED_NAME_REQUEST_ID)
   @javax.annotation.Nullable
   private String requestId;
+
+  public static final String SERIALIZED_NAME_RETRY_AFTER_SECONDS = "retryAfterSeconds";
+  @SerializedName(SERIALIZED_NAME_RETRY_AFTER_SECONDS)
+  @javax.annotation.Nullable
+  private Integer retryAfterSeconds;
 
   public static final String SERIALIZED_NAME_STATUS_CODE = "statusCode";
   @SerializedName(SERIALIZED_NAME_STATUS_CODE)
@@ -232,6 +247,27 @@ public class ApiError {
   }
 
 
+  public ApiError lastClear(@javax.annotation.Nullable LastClearResult lastClear) {
+    this.lastClear = lastClear;
+    this.reaconPresentFields.add(SERIALIZED_NAME_LAST_CLEAR);
+    return this;
+  }
+
+  /**
+   * Get lastClear
+   * @return lastClear
+   */
+  @javax.annotation.Nullable
+  public LastClearResult getLastClear() {
+    return lastClear;
+  }
+
+  public void setLastClear(@javax.annotation.Nullable LastClearResult lastClear) {
+    this.lastClear = lastClear;
+    this.reaconPresentFields.add(SERIALIZED_NAME_LAST_CLEAR);
+  }
+
+
   public ApiError message(@javax.annotation.Nullable String message) {
     this.message = message;
     this.reaconPresentFields.add(SERIALIZED_NAME_MESSAGE);
@@ -292,6 +328,28 @@ public class ApiError {
   public void setRequestId(@javax.annotation.Nullable String requestId) {
     this.requestId = requestId;
     this.reaconPresentFields.add(SERIALIZED_NAME_REQUEST_ID);
+  }
+
+
+  public ApiError retryAfterSeconds(@javax.annotation.Nullable Integer retryAfterSeconds) {
+    this.retryAfterSeconds = retryAfterSeconds;
+    this.reaconPresentFields.add(SERIALIZED_NAME_RETRY_AFTER_SECONDS);
+    return this;
+  }
+
+  /**
+   * Seconds to wait before sending the request again; the same as the Retry-After header.
+   * minimum: 1
+   * @return retryAfterSeconds
+   */
+  @javax.annotation.Nullable
+  public Integer getRetryAfterSeconds() {
+    return retryAfterSeconds;
+  }
+
+  public void setRetryAfterSeconds(@javax.annotation.Nullable Integer retryAfterSeconds) {
+    this.retryAfterSeconds = retryAfterSeconds;
+    this.reaconPresentFields.add(SERIALIZED_NAME_RETRY_AFTER_SECONDS);
   }
 
 
@@ -395,9 +453,11 @@ public class ApiError {
         Objects.equals(this.details, apiError.details) &&
         Objects.equals(this.error, apiError.error) &&
         Objects.equals(this.issues, apiError.issues) &&
+        Objects.equals(this.lastClear, apiError.lastClear) &&
         Objects.equals(this.message, apiError.message) &&
         Objects.equals(this.remainingCredits, apiError.remainingCredits) &&
         Objects.equals(this.requestId, apiError.requestId) &&
+        Objects.equals(this.retryAfterSeconds, apiError.retryAfterSeconds) &&
         Objects.equals(this.statusCode, apiError.statusCode) &&
         Objects.equals(this.updatedAt, apiError.updatedAt)&&
         Objects.equals(this.additionalProperties, apiError.additionalProperties);
@@ -405,7 +465,7 @@ public class ApiError {
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, details, error, issues, message, remainingCredits, requestId, statusCode, updatedAt, additionalProperties);
+    return Objects.hash(code, details, error, issues, lastClear, message, remainingCredits, requestId, retryAfterSeconds, statusCode, updatedAt, additionalProperties);
   }
 
   @Override
@@ -416,9 +476,11 @@ public class ApiError {
     sb.append("    details: ").append(toIndentedString(details)).append("\n");
     sb.append("    error: ").append(toIndentedString(error)).append("\n");
     sb.append("    issues: ").append(toIndentedString(issues)).append("\n");
+    sb.append("    lastClear: ").append(toIndentedString(lastClear)).append("\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("    remainingCredits: ").append(toIndentedString(remainingCredits)).append("\n");
     sb.append("    requestId: ").append(toIndentedString(requestId)).append("\n");
+    sb.append("    retryAfterSeconds: ").append(toIndentedString(retryAfterSeconds)).append("\n");
     sb.append("    statusCode: ").append(toIndentedString(statusCode)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -440,7 +502,7 @@ public class ApiError {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("code", "details", "error", "issues", "message", "remainingCredits", "requestId", "statusCode", "updatedAt"));
+    openapiFields = new HashSet<String>(Arrays.asList("code", "details", "error", "issues", "lastClear", "message", "remainingCredits", "requestId", "retryAfterSeconds", "statusCode", "updatedAt"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("error"));
@@ -518,6 +580,10 @@ public class ApiError {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_ISSUES)) obj.add(SERIALIZED_NAME_ISSUES, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_ISSUES);
              }
+             if (value.lastClear == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_LAST_CLEAR)) obj.add(SERIALIZED_NAME_LAST_CLEAR, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_LAST_CLEAR);
+             }
              if (value.message == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_MESSAGE)) obj.add(SERIALIZED_NAME_MESSAGE, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_MESSAGE);
@@ -529,6 +595,10 @@ public class ApiError {
              if (value.requestId == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_REQUEST_ID)) obj.add(SERIALIZED_NAME_REQUEST_ID, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_REQUEST_ID);
+             }
+             if (value.retryAfterSeconds == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_RETRY_AFTER_SECONDS)) obj.add(SERIALIZED_NAME_RETRY_AFTER_SECONDS, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_RETRY_AFTER_SECONDS);
              }
              if (value.statusCode == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_STATUS_CODE)) obj.add(SERIALIZED_NAME_STATUS_CODE, com.google.gson.JsonNull.INSTANCE);

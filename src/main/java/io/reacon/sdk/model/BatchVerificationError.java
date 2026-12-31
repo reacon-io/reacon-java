@@ -19,6 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import io.reacon.sdk.model.LastClearResult;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
@@ -59,8 +60,10 @@ public class BatchVerificationError {
   public boolean isFieldSet(String wireName) {
     switch (wireName) {
       case SERIALIZED_NAME_CODE: return reaconPresentFields.contains(SERIALIZED_NAME_CODE) || this.code != null;
+      case SERIALIZED_NAME_LAST_CLEAR: return reaconPresentFields.contains(SERIALIZED_NAME_LAST_CLEAR) || this.lastClear != null;
       case SERIALIZED_NAME_MESSAGE: return reaconPresentFields.contains(SERIALIZED_NAME_MESSAGE) || this.message != null;
       case SERIALIZED_NAME_REMAINING_CREDITS: return reaconPresentFields.contains(SERIALIZED_NAME_REMAINING_CREDITS) || this.remainingCredits != null;
+      case SERIALIZED_NAME_RETRY_AFTER_SECONDS: return reaconPresentFields.contains(SERIALIZED_NAME_RETRY_AFTER_SECONDS) || this.retryAfterSeconds != null;
       case SERIALIZED_NAME_UPDATED_AT: return reaconPresentFields.contains(SERIALIZED_NAME_UPDATED_AT) || this.updatedAt != null;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
     }
@@ -71,8 +74,10 @@ public class BatchVerificationError {
     if (openapiRequiredFields.contains(wireName)) throw new IllegalArgumentException("Required wire property: " + wireName);
     switch (wireName) {
       case SERIALIZED_NAME_CODE: this.code = null; break;
+      case SERIALIZED_NAME_LAST_CLEAR: this.lastClear = null; break;
       case SERIALIZED_NAME_MESSAGE: this.message = null; break;
       case SERIALIZED_NAME_REMAINING_CREDITS: this.remainingCredits = null; break;
+      case SERIALIZED_NAME_RETRY_AFTER_SECONDS: this.retryAfterSeconds = null; break;
       case SERIALIZED_NAME_UPDATED_AT: this.updatedAt = null; break;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
     }
@@ -84,6 +89,11 @@ public class BatchVerificationError {
   @javax.annotation.Nonnull
   private String code;
 
+  public static final String SERIALIZED_NAME_LAST_CLEAR = "lastClear";
+  @SerializedName(SERIALIZED_NAME_LAST_CLEAR)
+  @javax.annotation.Nullable
+  private LastClearResult lastClear;
+
   public static final String SERIALIZED_NAME_MESSAGE = "message";
   @SerializedName(SERIALIZED_NAME_MESSAGE)
   @javax.annotation.Nonnull
@@ -93,6 +103,11 @@ public class BatchVerificationError {
   @SerializedName(SERIALIZED_NAME_REMAINING_CREDITS)
   @javax.annotation.Nullable
   private BigDecimal remainingCredits;
+
+  public static final String SERIALIZED_NAME_RETRY_AFTER_SECONDS = "retryAfterSeconds";
+  @SerializedName(SERIALIZED_NAME_RETRY_AFTER_SECONDS)
+  @javax.annotation.Nullable
+  private Integer retryAfterSeconds;
 
   public static final String SERIALIZED_NAME_UPDATED_AT = "updatedAt";
   @SerializedName(SERIALIZED_NAME_UPDATED_AT)
@@ -120,6 +135,27 @@ public class BatchVerificationError {
   public void setCode(@javax.annotation.Nonnull String code) {
     this.code = code;
     this.reaconPresentFields.add(SERIALIZED_NAME_CODE);
+  }
+
+
+  public BatchVerificationError lastClear(@javax.annotation.Nullable LastClearResult lastClear) {
+    this.lastClear = lastClear;
+    this.reaconPresentFields.add(SERIALIZED_NAME_LAST_CLEAR);
+    return this;
+  }
+
+  /**
+   * Get lastClear
+   * @return lastClear
+   */
+  @javax.annotation.Nullable
+  public LastClearResult getLastClear() {
+    return lastClear;
+  }
+
+  public void setLastClear(@javax.annotation.Nullable LastClearResult lastClear) {
+    this.lastClear = lastClear;
+    this.reaconPresentFields.add(SERIALIZED_NAME_LAST_CLEAR);
   }
 
 
@@ -162,6 +198,28 @@ public class BatchVerificationError {
   public void setRemainingCredits(@javax.annotation.Nullable BigDecimal remainingCredits) {
     this.remainingCredits = remainingCredits;
     this.reaconPresentFields.add(SERIALIZED_NAME_REMAINING_CREDITS);
+  }
+
+
+  public BatchVerificationError retryAfterSeconds(@javax.annotation.Nullable Integer retryAfterSeconds) {
+    this.retryAfterSeconds = retryAfterSeconds;
+    this.reaconPresentFields.add(SERIALIZED_NAME_RETRY_AFTER_SECONDS);
+    return this;
+  }
+
+  /**
+   * Seconds to wait before sending the request again; the same as the Retry-After header.
+   * minimum: 1
+   * @return retryAfterSeconds
+   */
+  @javax.annotation.Nullable
+  public Integer getRetryAfterSeconds() {
+    return retryAfterSeconds;
+  }
+
+  public void setRetryAfterSeconds(@javax.annotation.Nullable Integer retryAfterSeconds) {
+    this.retryAfterSeconds = retryAfterSeconds;
+    this.reaconPresentFields.add(SERIALIZED_NAME_RETRY_AFTER_SECONDS);
   }
 
 
@@ -241,15 +299,17 @@ public class BatchVerificationError {
     }
     BatchVerificationError batchVerificationError = (BatchVerificationError) o;
     return Objects.equals(this.code, batchVerificationError.code) &&
+        Objects.equals(this.lastClear, batchVerificationError.lastClear) &&
         Objects.equals(this.message, batchVerificationError.message) &&
         Objects.equals(this.remainingCredits, batchVerificationError.remainingCredits) &&
+        Objects.equals(this.retryAfterSeconds, batchVerificationError.retryAfterSeconds) &&
         Objects.equals(this.updatedAt, batchVerificationError.updatedAt)&&
         Objects.equals(this.additionalProperties, batchVerificationError.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, message, remainingCredits, updatedAt, additionalProperties);
+    return Objects.hash(code, lastClear, message, remainingCredits, retryAfterSeconds, updatedAt, additionalProperties);
   }
 
   @Override
@@ -257,8 +317,10 @@ public class BatchVerificationError {
     StringBuilder sb = new StringBuilder();
     sb.append("class BatchVerificationError {\n");
     sb.append("    code: ").append(toIndentedString(code)).append("\n");
+    sb.append("    lastClear: ").append(toIndentedString(lastClear)).append("\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("    remainingCredits: ").append(toIndentedString(remainingCredits)).append("\n");
+    sb.append("    retryAfterSeconds: ").append(toIndentedString(retryAfterSeconds)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -279,7 +341,7 @@ public class BatchVerificationError {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("code", "message", "remainingCredits", "updatedAt"));
+    openapiFields = new HashSet<String>(Arrays.asList("code", "lastClear", "message", "remainingCredits", "retryAfterSeconds", "updatedAt"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("code", "message", "updatedAt"));
@@ -332,6 +394,10 @@ public class BatchVerificationError {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_CODE)) obj.add(SERIALIZED_NAME_CODE, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_CODE);
              }
+             if (value.lastClear == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_LAST_CLEAR)) obj.add(SERIALIZED_NAME_LAST_CLEAR, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_LAST_CLEAR);
+             }
              if (value.message == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_MESSAGE)) obj.add(SERIALIZED_NAME_MESSAGE, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_MESSAGE);
@@ -339,6 +405,10 @@ public class BatchVerificationError {
              if (value.remainingCredits == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_REMAINING_CREDITS)) obj.add(SERIALIZED_NAME_REMAINING_CREDITS, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_REMAINING_CREDITS);
+             }
+             if (value.retryAfterSeconds == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_RETRY_AFTER_SECONDS)) obj.add(SERIALIZED_NAME_RETRY_AFTER_SECONDS, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_RETRY_AFTER_SECONDS);
              }
              if (value.updatedAt == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_UPDATED_AT)) obj.add(SERIALIZED_NAME_UPDATED_AT, com.google.gson.JsonNull.INSTANCE);

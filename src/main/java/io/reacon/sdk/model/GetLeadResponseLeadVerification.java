@@ -21,7 +21,9 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.time.OffsetDateTime;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -59,6 +61,7 @@ public class GetLeadResponseLeadVerification {
     switch (wireName) {
       case SERIALIZED_NAME_CONFIDENCE_SCORE: return reaconPresentFields.contains(SERIALIZED_NAME_CONFIDENCE_SCORE) || this.confidenceScore != null;
       case SERIALIZED_NAME_STATUS: return reaconPresentFields.contains(SERIALIZED_NAME_STATUS) || this.status != null;
+      case SERIALIZED_NAME_VERIFIED_AT: return reaconPresentFields.contains(SERIALIZED_NAME_VERIFIED_AT) || this.verifiedAt != null;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
     }
   }
@@ -69,6 +72,7 @@ public class GetLeadResponseLeadVerification {
     switch (wireName) {
       case SERIALIZED_NAME_CONFIDENCE_SCORE: this.confidenceScore = null; break;
       case SERIALIZED_NAME_STATUS: this.status = null; break;
+      case SERIALIZED_NAME_VERIFIED_AT: this.verifiedAt = null; break;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
     }
     reaconPresentFields.remove(wireName);
@@ -83,6 +87,11 @@ public class GetLeadResponseLeadVerification {
   @SerializedName(SERIALIZED_NAME_STATUS)
   @javax.annotation.Nullable
   private String status;
+
+  public static final String SERIALIZED_NAME_VERIFIED_AT = "verified_at";
+  @SerializedName(SERIALIZED_NAME_VERIFIED_AT)
+  @javax.annotation.Nullable
+  private OffsetDateTime verifiedAt;
 
   public GetLeadResponseLeadVerification() {
   }
@@ -126,6 +135,27 @@ public class GetLeadResponseLeadVerification {
   public void setStatus(@javax.annotation.Nullable String status) {
     this.status = status;
     this.reaconPresentFields.add(SERIALIZED_NAME_STATUS);
+  }
+
+
+  public GetLeadResponseLeadVerification verifiedAt(@javax.annotation.Nullable OffsetDateTime verifiedAt) {
+    this.verifiedAt = verifiedAt;
+    this.reaconPresentFields.add(SERIALIZED_NAME_VERIFIED_AT);
+    return this;
+  }
+
+  /**
+   * Get verifiedAt
+   * @return verifiedAt
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getVerifiedAt() {
+    return verifiedAt;
+  }
+
+  public void setVerifiedAt(@javax.annotation.Nullable OffsetDateTime verifiedAt) {
+    this.verifiedAt = verifiedAt;
+    this.reaconPresentFields.add(SERIALIZED_NAME_VERIFIED_AT);
   }
 
   /**
@@ -184,13 +214,25 @@ public class GetLeadResponseLeadVerification {
     }
     GetLeadResponseLeadVerification getLeadResponseLeadVerification = (GetLeadResponseLeadVerification) o;
     return Objects.equals(this.confidenceScore, getLeadResponseLeadVerification.confidenceScore) &&
-        Objects.equals(this.status, getLeadResponseLeadVerification.status)&&
+        Objects.equals(this.status, getLeadResponseLeadVerification.status) &&
+        Objects.equals(this.verifiedAt, getLeadResponseLeadVerification.verifiedAt)&&
         Objects.equals(this.additionalProperties, getLeadResponseLeadVerification.additionalProperties);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(confidenceScore, status, additionalProperties);
+    return Objects.hash(confidenceScore, status, verifiedAt, additionalProperties);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -199,6 +241,7 @@ public class GetLeadResponseLeadVerification {
     sb.append("class GetLeadResponseLeadVerification {\n");
     sb.append("    confidenceScore: ").append(toIndentedString(confidenceScore)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    verifiedAt: ").append(toIndentedString(verifiedAt)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -218,7 +261,7 @@ public class GetLeadResponseLeadVerification {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("confidence_score", "status"));
+    openapiFields = new HashSet<String>(Arrays.asList("confidence_score", "status", "verified_at"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("confidence_score", "status"));
@@ -271,6 +314,10 @@ public class GetLeadResponseLeadVerification {
              if (value.status == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_STATUS)) obj.add(SERIALIZED_NAME_STATUS, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_STATUS);
+             }
+             if (value.verifiedAt == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_VERIFIED_AT)) obj.add(SERIALIZED_NAME_VERIFIED_AT, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_VERIFIED_AT);
              }
              obj.remove("additionalProperties");
              // serialize additional properties

@@ -19,6 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import io.reacon.sdk.model.LastClearResult;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
@@ -60,7 +61,9 @@ public class VerificationStreamError {
     switch (wireName) {
       case SERIALIZED_NAME_CODE: return reaconPresentFields.contains(SERIALIZED_NAME_CODE) || this.code != null;
       case SERIALIZED_NAME_ERROR: return reaconPresentFields.contains(SERIALIZED_NAME_ERROR) || this.error != null;
+      case SERIALIZED_NAME_LAST_CLEAR: return reaconPresentFields.contains(SERIALIZED_NAME_LAST_CLEAR) || this.lastClear != null;
       case SERIALIZED_NAME_REMAINING_CREDITS: return reaconPresentFields.contains(SERIALIZED_NAME_REMAINING_CREDITS) || this.remainingCredits != null;
+      case SERIALIZED_NAME_RETRY_AFTER_SECONDS: return reaconPresentFields.contains(SERIALIZED_NAME_RETRY_AFTER_SECONDS) || this.retryAfterSeconds != null;
       case SERIALIZED_NAME_STATUS: return reaconPresentFields.contains(SERIALIZED_NAME_STATUS) || this.status != null;
       case SERIALIZED_NAME_UPDATED_AT: return reaconPresentFields.contains(SERIALIZED_NAME_UPDATED_AT) || this.updatedAt != null;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
@@ -73,7 +76,9 @@ public class VerificationStreamError {
     switch (wireName) {
       case SERIALIZED_NAME_CODE: this.code = null; break;
       case SERIALIZED_NAME_ERROR: this.error = null; break;
+      case SERIALIZED_NAME_LAST_CLEAR: this.lastClear = null; break;
       case SERIALIZED_NAME_REMAINING_CREDITS: this.remainingCredits = null; break;
+      case SERIALIZED_NAME_RETRY_AFTER_SECONDS: this.retryAfterSeconds = null; break;
       case SERIALIZED_NAME_STATUS: this.status = null; break;
       case SERIALIZED_NAME_UPDATED_AT: this.updatedAt = null; break;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
@@ -91,10 +96,20 @@ public class VerificationStreamError {
   @javax.annotation.Nonnull
   private String error;
 
+  public static final String SERIALIZED_NAME_LAST_CLEAR = "lastClear";
+  @SerializedName(SERIALIZED_NAME_LAST_CLEAR)
+  @javax.annotation.Nullable
+  private LastClearResult lastClear;
+
   public static final String SERIALIZED_NAME_REMAINING_CREDITS = "remainingCredits";
   @SerializedName(SERIALIZED_NAME_REMAINING_CREDITS)
   @javax.annotation.Nullable
   private BigDecimal remainingCredits;
+
+  public static final String SERIALIZED_NAME_RETRY_AFTER_SECONDS = "retryAfterSeconds";
+  @SerializedName(SERIALIZED_NAME_RETRY_AFTER_SECONDS)
+  @javax.annotation.Nullable
+  private Integer retryAfterSeconds;
 
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
@@ -151,6 +166,27 @@ public class VerificationStreamError {
   }
 
 
+  public VerificationStreamError lastClear(@javax.annotation.Nullable LastClearResult lastClear) {
+    this.lastClear = lastClear;
+    this.reaconPresentFields.add(SERIALIZED_NAME_LAST_CLEAR);
+    return this;
+  }
+
+  /**
+   * Get lastClear
+   * @return lastClear
+   */
+  @javax.annotation.Nullable
+  public LastClearResult getLastClear() {
+    return lastClear;
+  }
+
+  public void setLastClear(@javax.annotation.Nullable LastClearResult lastClear) {
+    this.lastClear = lastClear;
+    this.reaconPresentFields.add(SERIALIZED_NAME_LAST_CLEAR);
+  }
+
+
   public VerificationStreamError remainingCredits(@javax.annotation.Nullable BigDecimal remainingCredits) {
     this.remainingCredits = remainingCredits;
     this.reaconPresentFields.add(SERIALIZED_NAME_REMAINING_CREDITS);
@@ -169,6 +205,28 @@ public class VerificationStreamError {
   public void setRemainingCredits(@javax.annotation.Nullable BigDecimal remainingCredits) {
     this.remainingCredits = remainingCredits;
     this.reaconPresentFields.add(SERIALIZED_NAME_REMAINING_CREDITS);
+  }
+
+
+  public VerificationStreamError retryAfterSeconds(@javax.annotation.Nullable Integer retryAfterSeconds) {
+    this.retryAfterSeconds = retryAfterSeconds;
+    this.reaconPresentFields.add(SERIALIZED_NAME_RETRY_AFTER_SECONDS);
+    return this;
+  }
+
+  /**
+   * Seconds to wait before sending the request again; the same as the Retry-After header.
+   * minimum: 1
+   * @return retryAfterSeconds
+   */
+  @javax.annotation.Nullable
+  public Integer getRetryAfterSeconds() {
+    return retryAfterSeconds;
+  }
+
+  public void setRetryAfterSeconds(@javax.annotation.Nullable Integer retryAfterSeconds) {
+    this.retryAfterSeconds = retryAfterSeconds;
+    this.reaconPresentFields.add(SERIALIZED_NAME_RETRY_AFTER_SECONDS);
   }
 
 
@@ -270,7 +328,9 @@ public class VerificationStreamError {
     VerificationStreamError verificationStreamError = (VerificationStreamError) o;
     return Objects.equals(this.code, verificationStreamError.code) &&
         Objects.equals(this.error, verificationStreamError.error) &&
+        Objects.equals(this.lastClear, verificationStreamError.lastClear) &&
         Objects.equals(this.remainingCredits, verificationStreamError.remainingCredits) &&
+        Objects.equals(this.retryAfterSeconds, verificationStreamError.retryAfterSeconds) &&
         Objects.equals(this.status, verificationStreamError.status) &&
         Objects.equals(this.updatedAt, verificationStreamError.updatedAt)&&
         Objects.equals(this.additionalProperties, verificationStreamError.additionalProperties);
@@ -278,7 +338,7 @@ public class VerificationStreamError {
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, error, remainingCredits, status, updatedAt, additionalProperties);
+    return Objects.hash(code, error, lastClear, remainingCredits, retryAfterSeconds, status, updatedAt, additionalProperties);
   }
 
   @Override
@@ -287,7 +347,9 @@ public class VerificationStreamError {
     sb.append("class VerificationStreamError {\n");
     sb.append("    code: ").append(toIndentedString(code)).append("\n");
     sb.append("    error: ").append(toIndentedString(error)).append("\n");
+    sb.append("    lastClear: ").append(toIndentedString(lastClear)).append("\n");
     sb.append("    remainingCredits: ").append(toIndentedString(remainingCredits)).append("\n");
+    sb.append("    retryAfterSeconds: ").append(toIndentedString(retryAfterSeconds)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -309,7 +371,7 @@ public class VerificationStreamError {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("code", "error", "remainingCredits", "status", "updatedAt"));
+    openapiFields = new HashSet<String>(Arrays.asList("code", "error", "lastClear", "remainingCredits", "retryAfterSeconds", "status", "updatedAt"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("code", "error", "updatedAt"));
@@ -366,9 +428,17 @@ public class VerificationStreamError {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_ERROR)) obj.add(SERIALIZED_NAME_ERROR, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_ERROR);
              }
+             if (value.lastClear == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_LAST_CLEAR)) obj.add(SERIALIZED_NAME_LAST_CLEAR, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_LAST_CLEAR);
+             }
              if (value.remainingCredits == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_REMAINING_CREDITS)) obj.add(SERIALIZED_NAME_REMAINING_CREDITS, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_REMAINING_CREDITS);
+             }
+             if (value.retryAfterSeconds == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_RETRY_AFTER_SECONDS)) obj.add(SERIALIZED_NAME_RETRY_AFTER_SECONDS, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_RETRY_AFTER_SECONDS);
              }
              if (value.status == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_STATUS)) obj.add(SERIALIZED_NAME_STATUS, com.google.gson.JsonNull.INSTANCE);

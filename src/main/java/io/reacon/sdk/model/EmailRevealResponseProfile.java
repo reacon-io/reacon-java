@@ -73,6 +73,7 @@ public class EmailRevealResponseProfile {
       case SERIALIZED_NAME_POSITION: return reaconPresentFields.contains(SERIALIZED_NAME_POSITION) || this.position != null;
       case SERIALIZED_NAME_SCORE: return reaconPresentFields.contains(SERIALIZED_NAME_SCORE) || this.score != null;
       case SERIALIZED_NAME_STATUS: return reaconPresentFields.contains(SERIALIZED_NAME_STATUS) || this.status != null;
+      case SERIALIZED_NAME_STATUS_CHECKED_AT: return reaconPresentFields.contains(SERIALIZED_NAME_STATUS_CHECKED_AT) || this.statusCheckedAt != null;
       case SERIALIZED_NAME_UPDATED_AT: return reaconPresentFields.contains(SERIALIZED_NAME_UPDATED_AT) || this.updatedAt != null;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
     }
@@ -97,6 +98,7 @@ public class EmailRevealResponseProfile {
       case SERIALIZED_NAME_POSITION: this.position = null; break;
       case SERIALIZED_NAME_SCORE: this.score = null; break;
       case SERIALIZED_NAME_STATUS: this.status = null; break;
+      case SERIALIZED_NAME_STATUS_CHECKED_AT: this.statusCheckedAt = null; break;
       case SERIALIZED_NAME_UPDATED_AT: this.updatedAt = null; break;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
     }
@@ -177,6 +179,11 @@ public class EmailRevealResponseProfile {
   @SerializedName(SERIALIZED_NAME_STATUS)
   @javax.annotation.Nonnull
   private String status;
+
+  public static final String SERIALIZED_NAME_STATUS_CHECKED_AT = "status_checked_at";
+  @SerializedName(SERIALIZED_NAME_STATUS_CHECKED_AT)
+  @javax.annotation.Nullable
+  private String statusCheckedAt;
 
   public static final String SERIALIZED_NAME_UPDATED_AT = "updated_at";
   @SerializedName(SERIALIZED_NAME_UPDATED_AT)
@@ -501,6 +508,27 @@ public class EmailRevealResponseProfile {
   }
 
 
+  public EmailRevealResponseProfile statusCheckedAt(@javax.annotation.Nullable String statusCheckedAt) {
+    this.statusCheckedAt = statusCheckedAt;
+    this.reaconPresentFields.add(SERIALIZED_NAME_STATUS_CHECKED_AT);
+    return this;
+  }
+
+  /**
+   * Get statusCheckedAt
+   * @return statusCheckedAt
+   */
+  @javax.annotation.Nullable
+  public String getStatusCheckedAt() {
+    return statusCheckedAt;
+  }
+
+  public void setStatusCheckedAt(@javax.annotation.Nullable String statusCheckedAt) {
+    this.statusCheckedAt = statusCheckedAt;
+    this.reaconPresentFields.add(SERIALIZED_NAME_STATUS_CHECKED_AT);
+  }
+
+
   public EmailRevealResponseProfile updatedAt(@javax.annotation.Nullable String updatedAt) {
     this.updatedAt = updatedAt;
     this.reaconPresentFields.add(SERIALIZED_NAME_UPDATED_AT);
@@ -591,6 +619,7 @@ public class EmailRevealResponseProfile {
         Objects.equals(this.position, emailRevealResponseProfile.position) &&
         Objects.equals(this.score, emailRevealResponseProfile.score) &&
         Objects.equals(this.status, emailRevealResponseProfile.status) &&
+        Objects.equals(this.statusCheckedAt, emailRevealResponseProfile.statusCheckedAt) &&
         Objects.equals(this.updatedAt, emailRevealResponseProfile.updatedAt)&&
         Objects.equals(this.additionalProperties, emailRevealResponseProfile.additionalProperties);
   }
@@ -601,7 +630,7 @@ public class EmailRevealResponseProfile {
 
   @Override
   public int hashCode() {
-    return Objects.hash(activeSources, category, createdAt, domain, email, firstName, firstSeen, fullName, id, lastName, lastSeen, linkedin, position, score, status, updatedAt, additionalProperties);
+    return Objects.hash(activeSources, category, createdAt, domain, email, firstName, firstSeen, fullName, id, lastName, lastSeen, linkedin, position, score, status, statusCheckedAt, updatedAt, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -630,6 +659,7 @@ public class EmailRevealResponseProfile {
     sb.append("    position: ").append(toIndentedString(position)).append("\n");
     sb.append("    score: ").append(toIndentedString(score)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    statusCheckedAt: ").append(toIndentedString(statusCheckedAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -650,7 +680,7 @@ public class EmailRevealResponseProfile {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("active_sources", "category", "created_at", "domain", "email", "first_name", "first_seen", "full_name", "id", "last_name", "last_seen", "linkedin", "position", "score", "status", "updated_at"));
+    openapiFields = new HashSet<String>(Arrays.asList("active_sources", "category", "created_at", "domain", "email", "first_name", "first_seen", "full_name", "id", "last_name", "last_seen", "linkedin", "position", "score", "status", "status_checked_at", "updated_at"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("domain", "email", "first_seen", "id", "last_seen", "score", "status"));
@@ -714,6 +744,9 @@ public class EmailRevealResponseProfile {
       }
       if (!jsonObj.get("status").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));
+      }
+      if ((jsonObj.get("status_checked_at") != null && !jsonObj.get("status_checked_at").isJsonNull()) && !jsonObj.get("status_checked_at").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `status_checked_at` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status_checked_at").toString()));
       }
       if ((jsonObj.get("updated_at") != null && !jsonObj.get("updated_at").isJsonNull()) && !jsonObj.get("updated_at").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `updated_at` to be a primitive type in the JSON string but got `%s`", jsonObj.get("updated_at").toString()));
@@ -794,6 +827,10 @@ public class EmailRevealResponseProfile {
              if (value.status == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_STATUS)) obj.add(SERIALIZED_NAME_STATUS, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_STATUS);
+             }
+             if (value.statusCheckedAt == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_STATUS_CHECKED_AT)) obj.add(SERIALIZED_NAME_STATUS_CHECKED_AT, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_STATUS_CHECKED_AT);
              }
              if (value.updatedAt == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_UPDATED_AT)) obj.add(SERIALIZED_NAME_UPDATED_AT, com.google.gson.JsonNull.INSTANCE);

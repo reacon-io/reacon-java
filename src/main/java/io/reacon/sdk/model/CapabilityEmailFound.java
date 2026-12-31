@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.time.OffsetDateTime;
 import java.util.Arrays;
 
 import com.google.gson.Gson;
@@ -57,6 +58,7 @@ public class CapabilityEmailFound {
   /** Whether a wire property was supplied, including an explicit null. */
   public boolean isFieldSet(String wireName) {
     switch (wireName) {
+      case SERIALIZED_NAME_CHECKED_AT: return reaconPresentFields.contains(SERIALIZED_NAME_CHECKED_AT) || this.checkedAt != null;
       case SERIALIZED_NAME_CONFIDENCE: return reaconPresentFields.contains(SERIALIZED_NAME_CONFIDENCE) || this.confidence != null;
       case SERIALIZED_NAME_EMAIL: return reaconPresentFields.contains(SERIALIZED_NAME_EMAIL) || this.email != null;
       case SERIALIZED_NAME_FRESHNESS: return reaconPresentFields.contains(SERIALIZED_NAME_FRESHNESS) || this.freshness != null;
@@ -69,6 +71,7 @@ public class CapabilityEmailFound {
   public void unsetField(String wireName) {
     if (openapiRequiredFields.contains(wireName)) throw new IllegalArgumentException("Required wire property: " + wireName);
     switch (wireName) {
+      case SERIALIZED_NAME_CHECKED_AT: this.checkedAt = null; break;
       case SERIALIZED_NAME_CONFIDENCE: this.confidence = null; break;
       case SERIALIZED_NAME_EMAIL: this.email = null; break;
       case SERIALIZED_NAME_FRESHNESS: this.freshness = null; break;
@@ -77,6 +80,11 @@ public class CapabilityEmailFound {
     }
     reaconPresentFields.remove(wireName);
   }
+
+  public static final String SERIALIZED_NAME_CHECKED_AT = "checkedAt";
+  @SerializedName(SERIALIZED_NAME_CHECKED_AT)
+  @javax.annotation.Nullable
+  private OffsetDateTime checkedAt;
 
   public static final String SERIALIZED_NAME_CONFIDENCE = "confidence";
   @SerializedName(SERIALIZED_NAME_CONFIDENCE)
@@ -100,6 +108,27 @@ public class CapabilityEmailFound {
 
   public CapabilityEmailFound() {
   }
+
+  public CapabilityEmailFound checkedAt(@javax.annotation.Nullable OffsetDateTime checkedAt) {
+    this.checkedAt = checkedAt;
+    this.reaconPresentFields.add(SERIALIZED_NAME_CHECKED_AT);
+    return this;
+  }
+
+  /**
+   * The day of the check behind the status, as midnight UTC. Missing when it is not known.
+   * @return checkedAt
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getCheckedAt() {
+    return checkedAt;
+  }
+
+  public void setCheckedAt(@javax.annotation.Nullable OffsetDateTime checkedAt) {
+    this.checkedAt = checkedAt;
+    this.reaconPresentFields.add(SERIALIZED_NAME_CHECKED_AT);
+  }
+
 
   public CapabilityEmailFound confidence(@javax.annotation.Nonnull BigDecimal confidence) {
     this.confidence = confidence;
@@ -239,7 +268,8 @@ public class CapabilityEmailFound {
       return false;
     }
     CapabilityEmailFound capabilityEmailFound = (CapabilityEmailFound) o;
-    return Objects.equals(this.confidence, capabilityEmailFound.confidence) &&
+    return Objects.equals(this.checkedAt, capabilityEmailFound.checkedAt) &&
+        Objects.equals(this.confidence, capabilityEmailFound.confidence) &&
         Objects.equals(this.email, capabilityEmailFound.email) &&
         Objects.equals(this.freshness, capabilityEmailFound.freshness) &&
         Objects.equals(this.status, capabilityEmailFound.status)&&
@@ -248,13 +278,14 @@ public class CapabilityEmailFound {
 
   @Override
   public int hashCode() {
-    return Objects.hash(confidence, email, freshness, status, additionalProperties);
+    return Objects.hash(checkedAt, confidence, email, freshness, status, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CapabilityEmailFound {\n");
+    sb.append("    checkedAt: ").append(toIndentedString(checkedAt)).append("\n");
     sb.append("    confidence: ").append(toIndentedString(confidence)).append("\n");
     sb.append("    email: ").append(toIndentedString(email)).append("\n");
     sb.append("    freshness: ").append(toIndentedString(freshness)).append("\n");
@@ -278,7 +309,7 @@ public class CapabilityEmailFound {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("confidence", "email", "freshness", "status"));
+    openapiFields = new HashSet<String>(Arrays.asList("checkedAt", "confidence", "email", "freshness", "status"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("confidence", "email", "freshness", "status"));
@@ -330,6 +361,10 @@ public class CapabilityEmailFound {
            @Override
            public void write(JsonWriter out, CapabilityEmailFound value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
+             if (value.checkedAt == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_CHECKED_AT)) obj.add(SERIALIZED_NAME_CHECKED_AT, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_CHECKED_AT);
+             }
              if (value.confidence == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_CONFIDENCE)) obj.add(SERIALIZED_NAME_CONFIDENCE, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_CONFIDENCE);
