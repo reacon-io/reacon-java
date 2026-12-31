@@ -20,6 +20,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.reacon.sdk.model.DomainCompanyContextCompany;
+import io.reacon.sdk.model.InsightAccounts;
 import java.io.IOException;
 import java.util.Arrays;
 
@@ -57,6 +58,7 @@ public class DomainCompanyContext {
   /** Whether a wire property was supplied, including an explicit null. */
   public boolean isFieldSet(String wireName) {
     switch (wireName) {
+      case SERIALIZED_NAME_ACCOUNTS: return reaconPresentFields.contains(SERIALIZED_NAME_ACCOUNTS) || this.accounts != null;
       case SERIALIZED_NAME_COMPANY: return reaconPresentFields.contains(SERIALIZED_NAME_COMPANY) || this.company != null;
       case SERIALIZED_NAME_DOMAIN: return reaconPresentFields.contains(SERIALIZED_NAME_DOMAIN) || this.domain != null;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
@@ -67,12 +69,18 @@ public class DomainCompanyContext {
   public void unsetField(String wireName) {
     if (openapiRequiredFields.contains(wireName)) throw new IllegalArgumentException("Required wire property: " + wireName);
     switch (wireName) {
+      case SERIALIZED_NAME_ACCOUNTS: this.accounts = null; break;
       case SERIALIZED_NAME_COMPANY: this.company = null; break;
       case SERIALIZED_NAME_DOMAIN: this.domain = null; break;
       default: throw new IllegalArgumentException("Unknown wire property: " + wireName);
     }
     reaconPresentFields.remove(wireName);
   }
+
+  public static final String SERIALIZED_NAME_ACCOUNTS = "accounts";
+  @SerializedName(SERIALIZED_NAME_ACCOUNTS)
+  @javax.annotation.Nullable
+  private InsightAccounts accounts;
 
   public static final String SERIALIZED_NAME_COMPANY = "company";
   @SerializedName(SERIALIZED_NAME_COMPANY)
@@ -86,6 +94,27 @@ public class DomainCompanyContext {
 
   public DomainCompanyContext() {
   }
+
+  public DomainCompanyContext accounts(@javax.annotation.Nullable InsightAccounts accounts) {
+    this.accounts = accounts;
+    this.reaconPresentFields.add(SERIALIZED_NAME_ACCOUNTS);
+    return this;
+  }
+
+  /**
+   * Get accounts
+   * @return accounts
+   */
+  @javax.annotation.Nullable
+  public InsightAccounts getAccounts() {
+    return accounts;
+  }
+
+  public void setAccounts(@javax.annotation.Nullable InsightAccounts accounts) {
+    this.accounts = accounts;
+    this.reaconPresentFields.add(SERIALIZED_NAME_ACCOUNTS);
+  }
+
 
   public DomainCompanyContext company(@javax.annotation.Nullable DomainCompanyContextCompany company) {
     this.company = company;
@@ -183,20 +212,22 @@ public class DomainCompanyContext {
       return false;
     }
     DomainCompanyContext domainCompanyContext = (DomainCompanyContext) o;
-    return Objects.equals(this.company, domainCompanyContext.company) &&
+    return Objects.equals(this.accounts, domainCompanyContext.accounts) &&
+        Objects.equals(this.company, domainCompanyContext.company) &&
         Objects.equals(this.domain, domainCompanyContext.domain)&&
         Objects.equals(this.additionalProperties, domainCompanyContext.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(company, domain, additionalProperties);
+    return Objects.hash(accounts, company, domain, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class DomainCompanyContext {\n");
+    sb.append("    accounts: ").append(toIndentedString(accounts)).append("\n");
     sb.append("    company: ").append(toIndentedString(company)).append("\n");
     sb.append("    domain: ").append(toIndentedString(domain)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -218,7 +249,7 @@ public class DomainCompanyContext {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("company", "domain"));
+    openapiFields = new HashSet<String>(Arrays.asList("accounts", "company", "domain"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("company", "domain"));
@@ -264,6 +295,10 @@ public class DomainCompanyContext {
            @Override
            public void write(JsonWriter out, DomainCompanyContext value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
+             if (value.accounts == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_ACCOUNTS)) obj.add(SERIALIZED_NAME_ACCOUNTS, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_ACCOUNTS);
+             }
              if (value.company == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_COMPANY)) obj.add(SERIALIZED_NAME_COMPANY, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_COMPANY);

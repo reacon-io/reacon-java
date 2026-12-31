@@ -270,7 +270,7 @@ public class DomainsApi {
 
     /**
      * Get company context for a domain
-     * Returns the normalized company context and up to ten jobs. company is null when no company context exists.
+     * Returns the normalized company context and up to ten jobs. company is null when no company context exists. accounts holds the platforms where email addresses of the domain are known to have an account, from the last 30 days, with their groups: never which address. It is given only when enough addresses have one, so that it does not point to a person, and absent otherwise.
      * @param domain  (required)
      * @return DomainCompanyContext
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -294,7 +294,7 @@ public class DomainsApi {
 
     /**
      * Get company context for a domain
-     * Returns the normalized company context and up to ten jobs. company is null when no company context exists.
+     * Returns the normalized company context and up to ten jobs. company is null when no company context exists. accounts holds the platforms where email addresses of the domain are known to have an account, from the last 30 days, with their groups: never which address. It is given only when enough addresses have one, so that it does not point to a person, and absent otherwise.
      * @param domain  (required)
      * @return ApiResponse&lt;DomainCompanyContext&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -319,7 +319,7 @@ public class DomainsApi {
 
     /**
      * Get company context for a domain (asynchronously)
-     * Returns the normalized company context and up to ten jobs. company is null when no company context exists.
+     * Returns the normalized company context and up to ten jobs. company is null when no company context exists. accounts holds the platforms where email addresses of the domain are known to have an account, from the last 30 days, with their groups: never which address. It is given only when enough addresses have one, so that it does not point to a person, and absent otherwise.
      * @param domain  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
