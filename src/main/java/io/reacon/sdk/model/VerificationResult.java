@@ -68,6 +68,7 @@ public class VerificationResult {
       case SERIALIZED_NAME_DISPOSABLE: return reaconPresentFields.contains(SERIALIZED_NAME_DISPOSABLE) || this.disposable != null;
       case SERIALIZED_NAME_DISPOSABLE_CHECKED: return reaconPresentFields.contains(SERIALIZED_NAME_DISPOSABLE_CHECKED) || this.disposableChecked != null;
       case SERIALIZED_NAME_LAST_CLEAR: return reaconPresentFields.contains(SERIALIZED_NAME_LAST_CLEAR) || this.lastClear != null;
+      case SERIALIZED_NAME_MAILBOX_FULL: return reaconPresentFields.contains(SERIALIZED_NAME_MAILBOX_FULL) || this.mailboxFull != null;
       case SERIALIZED_NAME_MX_HOST: return reaconPresentFields.contains(SERIALIZED_NAME_MX_HOST) || this.mxHost != null;
       case SERIALIZED_NAME_RESOLVED_IP: return reaconPresentFields.contains(SERIALIZED_NAME_RESOLVED_IP) || this.resolvedIp != null;
       case SERIALIZED_NAME_SCORE: return reaconPresentFields.contains(SERIALIZED_NAME_SCORE) || this.score != null;
@@ -89,6 +90,7 @@ public class VerificationResult {
       case SERIALIZED_NAME_DISPOSABLE: this.disposable = null; break;
       case SERIALIZED_NAME_DISPOSABLE_CHECKED: this.disposableChecked = null; break;
       case SERIALIZED_NAME_LAST_CLEAR: this.lastClear = null; break;
+      case SERIALIZED_NAME_MAILBOX_FULL: this.mailboxFull = null; break;
       case SERIALIZED_NAME_MX_HOST: this.mxHost = null; break;
       case SERIALIZED_NAME_RESOLVED_IP: this.resolvedIp = null; break;
       case SERIALIZED_NAME_SCORE: this.score = null; break;
@@ -142,6 +144,11 @@ public class VerificationResult {
   @SerializedName(SERIALIZED_NAME_LAST_CLEAR)
   @javax.annotation.Nullable
   private LastClearResult lastClear;
+
+  public static final String SERIALIZED_NAME_MAILBOX_FULL = "mailboxFull";
+  @SerializedName(SERIALIZED_NAME_MAILBOX_FULL)
+  @javax.annotation.Nullable
+  private Boolean mailboxFull;
 
   public static final String SERIALIZED_NAME_MX_HOST = "mxHost";
   @SerializedName(SERIALIZED_NAME_MX_HOST)
@@ -355,6 +362,27 @@ public class VerificationResult {
   }
 
 
+  public VerificationResult mailboxFull(@javax.annotation.Nullable Boolean mailboxFull) {
+    this.mailboxFull = mailboxFull;
+    this.reaconPresentFields.add(SERIALIZED_NAME_MAILBOX_FULL);
+    return this;
+  }
+
+  /**
+   * Sent as true when the mailbox exists but is full: it takes no mail right now. status is then risky and answer is retryable, and the check is free. Try again in a week. Missing means that nothing is known about it.
+   * @return mailboxFull
+   */
+  @javax.annotation.Nullable
+  public Boolean getMailboxFull() {
+    return mailboxFull;
+  }
+
+  public void setMailboxFull(@javax.annotation.Nullable Boolean mailboxFull) {
+    this.mailboxFull = mailboxFull;
+    this.reaconPresentFields.add(SERIALIZED_NAME_MAILBOX_FULL);
+  }
+
+
   public VerificationResult mxHost(@javax.annotation.Nullable String mxHost) {
     this.mxHost = mxHost;
     this.reaconPresentFields.add(SERIALIZED_NAME_MX_HOST);
@@ -502,6 +530,7 @@ public class VerificationResult {
         Objects.equals(this.disposable, verificationResult.disposable) &&
         Objects.equals(this.disposableChecked, verificationResult.disposableChecked) &&
         Objects.equals(this.lastClear, verificationResult.lastClear) &&
+        Objects.equals(this.mailboxFull, verificationResult.mailboxFull) &&
         Objects.equals(this.mxHost, verificationResult.mxHost) &&
         Objects.equals(this.resolvedIp, verificationResult.resolvedIp) &&
         Objects.equals(this.score, verificationResult.score) &&
@@ -511,7 +540,7 @@ public class VerificationResult {
 
   @Override
   public int hashCode() {
-    return Objects.hash(acceptsAll, answer, cached, cachePolicy, catchAll, checkedAt, disposable, disposableChecked, lastClear, mxHost, resolvedIp, score, status, additionalProperties);
+    return Objects.hash(acceptsAll, answer, cached, cachePolicy, catchAll, checkedAt, disposable, disposableChecked, lastClear, mailboxFull, mxHost, resolvedIp, score, status, additionalProperties);
   }
 
   @Override
@@ -527,6 +556,7 @@ public class VerificationResult {
     sb.append("    disposable: ").append(toIndentedString(disposable)).append("\n");
     sb.append("    disposableChecked: ").append(toIndentedString(disposableChecked)).append("\n");
     sb.append("    lastClear: ").append(toIndentedString(lastClear)).append("\n");
+    sb.append("    mailboxFull: ").append(toIndentedString(mailboxFull)).append("\n");
     sb.append("    mxHost: ").append(toIndentedString(mxHost)).append("\n");
     sb.append("    resolvedIp: ").append(toIndentedString(resolvedIp)).append("\n");
     sb.append("    score: ").append(toIndentedString(score)).append("\n");
@@ -550,7 +580,7 @@ public class VerificationResult {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("acceptsAll", "answer", "cached", "cachePolicy", "catchAll", "checkedAt", "disposable", "disposableChecked", "lastClear", "mxHost", "resolvedIp", "score", "status"));
+    openapiFields = new HashSet<String>(Arrays.asList("acceptsAll", "answer", "cached", "cachePolicy", "catchAll", "checkedAt", "disposable", "disposableChecked", "lastClear", "mailboxFull", "mxHost", "resolvedIp", "score", "status"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("acceptsAll", "catchAll", "disposable", "status"));
@@ -643,6 +673,10 @@ public class VerificationResult {
              if (value.lastClear == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_LAST_CLEAR)) obj.add(SERIALIZED_NAME_LAST_CLEAR, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_LAST_CLEAR);
+             }
+             if (value.mailboxFull == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_MAILBOX_FULL)) obj.add(SERIALIZED_NAME_MAILBOX_FULL, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_MAILBOX_FULL);
              }
              if (value.mxHost == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_MX_HOST)) obj.add(SERIALIZED_NAME_MX_HOST, com.google.gson.JsonNull.INSTANCE);
