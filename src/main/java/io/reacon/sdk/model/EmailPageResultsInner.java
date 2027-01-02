@@ -71,6 +71,7 @@ public class EmailPageResultsInner {
       case SERIALIZED_NAME_FULL_NAME: return reaconPresentFields.contains(SERIALIZED_NAME_FULL_NAME) || this.fullName != null;
       case SERIALIZED_NAME_HAS_ACCOUNTS: return reaconPresentFields.contains(SERIALIZED_NAME_HAS_ACCOUNTS) || this.hasAccounts != null;
       case SERIALIZED_NAME_ID: return reaconPresentFields.contains(SERIALIZED_NAME_ID) || this.id != null;
+      case SERIALIZED_NAME_INSIGHTS_OPEN: return reaconPresentFields.contains(SERIALIZED_NAME_INSIGHTS_OPEN) || this.insightsOpen != null;
       case SERIALIZED_NAME_LAST_NAME: return reaconPresentFields.contains(SERIALIZED_NAME_LAST_NAME) || this.lastName != null;
       case SERIALIZED_NAME_LAST_SEEN: return reaconPresentFields.contains(SERIALIZED_NAME_LAST_SEEN) || this.lastSeen != null;
       case SERIALIZED_NAME_LINKEDIN: return reaconPresentFields.contains(SERIALIZED_NAME_LINKEDIN) || this.linkedin != null;
@@ -100,6 +101,7 @@ public class EmailPageResultsInner {
       case SERIALIZED_NAME_FULL_NAME: this.fullName = null; break;
       case SERIALIZED_NAME_HAS_ACCOUNTS: this.hasAccounts = null; break;
       case SERIALIZED_NAME_ID: this.id = null; break;
+      case SERIALIZED_NAME_INSIGHTS_OPEN: this.insightsOpen = null; break;
       case SERIALIZED_NAME_LAST_NAME: this.lastName = null; break;
       case SERIALIZED_NAME_LAST_SEEN: this.lastSeen = null; break;
       case SERIALIZED_NAME_LINKEDIN: this.linkedin = null; break;
@@ -165,6 +167,11 @@ public class EmailPageResultsInner {
   @SerializedName(SERIALIZED_NAME_ID)
   @javax.annotation.Nonnull
   private String id;
+
+  public static final String SERIALIZED_NAME_INSIGHTS_OPEN = "insights_open";
+  @SerializedName(SERIALIZED_NAME_INSIGHTS_OPEN)
+  @javax.annotation.Nullable
+  private Boolean insightsOpen;
 
   public static final String SERIALIZED_NAME_LAST_NAME = "last_name";
   @SerializedName(SERIALIZED_NAME_LAST_NAME)
@@ -443,6 +450,27 @@ public class EmailPageResultsInner {
   public void setId(@javax.annotation.Nonnull String id) {
     this.id = id;
     this.reaconPresentFields.add(SERIALIZED_NAME_ID);
+  }
+
+
+  public EmailPageResultsInner insightsOpen(@javax.annotation.Nullable Boolean insightsOpen) {
+    this.insightsOpen = insightsOpen;
+    this.reaconPresentFields.add(SERIALIZED_NAME_INSIGHTS_OPEN);
+    return this;
+  }
+
+  /**
+   * Whether your team has Web insights of this email open: asking for them again takes no credits. It says nothing about other teams.
+   * @return insightsOpen
+   */
+  @javax.annotation.Nullable
+  public Boolean getInsightsOpen() {
+    return insightsOpen;
+  }
+
+  public void setInsightsOpen(@javax.annotation.Nullable Boolean insightsOpen) {
+    this.insightsOpen = insightsOpen;
+    this.reaconPresentFields.add(SERIALIZED_NAME_INSIGHTS_OPEN);
   }
 
 
@@ -795,6 +823,7 @@ public class EmailPageResultsInner {
         Objects.equals(this.fullName, emailPageResultsInner.fullName) &&
         Objects.equals(this.hasAccounts, emailPageResultsInner.hasAccounts) &&
         Objects.equals(this.id, emailPageResultsInner.id) &&
+        Objects.equals(this.insightsOpen, emailPageResultsInner.insightsOpen) &&
         Objects.equals(this.lastName, emailPageResultsInner.lastName) &&
         Objects.equals(this.lastSeen, emailPageResultsInner.lastSeen) &&
         Objects.equals(this.linkedin, emailPageResultsInner.linkedin) &&
@@ -817,7 +846,7 @@ public class EmailPageResultsInner {
 
   @Override
   public int hashCode() {
-    return Objects.hash(activeSources, category, createdAt, domain, email, firstName, firstSeen, fullName, hasAccounts, id, lastName, lastSeen, linkedin, linkedinKnown, position, positionKnown, revealed, score, sources, sourcesNextCursor, status, statusCheckedAt, updatedAt, additionalProperties);
+    return Objects.hash(activeSources, category, createdAt, domain, email, firstName, firstSeen, fullName, hasAccounts, id, insightsOpen, lastName, lastSeen, linkedin, linkedinKnown, position, positionKnown, revealed, score, sources, sourcesNextCursor, status, statusCheckedAt, updatedAt, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -841,6 +870,7 @@ public class EmailPageResultsInner {
     sb.append("    fullName: ").append(toIndentedString(fullName)).append("\n");
     sb.append("    hasAccounts: ").append(toIndentedString(hasAccounts)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    insightsOpen: ").append(toIndentedString(insightsOpen)).append("\n");
     sb.append("    lastName: ").append(toIndentedString(lastName)).append("\n");
     sb.append("    lastSeen: ").append(toIndentedString(lastSeen)).append("\n");
     sb.append("    linkedin: ").append(toIndentedString(linkedin)).append("\n");
@@ -873,7 +903,7 @@ public class EmailPageResultsInner {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("active_sources", "category", "created_at", "domain", "email", "first_name", "first_seen", "full_name", "has_accounts", "id", "last_name", "last_seen", "linkedin", "linkedin_known", "position", "position_known", "revealed", "score", "sources", "sourcesNextCursor", "status", "status_checked_at", "updated_at"));
+    openapiFields = new HashSet<String>(Arrays.asList("active_sources", "category", "created_at", "domain", "email", "first_name", "first_seen", "full_name", "has_accounts", "id", "insights_open", "last_name", "last_seen", "linkedin", "linkedin_known", "position", "position_known", "revealed", "score", "sources", "sourcesNextCursor", "status", "status_checked_at", "updated_at"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("created_at", "domain", "first_seen", "id", "last_seen", "revealed", "score", "status", "updated_at"));
@@ -1017,6 +1047,10 @@ public class EmailPageResultsInner {
              if (value.id == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_ID)) obj.add(SERIALIZED_NAME_ID, com.google.gson.JsonNull.INSTANCE);
                else obj.remove(SERIALIZED_NAME_ID);
+             }
+             if (value.insightsOpen == null) {
+               if (value.reaconPresentFields.contains(SERIALIZED_NAME_INSIGHTS_OPEN)) obj.add(SERIALIZED_NAME_INSIGHTS_OPEN, com.google.gson.JsonNull.INSTANCE);
+               else obj.remove(SERIALIZED_NAME_INSIGHTS_OPEN);
              }
              if (value.lastName == null) {
                if (value.reaconPresentFields.contains(SERIALIZED_NAME_LAST_NAME)) obj.add(SERIALIZED_NAME_LAST_NAME, com.google.gson.JsonNull.INSTANCE);
