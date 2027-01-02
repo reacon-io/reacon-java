@@ -1,6 +1,6 @@
 # Reacon Java SDK
 
-Package `io.reacon:reacon-java`, version `18.0.0-beta.1`.
+Package `io.reacon:reacon-java`, version `19.0.0-beta.1`.
 
 Minimum runtime: **Java 8**.
 
@@ -55,7 +55,7 @@ repositories {
     mavenCentral()
 }
 dependencies {
-    implementation("io.reacon:reacon-java:18.0.0-beta.1")
+    implementation("io.reacon:reacon-java:19.0.0-beta.1")
 }
 ```
 
@@ -76,7 +76,7 @@ Add these entries to your project's POM:
     <dependency>
         <groupId>io.reacon</groupId>
         <artifactId>reacon-java</artifactId>
-        <version>18.0.0-beta.1</version>
+        <version>19.0.0-beta.1</version>
     </dependency>
 </dependencies>
 ```
